@@ -1,3 +1,4 @@
+import { siteConfig } from '@config/site.config'
 import { NextRequest, NextResponse } from 'next/server'
 import type Stripe from 'stripe'
 import { getStripe } from '@/lib/stripe'
@@ -84,9 +85,9 @@ export async function POST(request: NextRequest) {
                 await db.from('promo_codes').insert({
                   code:             rewardCode,
                   discount_percent: 0,
-                  flat_discount:    50,
+                  flat_discount:    siteConfig.marketing.referral.getAmount,
                   active:           true,
-                  expires_at:       new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
+                  expires_at:       new Date(Date.now() + siteConfig.marketing.referral.rewardExpiryDays * 24 * 60 * 60 * 1000).toISOString(),
                 })
                 await sendReferralRewardEmail(
                   referral.referrer_email,

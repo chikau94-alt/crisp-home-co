@@ -1,60 +1,41 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
 import Script from "next/script";
+import { siteConfig } from "@config/site.config";
+import { displayFont, bodyFont } from "@config/fonts";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://crisphomeco.com";
+const { business, branding, seo, integrations } = siteConfig;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(business.siteUrl),
   title: {
-    default: "Crisp Home Co. — Premium Residential Cleaning in Salt Lake City",
-    template: "%s — Crisp Home Co.",
+    default: seo.titleDefault,
+    template: seo.titleTemplate,
   },
-  description:
-    "Flat-rate residential cleaning with instant transparent pricing. No callbacks, no surprises. Book in under two minutes.",
-  keywords: [
-    "house cleaning Salt Lake City",
-    "residential cleaning SLC",
-    "maid service Salt Lake City",
-    "flat-rate cleaning",
-    "home cleaning Utah",
-    "Crisp Home Co.",
-  ],
-  authors: [{ name: "Crisp Home Co.", url: SITE_URL }],
-  creator: "Crisp Home Co.",
+  description: seo.description,
+  keywords: [...seo.keywords],
+  authors: [{ name: business.name, url: business.siteUrl }],
+  creator: business.name,
   openGraph: {
     type:        "website",
-    locale:      "en_US",
-    url:         SITE_URL,
-    siteName:    "Crisp Home Co.",
-    title:       "Crisp Home Co. — Premium Residential Cleaning in Salt Lake City",
-    description: "Flat-rate residential cleaning with instant transparent pricing. Book in minutes — no callbacks, no quotes, no surprises.",
+    locale:      business.locale,
+    url:         business.siteUrl,
+    siteName:    business.name,
+    title:       seo.titleDefault,
+    description: seo.ogDescription,
     images: [
       {
         url:    "/opengraph-image",
         width:  1200,
         height: 630,
-        alt:    "Crisp Home Co. — Come home to crisp.",
+        alt:    `${business.name} — ${business.tagline}`,
       },
     ],
   },
   twitter: {
     card:        "summary_large_image",
-    title:       "Crisp Home Co. — Premium Residential Cleaning in Salt Lake City",
-    description: "Flat-rate residential cleaning with instant transparent pricing. Book in minutes.",
+    title:       seo.titleDefault,
+    description: seo.description,
     images:      ["/opengraph-image"],
   },
   robots: {
@@ -74,25 +55,72 @@ export const metadata: Metadata = {
   },
 };
 
+// Brand colors flow to Tailwind through these vars (see globals.css @theme).
+const brandVars = {
+  "--brand-primary":      branding.colors.primary,
+  "--brand-primary-deep": branding.colors.primaryDeep,
+  "--brand-accent":       branding.colors.accent,
+  "--brand-accent-soft":  branding.colors.accentSoft,
+  "--brand-surface":      branding.colors.surface,
+  "--brand-surface-deep": branding.colors.surfaceDeep,
+  "--brand-ink":          branding.colors.ink,
+  "--brand-ink-soft":     branding.colors.inkSoft,
+  "--brand-muted":        branding.colors.muted,
+  "--brand-paper":        branding.colors.paper,
+} as React.CSSProperties;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const gads = integrations.googleAds;
+
   return (
-    <html lang="en" className={`${fraunces.variable} ${outfit.variable} h-full`}>
+    <html
+      lang="en"
+      className={`${displayFont.variable} ${bodyFont.variable} h-full`}
+      style={brandVars}
+    >
       <body className="min-h-full flex flex-col">
         {children}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-18254764683"
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'AW-18254764683');
-          `}
-        </Script>
+        {gads && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gads.id}`}
+              strategy="afterInteractive"
+            />
+            <Script id="gtag-init" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${gads.id}');
+              `}
+            </Script>
+          </>
+        )}
+        {integrations.ga4Id && (
+          <Script id="ga4-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${integrations.ga4Id}');
+            `}
+          </Script>
+        )}
+        {integrations.metaPixelId && (
+          <Script id="meta-pixel" strategy="afterInteractive">
+            {`
+              !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+              n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+              n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+              t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+              document,'script','https://connect.facebook.net/en_US/fbevents.js');
+              fbq('init', '${integrations.metaPixelId}');
+              fbq('track', 'PageView');
+            `}
+          </Script>
+        )}
       </body>
     </html>
   );

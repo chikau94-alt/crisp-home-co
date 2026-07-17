@@ -1,6 +1,7 @@
+import { siteConfig } from '@config/site.config'
 import LoginForm from './LoginForm'
 
-export const metadata = { title: 'Admin — Crisp Home Co.' }
+export const metadata = { title: `Admin — ${siteConfig.business.name}` }
 
 export default function AdminLoginPage() {
   return (
@@ -9,7 +10,7 @@ export default function AdminLoginPage() {
         {/* Header */}
         <div className="text-center mb-8">
           <p className="font-[family-name:var(--font-display)] text-navy text-2xl mb-1">
-            Crisp Home Co.
+            {siteConfig.business.name}
           </p>
           <p className="text-ink-soft text-sm">Admin access only</p>
         </div>

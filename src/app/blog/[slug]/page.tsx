@@ -1,7 +1,8 @@
+import { siteConfig } from '@config/site.config'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { getBlogPost, BLOG_POSTS } from '@/lib/blog'
+import { getBlogPost, BLOG_POSTS } from '@config/content/blog'
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -74,12 +75,12 @@ export default async function BlogPostPage({ params }: Props) {
     <div className="min-h-screen bg-cream font-[family-name:var(--font-body)]">
 
       {/* Header */}
-      <div style={{ background: 'linear-gradient(135deg, #1a2b4a 0%, #11203b 100%)' }}
+      <div style={{ background: 'linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-deep) 100%)' }}
            className="px-6 py-12 md:py-16">
         <div className="max-w-2xl mx-auto">
           <div className="flex items-center gap-3 mb-6">
             <Link href="/" className="font-[family-name:var(--font-display)] text-white/70 hover:text-white transition-colors text-sm">
-              Crisp Home Co.
+              {siteConfig.branding.logo.text}
             </Link>
             <span className="text-white/30">/</span>
             <Link href="/blog" className="text-white/70 hover:text-white transition-colors text-sm">
@@ -106,7 +107,7 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="max-w-2xl mx-auto px-6 pb-8">
         <div className="bg-navy rounded-xl p-6 md:p-8 text-center">
           <p className="font-[family-name:var(--font-display)] text-white text-2xl mb-2">
-            Come home to crisp.
+            {siteConfig.business.tagline}
           </p>
           <p className="text-white/50 text-sm mb-6">
             Flat-rate pricing. Vetted local cleaners. Same-week availability.

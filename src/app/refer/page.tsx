@@ -2,6 +2,10 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { siteConfig } from '@config/site.config'
+
+const BIZ = siteConfig.business
+const REF = siteConfig.marketing.referral
 
 export default function ReferPage() {
   const [email, setEmail]     = useState('')
@@ -26,7 +30,7 @@ export default function ReferPage() {
     }
   }
 
-  const referralUrl = result ? `${process.env.NEXT_PUBLIC_SITE_URL}/refer/${result.code}` : ''
+  const referralUrl = result ? `${BIZ.siteUrl}/refer/${result.code}` : ''
 
   async function copy() {
     await navigator.clipboard.writeText(referralUrl)
@@ -35,9 +39,9 @@ export default function ReferPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'linear-gradient(160deg, #1a2b4a 0%, #11203b 45%, #1a2b4a 100%)' }}>
+    <div className="min-h-screen flex flex-col" style={{ background: 'linear-gradient(160deg, var(--color-navy) 0%, var(--color-navy-deep) 45%, var(--color-navy) 100%)' }}>
       <header className="flex items-center justify-between px-6 py-5">
-        <Link href="/" className="font-[family-name:var(--font-display)] text-white text-lg">Crisp Home Co.</Link>
+        <Link href="/" className="font-[family-name:var(--font-display)] text-white text-lg">{siteConfig.branding.logo.text}</Link>
       </header>
 
       <div className="flex-1 flex items-center justify-center px-4 pb-16">
@@ -46,11 +50,11 @@ export default function ReferPage() {
           {/* Hero */}
           <div className="text-center mb-10">
             <h1 className="font-[family-name:var(--font-display)] text-white text-4xl md:text-5xl leading-tight mb-3">
-              Give $50, Get $50
+              Give ${REF.giveAmount}, Get ${REF.getAmount}
             </h1>
             <p className="text-white/60 text-base leading-relaxed">
-              Refer a friend to Crisp Home Co. When they complete their first clean,
-              you both get <span className="text-sage font-medium">$50 off</span> your next booking.
+              Refer a friend to {BIZ.name} When they complete their first clean,
+              you both get <span className="text-sage font-medium">${REF.getAmount} off</span> your next booking.
             </p>
           </div>
 
@@ -58,7 +62,7 @@ export default function ReferPage() {
             {!result ? (
               <>
                 <p className="text-white/70 text-sm mb-4">
-                  Enter the email you used to book and we'll find your referral link.
+                  Enter the email you used to book and we&apos;ll find your referral link.
                 </p>
                 <div className="flex flex-col gap-3">
                   <input
@@ -95,23 +99,23 @@ export default function ReferPage() {
                 {result.used ? (
                   <div className="bg-sage/20 border border-sage/30 rounded-lg px-4 py-3 text-center">
                     <p className="text-sage text-sm font-medium">Your referral was used! 🎉</p>
-                    <p className="text-white/50 text-xs mt-1">Check your email for your $50 reward code.</p>
+                    <p className="text-white/50 text-xs mt-1">Check your email for your ${REF.getAmount} reward code.</p>
                   </div>
                 ) : (
                   <p className="text-white/40 text-xs text-center">
-                    Share this link with friends. When they book, you both save $50.
+                    Share this link with friends. When they book, you both save ${REF.getAmount}.
                   </p>
                 )}
 
                 <div className="mt-4 flex gap-2">
                   <a
-                    href={`sms:?body=I've been using Crisp Home Co. for premium home cleaning in Salt Lake City — use my link to get $50 off your first clean: ${referralUrl}`}
+                    href={`sms:?body=I've been using ${BIZ.name} for premium home cleaning in ${BIZ.city} — use my link to get $${REF.giveAmount} off your first clean: ${referralUrl}`}
                     className="flex-1 py-2.5 rounded-lg border border-white/20 text-white/70 text-xs text-center hover:border-white/40 transition-colors"
                   >
                     Share via Text
                   </a>
                   <a
-                    href={`mailto:?subject=Get $50 off your first Crisp Home Co. clean&body=Hey! I've been using Crisp Home Co. for home cleaning in Salt Lake City and love it. Use my link to get $50 off your first clean: ${referralUrl}`}
+                    href={`mailto:?subject=Get $${REF.giveAmount} off your first ${BIZ.name} clean&body=Hey! I've been using ${BIZ.name} for home cleaning in ${BIZ.city} and love it. Use my link to get $${REF.giveAmount} off your first clean: ${referralUrl}`}
                     className="flex-1 py-2.5 rounded-lg border border-white/20 text-white/70 text-xs text-center hover:border-white/40 transition-colors"
                   >
                     Share via Email
@@ -126,7 +130,7 @@ export default function ReferPage() {
             {[
               { step: '1', label: 'Share your link' },
               { step: '2', label: 'Friend books & gets clean' },
-              { step: '3', label: 'You both get $50 off' },
+              { step: '3', label: `You both get $${REF.getAmount} off` },
             ].map(({ step, label }) => (
               <div key={step}>
                 <div className="w-8 h-8 rounded-full bg-sage/20 border border-sage/30 flex items-center justify-center mx-auto mb-2">

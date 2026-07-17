@@ -210,7 +210,7 @@ function CleanerRow({ cleaner, onEdit }: { cleaner: Cleaner; onEdit: () => void 
       <div className="flex items-center gap-3">
         <div
           className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold flex-shrink-0"
-          style={{ background: cleaner.active ? '#1a2b4a' : '#8a93a3' }}
+          style={{ background: cleaner.active ? 'var(--color-navy)' : 'var(--color-mist)' }}
         >
           {cleaner.name.charAt(0).toUpperCase()}
         </div>

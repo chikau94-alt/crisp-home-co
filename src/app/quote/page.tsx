@@ -1,14 +1,15 @@
+import { siteConfig } from '@config/site.config'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import QuoteForm from './QuoteForm'
 
 export const metadata: Metadata = {
-  title:       'Get a Free Cleaning Quote — Salt Lake City | Crisp Home Co.',
-  description: 'Request a free, no-obligation house cleaning quote in Salt Lake City. No payment required — tell us about your home and we\'ll reach out with your price.',
+  title:       `Get a Free Cleaning Quote — ${siteConfig.business.city} | ${siteConfig.business.name}`,
+  description: `Request a free, no-obligation house cleaning quote in ${siteConfig.business.city}. No payment required — tell us about your home and we'll reach out with your price.`,
   openGraph: {
-    title:       'Get a Free Cleaning Quote — Crisp Home Co.',
+    title:       `Get a Free Cleaning Quote — ${siteConfig.business.name}`,
     description: 'Free, no-obligation quote. No payment required.',
-    url:         'https://crisphomeco.com/quote',
+    url:         `${siteConfig.business.siteUrl}/quote`,
   },
 }
 
@@ -16,11 +17,11 @@ export default function QuotePage() {
   return (
     <div className="min-h-screen bg-cream font-[family-name:var(--font-body)]">
       {/* Header */}
-      <div style={{ background: 'linear-gradient(135deg, #1a2b4a 0%, #11203b 100%)' }}
+      <div style={{ background: 'linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-deep) 100%)' }}
            className="px-6 pt-12 pb-20 md:pt-16 md:pb-28">
         <div className="max-w-2xl mx-auto">
           <Link href="/" className="font-[family-name:var(--font-display)] text-white/60 hover:text-white transition-colors text-sm mb-8 inline-block">
-            ← Crisp Home Co.
+            ← {siteConfig.branding.logo.text}
           </Link>
           <div className="inline-flex items-center gap-2 bg-sage/20 border border-sage/30 text-sage text-xs px-3 py-1 rounded-full mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-sage block" />
@@ -43,10 +44,9 @@ export default function QuotePage() {
 
           {/* Trust row */}
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 justify-center text-mist text-xs">
-            <span className="flex items-center gap-2"><span className="text-sage">✓</span> Background-checked cleaners</span>
-            <span className="flex items-center gap-2"><span className="text-sage">✓</span> Flat-rate pricing</span>
-            <span className="flex items-center gap-2"><span className="text-sage">✓</span> Fully insured</span>
-            <span className="flex items-center gap-2"><span className="text-sage">✓</span> Same-week availability</span>
+            {siteConfig.copy.trustBadges.slice(0, 4).map(badge => (
+              <span key={badge} className="flex items-center gap-2"><span className="text-sage">✓</span> {badge}</span>
+            ))}
           </div>
 
           {/* Alternative: book now */}

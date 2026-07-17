@@ -1,28 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors */
-  --color-navy:      #1a2b4a;
-  --color-navy-deep: #11203b;
-  --color-sage:      #9eaa8f;
-  --color-sage-soft: #b8c4a8;
-  --color-cream:     #f3f5f2;
-  --color-cream-deep:#e4e8e1;
-  --color-ink:       #2b2b2b;
-  --color-ink-soft:  #5e6470;
-  --color-mist:      #8a93a3;
-  --color-white:     #fffdf9;
+  /*
+   * Colors resolve to the --brand-* variables that layout.tsx sets on <html>
+   * from config/site.config.ts. Rebranding is config-only — the utility names
+   * below (navy/sage/cream/mist/white) are legacy labels for
+   * primary/accent/surface/muted/paper and render whatever the config says.
+   */
+  --color-navy:      var(--brand-primary, #1a2b4a);
+  --color-navy-deep: var(--brand-primary-deep, #11203b);
+  --color-sage:      var(--brand-accent, #9eaa8f);
+  --color-sage-soft: var(--brand-accent-soft, #b8c4a8);
+  --color-cream:     var(--brand-surface, #f3f5f2);
+  --color-cream-deep:var(--brand-surface-deep, #e4e8e1);
+  --color-ink:       var(--brand-ink, #2b2b2b);
+  --color-ink-soft:  var(--brand-ink-soft, #5e6470);
+  --color-mist:      var(--brand-muted, #8a93a3);
+  --color-white:     var(--brand-paper, #fffdf9);
 
-  /* Fonts */
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-body:    var(--font-outfit), system-ui, sans-serif;
+  /* Fonts — loaders live in config/fonts.ts */
+  --font-display: var(--font-display-src), Georgia, serif;
+  --font-body:    var(--font-body-src), system-ui, sans-serif;
 }
 
 /* ── Base ─────────────────────────────────────────────────────────────────── */
 
 html {
-  background-color: #f3f5f2;
-  color: #2b2b2b;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -31,7 +36,7 @@ html {
 
 /* Accessible focus ring — shown only on keyboard navigation */
 :focus-visible {
-  outline: 2px solid #9eaa8f;
+  outline: 2px solid var(--color-sage);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -82,5 +87,5 @@ button, a, [role="button"] {
 
 ::-webkit-scrollbar       { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #e4e8e1; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #8a93a3; }
+::-webkit-scrollbar-thumb { background: var(--color-cream-deep); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-mist); }

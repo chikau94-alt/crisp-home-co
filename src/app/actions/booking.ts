@@ -1,5 +1,6 @@
 'use server'
 
+import { siteConfig } from '@config/site.config'
 import { redirect } from 'next/navigation'
 import { getSupabaseAdmin as supabaseAdmin } from '@/lib/supabase/admin'
 import { calculatePrice, type SizeBand, type Frequency, type AddOns } from '@/lib/pricing'
@@ -61,8 +62,8 @@ export async function submitBooking(payload: BookingPayload): Promise<never> {
     .insert({
       customer_id: customer.id,
       street:      address,
-      city:        'Salt Lake City',
-      state:       'UT',
+      city:        siteConfig.business.city,
+      state:       siteConfig.business.state,
       notes:       notes || null,
     })
     .select('id')

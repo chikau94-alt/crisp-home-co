@@ -2,9 +2,12 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Script from 'next/script'
 import { getSupabaseAdmin as supabaseAdmin } from '@/lib/supabase/admin'
-import { SIZE_BANDS, FREQUENCIES, fmt } from '@/lib/pricing'
+import { SIZE_BANDS, FREQUENCIES, WINDOW_LABELS, fmt } from '@/lib/pricing'
+import { siteConfig } from '@config/site.config'
 
 export const dynamic = 'force-dynamic'
+
+const { business, marketing, integrations } = siteConfig
 
 interface Props {
   params:      Promise<{ id: string }>
@@ -48,14 +51,7 @@ export default async function BookingConfirmationPage({ params, searchParams }: 
     weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
   })
 
-  const windowMap: Record<string, string> = {
-    '8-10':  '8–10 AM',
-    '10-12': '10 AM–12 PM',
-    '12-2':  '12–2 PM',
-    '2-4':   '2–4 PM',
-    '4-6':   '4–6 PM',
-  }
-  const windowLabel = windowMap[booking.arrival_window] ?? booking.arrival_window
+  const windowLabel = WINDOW_LABELS[booking.arrival_window] ?? booking.arrival_window
 
   const addonLabels: Record<string, string> = {
     oven:    'Inside oven',
@@ -63,6 +59,9 @@ export default async function BookingConfirmationPage({ params, searchParams }: 
     windows: 'Interior windows',
     laundry: 'Laundry wash & fold',
   }
+
+  const gads = integrations.googleAds
+  const referral = marketing.referral
 
   if (paymentFailed) {
     return (
@@ -93,10 +92,10 @@ export default async function BookingConfirmationPage({ params, searchParams }: 
 
   return (
     <div className="min-h-screen bg-cream font-[family-name:var(--font-body)] px-4 py-16 md:py-24">
-      {paymentSucceeded && (
+      {paymentSucceeded && gads && (
         <Script id="gads-conversion" strategy="afterInteractive">
           {`gtag('event', 'conversion', {
-            'send_to': 'AW-18254764683/9GlYCKbk2MIcEIu1xoBE',
+            'send_to': '${gads.id}/${gads.purchaseLabel}',
             'transaction_id': '${id}'
           });`}
         </Script>
@@ -106,12 +105,12 @@ export default async function BookingConfirmationPage({ params, searchParams }: 
         {/* Animated checkmark */}
         <div className="animate-pop-in">
           <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden>
-            <circle cx="40" cy="40" r="40" fill="#9eaa8f" fillOpacity="0.12" />
-            <circle cx="40" cy="40" r="30" fill="#9eaa8f" fillOpacity="0.18" />
+            <circle cx="40" cy="40" r="40" fill="var(--color-sage)" fillOpacity="0.12" />
+            <circle cx="40" cy="40" r="30" fill="var(--color-sage)" fillOpacity="0.18" />
             <polyline
               points="24,40 35,51 56,29"
               fill="none"
-              stroke="#9eaa8f"
+              stroke="var(--color-sage)"
               strokeWidth="3.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -126,7 +125,7 @@ export default async function BookingConfirmationPage({ params, searchParams }: 
             Consider it handled.
           </h1>
           <p className="font-[family-name:var(--font-display)] italic text-sage text-xl mt-2">
-            Come home to crisp.
+            {business.tagline}
           </p>
         </div>
 
@@ -142,7 +141,7 @@ export default async function BookingConfirmationPage({ params, searchParams }: 
 
           <div
             className="px-6 py-5"
-            style={{ background: 'linear-gradient(135deg, #1a2b4a 0%, #11203b 100%)' }}
+            style={{ background: 'linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-deep) 100%)' }}
           >
             <p className="text-sage-soft/70 text-xs tracking-widest uppercase mb-1">
               Booking #{id.slice(0, 8).toUpperCase()}
@@ -193,16 +192,22 @@ export default async function BookingConfirmationPage({ params, searchParams }: 
         </div>
 
         {/* Referral CTA */}
-        <div className="w-full bg-white rounded-xl border border-cream-deep shadow-sm p-6 text-center">
-          <p className="font-[family-name:var(--font-display)] text-navy text-lg mb-1">Give $50, Get $50</p>
-          <p className="text-ink-soft text-sm mb-4">Refer a friend and you both get $50 off your next clean.</p>
-          <Link
-            href="/refer"
-            className="inline-block px-6 py-2.5 rounded-md bg-sage text-navy font-semibold text-sm hover:bg-sage-soft transition-colors"
-          >
-            Get My Referral Link →
-          </Link>
-        </div>
+        {referral.enabled && (
+          <div className="w-full bg-white rounded-xl border border-cream-deep shadow-sm p-6 text-center">
+            <p className="font-[family-name:var(--font-display)] text-navy text-lg mb-1">
+              Give ${referral.giveAmount}, Get ${referral.getAmount}
+            </p>
+            <p className="text-ink-soft text-sm mb-4">
+              Refer a friend and you both get ${referral.getAmount} off your next clean.
+            </p>
+            <Link
+              href="/refer"
+              className="inline-block px-6 py-2.5 rounded-md bg-sage text-navy font-semibold text-sm hover:bg-sage-soft transition-colors"
+            >
+              Get My Referral Link →
+            </Link>
+          </div>
+        )}
 
         <Link
           href="/#book"

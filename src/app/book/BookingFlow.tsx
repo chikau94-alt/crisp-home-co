@@ -5,6 +5,8 @@ import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-
 import { loadStripe } from '@stripe/stripe-js'
 import { createPaymentSession, type PaymentSessionResult } from '@/app/actions/stripe'
 import { validatePromoCode } from '@/app/actions/promo'
+import { ARRIVAL_WINDOWS } from '@/lib/pricing'
+import { siteConfig } from '@config/site.config'
 import {
   RATE_CARD,
   SIZE_BANDS,
@@ -30,13 +32,7 @@ const STEP_LABELS = [
   'Your details',
 ]
 
-const ARRIVAL_WINDOWS = [
-  { id: '8-10',  label: '8–10 AM' },
-  { id: '10-12', label: '10 AM–12 PM' },
-  { id: '12-2',  label: '12–2 PM' },
-  { id: '2-4',   label: '2–4 PM' },
-  { id: '4-6',   label: '4–6 PM' },
-]
+const BRAND = siteConfig.branding.colors
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -245,18 +241,18 @@ export default function BookingFlow({ referralCode }: { referralCode?: string })
                   appearance: {
                     theme: 'flat',
                     variables: {
-                      colorPrimary:     '#1a2b4a',
-                      colorBackground:  '#fffdf9',
-                      colorText:        '#2b2b2b',
+                      colorPrimary:     BRAND.primary,
+                      colorBackground:  BRAND.paper,
+                      colorText:        BRAND.ink,
                       colorDanger:      '#dc2626',
                       fontFamily:       'Outfit, system-ui, sans-serif',
                       borderRadius:     '6px',
                       spacingUnit:      '4px',
                     },
                     rules: {
-                      '.Input': { border: '1px solid #e4e8e1', padding: '12px 14px' },
-                      '.Input:focus': { borderColor: '#9eaa8f', boxShadow: 'none' },
-                      '.Label': { fontSize: '11px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#5e6470', marginBottom: '6px' },
+                      '.Input': { border: `1px solid ${BRAND.surfaceDeep}`, padding: '12px 14px' },
+                      '.Input:focus': { borderColor: BRAND.accent, boxShadow: 'none' },
+                      '.Label': { fontSize: '11px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', color: BRAND.inkSoft, marginBottom: '6px' },
                     },
                   },
                 }}
@@ -271,7 +267,7 @@ export default function BookingFlow({ referralCode }: { referralCode?: string })
             {/* Desktop payment summary sidebar */}
             <div
               className="hidden md:flex flex-col w-72 lg:w-80 flex-shrink-0 p-6 gap-5"
-              style={{ background: 'linear-gradient(170deg, #1a2b4a 0%, #11203b 100%)' }}
+              style={{ background: 'linear-gradient(170deg, var(--color-navy) 0%, var(--color-navy-deep) 100%)' }}
             >
               <p className="font-[family-name:var(--font-display)] text-white/60 text-xs tracking-widest uppercase">
                 Order summary
@@ -279,7 +275,7 @@ export default function BookingFlow({ referralCode }: { referralCode?: string })
 
               <div>
                 <p className="text-sage-soft text-xs tracking-wide uppercase mb-1">
-                  {paymentSession.isRecurring ? 'Charged today (deep clean)' : 'Total due today'}
+                  {paymentSession.isRecurring ? siteConfig.booking.firstVisitChargedLabel : 'Total due today'}
                 </p>
                 <p className="font-[family-name:var(--font-display)] text-white text-5xl font-light">
                   {fmt(paymentSession.amountToday)}
@@ -439,7 +435,7 @@ export default function BookingFlow({ referralCode }: { referralCode?: string })
           {!isQuote && (
             <div
               className="hidden md:flex flex-col w-72 lg:w-80 flex-shrink-0"
-              style={{ background: 'linear-gradient(170deg, #1a2b4a 0%, #11203b 100%)' }}
+              style={{ background: 'linear-gradient(170deg, var(--color-navy) 0%, var(--color-navy-deep) 100%)' }}
             >
               <PricePanel
                 pricing={pricing}
@@ -517,7 +513,7 @@ function PaymentForm({
           Secure payment
         </h2>
         <p className="text-ink-soft text-sm">
-          Your card is processed securely by Stripe. Crisp Home Co. never sees your full card number.
+          Your card is processed securely by Stripe. {siteConfig.business.name} never sees your full card number.
         </p>
       </div>
 
@@ -669,7 +665,7 @@ function Step2Frequency({
         How often?
       </h2>
       <p className="text-ink-soft text-sm mb-6">
-        Recurring plans lock in a lower rate. Your first visit is always a deep clean.
+        {siteConfig.booking.frequencyStepNote}
       </p>
       <div className="flex flex-col gap-3">
         {FREQUENCIES.map(freq => (
@@ -1054,12 +1050,12 @@ function Step5Details({
           </Field>
           <Field label="Neighborhood">
             <input type="text" value={neighborhood} onChange={e => onNeighborhood(e.target.value)}
-              placeholder="Sugar House, Millcreek…" className={fieldCls} />
+              placeholder={siteConfig.booking.neighborhoodPlaceholder} className={fieldCls} />
           </Field>
         </div>
         <Field label="Service address" required>
           <input type="text" value={address} onChange={e => onAddress(e.target.value)}
-            placeholder="123 Main St, Salt Lake City, UT" className={fieldCls} />
+            placeholder={`123 Main St, ${siteConfig.business.city}, ${siteConfig.business.state}`} className={fieldCls} />
         </Field>
         <Field label="Notes for your cleaner">
           <textarea
@@ -1239,7 +1235,7 @@ function RecurringPriceDisplay({
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <p className="text-sage-soft text-xs tracking-wide uppercase mb-1">First clean (deep clean)</p>
+        <p className="text-sage-soft text-xs tracking-wide uppercase mb-1">{siteConfig.booking.firstVisitLabel}</p>
         {discountedFirst !== null ? (
           <div className="flex items-end gap-2">
             <p className="font-[family-name:var(--font-display)] text-white text-4xl font-light">{fmt(discountedFirst)}</p>
@@ -1334,7 +1330,7 @@ function MobilePriceBar({
   return (
     <div
       className="fixed bottom-0 left-0 right-0 md:hidden z-30 border-t border-white/10 px-4 pt-3 pb-5"
-      style={{ background: '#11203b' }}
+      style={{ background: 'var(--color-navy-deep)' }}
     >
       <div className="flex items-center justify-between mb-3">
         <div>
@@ -1471,9 +1467,9 @@ function QuoteConfirmationScreen({ name, onReset }: { name: string; onReset: () 
       <div className="max-w-md w-full flex flex-col items-center text-center gap-6">
         <div className="animate-pop-in">
           <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden>
-            <circle cx="36" cy="36" r="36" fill="#9eaa8f" fillOpacity="0.15" />
-            <circle cx="36" cy="36" r="28" fill="#9eaa8f" fillOpacity="0.2" />
-            <polyline points="22,36 32,46 50,28" fill="none" stroke="#9eaa8f" strokeWidth="3.5"
+            <circle cx="36" cy="36" r="36" fill="var(--color-sage)" fillOpacity="0.15" />
+            <circle cx="36" cy="36" r="28" fill="var(--color-sage)" fillOpacity="0.2" />
+            <polyline points="22,36 32,46 50,28" fill="none" stroke="var(--color-sage)" strokeWidth="3.5"
               strokeLinecap="round" strokeLinejoin="round" strokeDasharray="60" className="animate-draw-check" />
           </svg>
         </div>

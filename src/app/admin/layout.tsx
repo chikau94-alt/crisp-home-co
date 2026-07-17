@@ -1,3 +1,4 @@
+import { siteConfig } from '@config/site.config'
 import { createClient } from '@/lib/supabase/server'
 import SignOutButton from './SignOutButton'
 import AdminNav from './AdminNav'
@@ -14,10 +15,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="min-h-screen bg-cream font-[family-name:var(--font-body)]">
       <header
         className="px-6 py-4 flex items-center justify-between"
-        style={{ background: '#1a2b4a' }}
+        style={{ background: 'var(--color-navy)' }}
       >
         <div>
-          <p className="font-[family-name:var(--font-display)] text-white text-lg">Crisp Home Co.</p>
+          <p className="font-[family-name:var(--font-display)] text-white text-lg">{siteConfig.business.name}</p>
           <p className="text-sage-soft/70 text-xs">Admin dashboard</p>
         </div>
         <div className="flex items-center gap-4">

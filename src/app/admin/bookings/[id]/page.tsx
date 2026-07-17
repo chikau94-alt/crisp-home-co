@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
-import { SIZE_BANDS, FREQUENCIES, fmt } from '@/lib/pricing'
+import { SIZE_BANDS, FREQUENCIES, fmt, WINDOW_LABELS } from '@/lib/pricing'
 import { markBookingComplete, uploadCompletionPhoto, deleteBookingPhoto, sendReminderEmail, cancelBooking } from '@/app/actions/admin'
 import ReminderButton from './ReminderButton'
 import DeleteBookingButton from './DeleteBookingButton'
@@ -12,13 +12,6 @@ export const dynamic = 'force-dynamic'
 
 interface Props { params: Promise<{ id: string }> }
 
-const WINDOW_LABELS: Record<string, string> = {
-  '8-10':  '8–10 AM',
-  '10-12': '10 AM–12 PM',
-  '12-2':  '12–2 PM',
-  '2-4':   '2–4 PM',
-  '4-6':   '4–6 PM',
-}
 
 export default async function BookingDetailPage({ params }: Props) {
   const supabase = await createClient()
@@ -85,7 +78,7 @@ export default async function BookingDetailPage({ params }: Props) {
 
         {/* Booking summary card */}
         <div className="bg-white rounded-xl border border-cream-deep shadow-sm overflow-hidden">
-          <div className="px-6 py-5" style={{ background: 'linear-gradient(135deg, #1a2b4a 0%, #11203b 100%)' }}>
+          <div className="px-6 py-5" style={{ background: 'linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-deep) 100%)' }}>
             <p className="text-sage-soft/70 text-xs tracking-widest uppercase mb-1">
               Booking #{id.slice(0, 8).toUpperCase()}
             </p>

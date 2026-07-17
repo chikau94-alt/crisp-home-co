@@ -257,3 +257,19 @@ export const NEIGHBORHOOD_SLUGS = NEIGHBORHOODS.map(n => n.slug)
 export function getNeighborhood(slug: string): Neighborhood | undefined {
   return NEIGHBORHOODS.find(n => n.slug === slug)
 }
+
+/**
+ * Body copy for the area landing pages. Part of this content pack — replace
+ * alongside NEIGHBORHOODS for a new client. `{area}` is substituted with the
+ * area name at render time; `*word*` renders italic.
+ */
+export const AREA_PAGE_COPY = {
+  steps: [
+    { title: 'Get instant pricing', body: 'Pick your home size and frequency. See your exact price — no callbacks, no estimates.' },
+    { title: 'Choose your day',     body: 'Pick a date and 2-hour arrival window that works for you.' },
+    { title: 'We handle the rest',  body: 'A vetted Crisp cleaner arrives in {area} on time. You come home to crisp.' },
+  ],
+  offerSub:      'Exclusively for {area} neighbors. Limited slots.',
+  finalCtaTitle: 'Ready for a *crisp* home?',
+} as const
+

@@ -4,24 +4,13 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Script from 'next/script'
 import { submitLead } from '@/app/actions/lead'
+import { siteConfig } from '@config/site.config'
 
-const SIZE_OPTIONS = [
-  'Under 1,500 sq ft',
-  '1,500 – 2,500 sq ft',
-  '2,500 – 3,500 sq ft',
-  '3,500 – 4,500 sq ft',
-  'Over 4,500 sq ft',
-  'Not sure',
-]
+const GADS = siteConfig.integrations.googleAds
 
-const SERVICE_OPTIONS = [
-  'Recurring cleaning (weekly / bi-weekly)',
-  'One-time deep clean',
-  'Move-in / move-out clean',
-  'Airbnb turnover',
-  'Post-construction clean',
-  'Not sure yet',
-]
+const SIZE_OPTIONS = siteConfig.copy.quoteForm.sizeOptions
+
+const SERVICE_OPTIONS = siteConfig.copy.quoteForm.serviceOptions
 
 const CONTACT_OPTIONS = [
   { value: 'text',  label: 'Text' },
@@ -64,9 +53,11 @@ export default function QuoteForm({ source = 'quote_form' }: { source?: string }
     return (
       <div className="bg-white border border-cream-deep rounded-xl p-8 md:p-10 text-center">
         {/* Fire Google Ads lead conversion + GA event when the lead lands */}
-        <Script id="gads-lead-conversion" strategy="afterInteractive">
-          {`if (typeof gtag === 'function') { gtag('event', 'conversion', { 'send_to': 'AW-18254764683/9GlYCKbk2MIcEIu1xoBE' }); }`}
-        </Script>
+        {GADS && (
+          <Script id="gads-lead-conversion" strategy="afterInteractive">
+            {`if (typeof gtag === 'function') { gtag('event', 'conversion', { 'send_to': '${GADS.id}/${GADS.leadLabel}' }); }`}
+          </Script>
+        )}
         <div className="w-14 h-14 rounded-full bg-sage/20 flex items-center justify-center mx-auto mb-5">
           <span className="text-sage text-2xl">✓</span>
         </div>

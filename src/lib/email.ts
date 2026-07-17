@@ -1,18 +1,19 @@
 import { Resend } from 'resend'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
-import { SIZE_BANDS, FREQUENCIES, fmt } from '@/lib/pricing'
+import { SIZE_BANDS, FREQUENCIES, WINDOW_LABELS, fmt } from '@/lib/pricing'
+import { siteConfig } from '@config/site.config'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
-const FROM = 'Crisp Home Co. <hello@crisphomeco.com>'
+const BIZ = siteConfig.business
+const C   = siteConfig.branding.colors
+const REF = siteConfig.marketing.referral
+
+const FROM = `${BIZ.name} <${BIZ.email}>`
 
 const ADMIN_TO   = process.env.ADMIN_EMAIL!
-const BRAND_URL  = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://crisphomeco.com'
+const BRAND_URL  = BIZ.siteUrl
 
-const WINDOW_LABELS: Record<string, string> = {
-  '8-10':  '8–10 AM', '10-12': '10 AM–12 PM',
-  '12-2':  '12–2 PM', '2-4':   '2–4 PM', '4-6':   '4–6 PM',
-}
 const ADDON_LABELS: Record<string, string> = {
   oven:    'Inside oven', fridge: 'Inside fridge',
   windows: 'Interior windows', laundry: 'Laundry wash & fold',
@@ -102,34 +103,34 @@ export async function sendBookingConfirmation(bookingId: string) {
   const addonsHtml = d.addons.length > 0
     ? d.addons.map(a => `
         <tr>
-          <td style="padding:4px 0; color:#5e6470; font-size:14px;">${a.label}</td>
-          <td style="padding:4px 0; color:#5e6470; font-size:14px; text-align:right;">${fmt(a.amount)}</td>
+          <td style="padding:4px 0; color:${C.inkSoft}; font-size:14px;">${a.label}</td>
+          <td style="padding:4px 0; color:${C.inkSoft}; font-size:14px; text-align:right;">${fmt(a.amount)}</td>
         </tr>`).join('')
     : ''
 
   const pricingHtml = d.isRecurring ? `
     <tr>
-      <td colspan="2" style="padding:12px 0 4px; border-top:1px solid #e4e8e1;">
-        <p style="margin:0; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#8a93a3;">Charged today (first deep clean)</p>
+      <td colspan="2" style="padding:12px 0 4px; border-top:1px solid ${C.surfaceDeep};">
+        <p style="margin:0; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:${C.muted};">Charged today (first deep clean)</p>
       </td>
     </tr>
     <tr>
-      <td style="padding:2px 0 8px; color:#1a2b4a; font-size:22px; font-family:Georgia,serif; font-weight:400;">${fmt(d.chargedToday)}</td>
+      <td style="padding:2px 0 8px; color:${C.primary}; font-size:22px; font-family:Georgia,serif; font-weight:400;">${fmt(d.chargedToday)}</td>
       <td></td>
     </tr>
     <tr>
-      <td style="padding:4px 0; color:#5e6470; font-size:14px;">Then per ${d.recurringLabel}</td>
-      <td style="padding:4px 0; color:#1a2b4a; font-size:14px; text-align:right; font-weight:600;">${d.recurringAmount ? fmt(d.recurringAmount) : ''}</td>
+      <td style="padding:4px 0; color:${C.inkSoft}; font-size:14px;">Then per ${d.recurringLabel}</td>
+      <td style="padding:4px 0; color:${C.primary}; font-size:14px; text-align:right; font-weight:600;">${d.recurringAmount ? fmt(d.recurringAmount) : ''}</td>
     </tr>
     ${addonsHtml}
   ` : `
     <tr>
-      <td colspan="2" style="padding:12px 0 4px; border-top:1px solid #e4e8e1;">
-        <p style="margin:0; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#8a93a3;">Total charged</p>
+      <td colspan="2" style="padding:12px 0 4px; border-top:1px solid ${C.surfaceDeep};">
+        <p style="margin:0; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:${C.muted};">Total charged</p>
       </td>
     </tr>
     <tr>
-      <td style="padding:2px 0 8px; color:#1a2b4a; font-size:22px; font-family:Georgia,serif; font-weight:400;">${fmt(d.chargedToday)}</td>
+      <td style="padding:2px 0 8px; color:${C.primary}; font-size:22px; font-family:Georgia,serif; font-weight:400;">${fmt(d.chargedToday)}</td>
       <td></td>
     </tr>
     ${addonsHtml}
@@ -138,39 +139,39 @@ export async function sendBookingConfirmation(bookingId: string) {
   const html = emailShell({
     preheader: `Your booking is confirmed — ${d.formattedDate}, ${d.arrivalLabel}`,
     body: `
-      <h1 style="font-family:Georgia,serif; font-size:28px; color:#1a2b4a; margin:0 0 8px; font-weight:400;">
+      <h1 style="font-family:Georgia,serif; font-size:28px; color:${C.primary}; margin:0 0 8px; font-weight:400;">
         Consider it handled, ${d.firstName}.
       </h1>
-      <p style="color:#5e6470; font-size:15px; margin:0 0 28px; line-height:1.6;">
+      <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 28px; line-height:1.6;">
         Your booking is confirmed. Here's everything you need to know about your upcoming clean.
       </p>
 
-      <table width="100%" cellpadding="0" cellspacing="0" style="background:#f3f5f2; border-radius:8px; overflow:hidden; margin-bottom:24px;">
+      <table width="100%" cellpadding="0" cellspacing="0" style="background:${C.surface}; border-radius:8px; overflow:hidden; margin-bottom:24px;">
         <tr>
           <td style="padding:20px 24px;">
             <table width="100%" cellpadding="0" cellspacing="0">
               <tr>
                 <td style="padding:4px 0;">
-                  <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#8a93a3;">Date</span><br>
-                  <span style="font-size:15px; color:#2b2b2b; font-weight:500;">${d.formattedDate}</span>
+                  <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:${C.muted};">Date</span><br>
+                  <span style="font-size:15px; color:${C.ink}; font-weight:500;">${d.formattedDate}</span>
                 </td>
               </tr>
               <tr>
                 <td style="padding:8px 0 4px;">
-                  <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#8a93a3;">Arrival window</span><br>
-                  <span style="font-size:15px; color:#2b2b2b; font-weight:500;">${d.arrivalLabel}</span>
+                  <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:${C.muted};">Arrival window</span><br>
+                  <span style="font-size:15px; color:${C.ink}; font-weight:500;">${d.arrivalLabel}</span>
                 </td>
               </tr>
               <tr>
                 <td style="padding:8px 0 4px;">
-                  <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#8a93a3;">Service</span><br>
-                  <span style="font-size:15px; color:#2b2b2b; font-weight:500;">${d.sizeBandLabel} · ${d.frequencyLabel}</span>
+                  <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:${C.muted};">Service</span><br>
+                  <span style="font-size:15px; color:${C.ink}; font-weight:500;">${d.sizeBandLabel} · ${d.frequencyLabel}</span>
                 </td>
               </tr>
               <tr>
                 <td style="padding:8px 0 4px;">
-                  <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#8a93a3;">Address</span><br>
-                  <span style="font-size:15px; color:#2b2b2b; font-weight:500;">${d.address}</span>
+                  <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:${C.muted};">Address</span><br>
+                  <span style="font-size:15px; color:${C.ink}; font-weight:500;">${d.address}</span>
                 </td>
               </tr>
             </table>
@@ -183,16 +184,16 @@ export async function sendBookingConfirmation(bookingId: string) {
       </table>
 
       ${d.isRecurring ? `
-      <p style="color:#5e6470; font-size:13px; line-height:1.6; background:#f3f5f2; border-radius:6px; padding:12px 16px; margin-bottom:24px;">
-        Your card on file will be charged <strong style="color:#2b2b2b;">${d.recurringAmount ? fmt(d.recurringAmount) : ''} per ${d.recurringLabel}</strong> after each completed visit.
+      <p style="color:${C.inkSoft}; font-size:13px; line-height:1.6; background:${C.surface}; border-radius:6px; padding:12px 16px; margin-bottom:24px;">
+        Your card on file will be charged <strong style="color:${C.ink};">${d.recurringAmount ? fmt(d.recurringAmount) : ''} per ${d.recurringLabel}</strong> after each completed visit.
         You'll receive an email receipt each time.
       </p>
       ` : ''}
 
-      <p style="color:#5e6470; font-size:14px; line-height:1.7; margin-bottom:24px;">
+      <p style="color:${C.inkSoft}; font-size:14px; line-height:1.7; margin-bottom:24px;">
         We'll send you a reminder the day before your clean. If you have any questions or need to reschedule,
         reply to this email or reach us at
-        <a href="mailto:hello@crisphomeco.com" style="color:#9eaa8f; text-decoration:none;">hello@crisphomeco.com</a>.
+        <a href="mailto:${BIZ.email}" style="color:${C.accent}; text-decoration:none;">${BIZ.email}</a>.
       </p>
     `,
   })
@@ -213,7 +214,7 @@ export async function sendAdminNotification(bookingId: string) {
   const html = emailShell({
     preheader: `New booking: ${d.customerName} — ${d.formattedDate}`,
     body: `
-      <h1 style="font-family:Georgia,serif; font-size:24px; color:#1a2b4a; margin:0 0 20px; font-weight:400;">
+      <h1 style="font-family:Georgia,serif; font-size:24px; color:${C.primary}; margin:0 0 20px; font-weight:400;">
         New booking: ${d.customerName}
       </h1>
 
@@ -229,7 +230,7 @@ export async function sendAdminNotification(bookingId: string) {
       </table>
 
       <a href="${BRAND_URL}/admin/bookings/${bookingId}"
-         style="display:inline-block; background:#1a2b4a; color:#ffffff; text-decoration:none; font-size:14px; font-weight:600; padding:12px 24px; border-radius:6px;">
+         style="display:inline-block; background:${C.primary}; color:#ffffff; text-decoration:none; font-size:14px; font-weight:600; padding:12px 24px; border-radius:6px;">
         View in admin →
       </a>
     `,
@@ -251,27 +252,27 @@ export async function sendReminderEmail(bookingId: string) {
   const html = emailShell({
     preheader: `Your clean is tomorrow — ${d.arrivalLabel}`,
     body: `
-      <h1 style="font-family:Georgia,serif; font-size:28px; color:#1a2b4a; margin:0 0 8px; font-weight:400;">
+      <h1 style="font-family:Georgia,serif; font-size:28px; color:${C.primary}; margin:0 0 8px; font-weight:400;">
         Your clean is tomorrow, ${d.firstName}.
       </h1>
-      <p style="color:#5e6470; font-size:15px; margin:0 0 28px; line-height:1.6;">
-        Just a friendly heads-up — your Crisp Home Co. cleaner arrives tomorrow.
+      <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 28px; line-height:1.6;">
+        Just a friendly heads-up — your ${BIZ.name} cleaner arrives tomorrow.
       </p>
 
-      <table width="100%" cellpadding="0" cellspacing="0" style="background:#f3f5f2; border-radius:8px; margin-bottom:28px;">
+      <table width="100%" cellpadding="0" cellspacing="0" style="background:${C.surface}; border-radius:8px; margin-bottom:28px;">
         <tr>
           <td style="padding:20px 24px;">
             <table width="100%" cellpadding="0" cellspacing="0">
               <tr>
                 <td style="padding:4px 0;">
-                  <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#8a93a3;">Date</span><br>
-                  <span style="font-size:15px; color:#2b2b2b; font-weight:500;">${d.formattedDate}</span>
+                  <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:${C.muted};">Date</span><br>
+                  <span style="font-size:15px; color:${C.ink}; font-weight:500;">${d.formattedDate}</span>
                 </td>
               </tr>
               <tr>
                 <td style="padding:8px 0 4px;">
-                  <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#8a93a3;">Arrival window</span><br>
-                  <span style="font-size:15px; color:#2b2b2b; font-weight:500;">${d.arrivalLabel}</span>
+                  <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:${C.muted};">Arrival window</span><br>
+                  <span style="font-size:15px; color:${C.ink}; font-weight:500;">${d.arrivalLabel}</span>
                 </td>
               </tr>
             </table>
@@ -279,18 +280,18 @@ export async function sendReminderEmail(bookingId: string) {
         </tr>
       </table>
 
-      <p style="font-family:Georgia,serif; font-size:17px; color:#1a2b4a; margin:0 0 12px; font-weight:400;">
+      <p style="font-family:Georgia,serif; font-size:17px; color:${C.primary}; margin:0 0 12px; font-weight:400;">
         A few things to prepare:
       </p>
-      <ul style="color:#5e6470; font-size:14px; line-height:1.8; margin:0 0 24px; padding-left:20px;">
+      <ul style="color:${C.inkSoft}; font-size:14px; line-height:1.8; margin:0 0 24px; padding-left:20px;">
         <li>Clear access to the main areas you'd like cleaned</li>
         <li>Secure any pets during the visit</li>
         <li>Leave a note for your cleaner if there's anything specific to focus on</li>
       </ul>
 
-      <p style="color:#5e6470; font-size:14px; line-height:1.7;">
+      <p style="color:${C.inkSoft}; font-size:14px; line-height:1.7;">
         Questions or need to reschedule? Reply to this email or reach us at
-        <a href="mailto:hello@crisphomeco.com" style="color:#9eaa8f; text-decoration:none;">hello@crisphomeco.com</a>.
+        <a href="mailto:${BIZ.email}" style="color:${C.accent}; text-decoration:none;">${BIZ.email}</a>.
       </p>
     `,
   })
@@ -308,17 +309,17 @@ export async function sendReminderEmail(bookingId: string) {
 export async function sendReviewRequestEmail(bookingId: string) {
   const d = await fetchEmailData(bookingId)
 
-  const GOOGLE_REVIEW_URL = 'https://g.page/r/CrisphomeCo/review'
+  const GOOGLE_REVIEW_URL = siteConfig.integrations.googleReviewUrl ?? BIZ.siteUrl
 
   const html = emailShell({
     preheader: `How did your clean go, ${d.firstName}? We'd love to hear from you.`,
     body: `
-      <h1 style="font-family:Georgia,serif; font-size:28px; color:#1a2b4a; margin:0 0 8px; font-weight:400;">
+      <h1 style="font-family:Georgia,serif; font-size:28px; color:${C.primary}; margin:0 0 8px; font-weight:400;">
         How was your clean, ${d.firstName}?
       </h1>
-      <p style="color:#5e6470; font-size:15px; margin:0 0 24px; line-height:1.6;">
+      <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 24px; line-height:1.6;">
         We hope your home is feeling crisp. It would mean the world to us if you took
-        60 seconds to leave a quick review — it helps other Salt Lake City homeowners
+        60 seconds to leave a quick review — it helps other ${BIZ.city} homeowners
         find us and helps us keep our standards high.
       </p>
 
@@ -326,7 +327,7 @@ export async function sendReviewRequestEmail(bookingId: string) {
         <tr>
           <td align="center">
             <a href="${GOOGLE_REVIEW_URL}"
-               style="display:inline-block; background:#9eaa8f; color:#1a2b4a; text-decoration:none;
+               style="display:inline-block; background:${C.accent}; color:${C.primary}; text-decoration:none;
                       font-size:15px; font-weight:600; padding:14px 32px; border-radius:6px;
                       letter-spacing:0.01em;">
               Leave a Google Review ★
@@ -336,23 +337,23 @@ export async function sendReviewRequestEmail(bookingId: string) {
       </table>
 
       <table width="100%" cellpadding="0" cellspacing="0"
-             style="background:#f3f5f2; border-radius:8px; margin-bottom:24px;">
+             style="background:${C.surface}; border-radius:8px; margin-bottom:24px;">
         <tr>
           <td style="padding:20px 24px;">
             <p style="margin:0 0 6px; font-size:11px; text-transform:uppercase;
-                      letter-spacing:0.1em; color:#8a93a3;">Your clean</p>
-            <p style="margin:0; font-size:15px; color:#2b2b2b; font-weight:500;">
+                      letter-spacing:0.1em; color:${C.muted};">Your clean</p>
+            <p style="margin:0; font-size:15px; color:${C.ink}; font-weight:500;">
               ${d.formattedDate} · ${d.sizeBandLabel}
             </p>
           </td>
         </tr>
       </table>
 
-      <p style="color:#5e6470; font-size:14px; line-height:1.7; margin-bottom:8px;">
+      <p style="color:${C.inkSoft}; font-size:14px; line-height:1.7; margin-bottom:8px;">
         If anything wasn't perfect, please reply to this email directly — we'll make it right.
       </p>
-      <p style="color:#5e6470; font-size:14px; line-height:1.7;">
-        Thank you for choosing Crisp Home Co.
+      <p style="color:${C.inkSoft}; font-size:14px; line-height:1.7;">
+        Thank you for choosing ${BIZ.name}
       </p>
     `,
   })
@@ -375,24 +376,24 @@ export async function sendReferralRewardEmail(
 ) {
   const firstName = referrerName.split(' ')[0]
   const html = emailShell({
-    preheader: `${referredName} just booked — you've earned $50 off your next clean.`,
+    preheader: `${referredName} just booked — you've earned $${REF.getAmount} off your next clean.`,
     body: `
-      <h1 style="font-family:Georgia,serif; font-size:28px; color:#1a2b4a; margin:0 0 8px; font-weight:400;">
+      <h1 style="font-family:Georgia,serif; font-size:28px; color:${C.primary}; margin:0 0 8px; font-weight:400;">
         Your referral paid off, ${firstName}.
       </h1>
-      <p style="color:#5e6470; font-size:15px; margin:0 0 24px; line-height:1.6;">
-        ${referredName} just completed their first Crisp clean using your referral link.
-        As a thank-you, here's <strong style="color:#1a2b4a;">$50 off</strong> your next booking.
+      <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 24px; line-height:1.6;">
+        ${referredName} just completed their first clean using your referral link.
+        As a thank-you, here's <strong style="color:${C.primary};">$${REF.getAmount} off</strong> your next booking.
       </p>
 
       <table width="100%" cellpadding="0" cellspacing="0"
-             style="background:#1a2b4a; border-radius:8px; margin-bottom:28px;">
+             style="background:${C.primary}; border-radius:8px; margin-bottom:28px;">
         <tr>
           <td align="center" style="padding:24px;">
             <p style="margin:0 0 6px; font-size:11px; text-transform:uppercase;
-                      letter-spacing:0.12em; color:#9eaa8f;">Your reward code</p>
+                      letter-spacing:0.12em; color:${C.accent};">Your reward code</p>
             <p style="margin:0; font-family:Georgia,serif; font-size:32px;
-                      color:#fffdf9; letter-spacing:0.08em;">${rewardCode}</p>
+                      color:${C.paper}; letter-spacing:0.08em;">${rewardCode}</p>
           </td>
         </tr>
       </table>
@@ -401,7 +402,7 @@ export async function sendReferralRewardEmail(
         <tr>
           <td align="center">
             <a href="${BRAND_URL}/book"
-               style="display:inline-block; background:#9eaa8f; color:#1a2b4a; text-decoration:none;
+               style="display:inline-block; background:${C.accent}; color:${C.primary}; text-decoration:none;
                       font-size:15px; font-weight:600; padding:14px 32px; border-radius:6px;">
               Book My Next Clean →
             </a>
@@ -409,9 +410,9 @@ export async function sendReferralRewardEmail(
         </tr>
       </table>
 
-      <p style="color:#5e6470; font-size:13px; line-height:1.7;">
+      <p style="color:${C.inkSoft}; font-size:13px; line-height:1.7;">
         Enter the code above at checkout. Valid for 90 days. Thank you for spreading the word —
-        you're what makes Crisp Home Co. grow.
+        you're what makes ${BIZ.name} grow.
       </p>
     `,
   })
@@ -419,7 +420,7 @@ export async function sendReferralRewardEmail(
   await resend.emails.send({
     from:    FROM,
     to:      referrerEmail,
-    subject: `You've earned $50 off — ${referredName} just booked!`,
+    subject: `You've earned $${REF.getAmount} off — ${referredName} just booked!`,
     html,
   })
 }
@@ -433,11 +434,11 @@ export async function sendAbandonedBookingEmail(
   const html = emailShell({
     preheader: 'You left something behind — your booking is waiting.',
     body: `
-      <h1 style="font-family:Georgia,serif; font-size:28px; color:#1a2b4a; margin:0 0 8px; font-weight:400;">
+      <h1 style="font-family:Georgia,serif; font-size:28px; color:${C.primary}; margin:0 0 8px; font-weight:400;">
         You left something behind, ${firstName}.
       </h1>
-      <p style="color:#5e6470; font-size:15px; margin:0 0 24px; line-height:1.6;">
-        It looks like you started a booking with Crisp Home Co. but didn't finish.
+      <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 24px; line-height:1.6;">
+        It looks like you started a booking with ${BIZ.name} but didn't finish.
         Your price is saved — it only takes 2 more minutes to confirm your clean.
       </p>
 
@@ -445,7 +446,7 @@ export async function sendAbandonedBookingEmail(
         <tr>
           <td align="center">
             <a href="${BRAND_URL}/book"
-               style="display:inline-block; background:#9eaa8f; color:#1a2b4a; text-decoration:none;
+               style="display:inline-block; background:${C.accent}; color:${C.primary}; text-decoration:none;
                       font-size:15px; font-weight:600; padding:14px 32px; border-radius:6px;">
               Complete My Booking →
             </a>
@@ -454,26 +455,26 @@ export async function sendAbandonedBookingEmail(
       </table>
 
       <table width="100%" cellpadding="0" cellspacing="0"
-             style="background:#f3f5f2; border-radius:8px; margin-bottom:24px;">
+             style="background:${C.surface}; border-radius:8px; margin-bottom:24px;">
         <tr>
           <td style="padding:20px 24px;">
-            <p style="margin:0 0 10px; font-size:14px; color:#5e6470; line-height:1.6;">
+            <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">
               ✓ &nbsp;Flat-rate pricing — no hourly surprises
             </p>
-            <p style="margin:0 0 10px; font-size:14px; color:#5e6470; line-height:1.6;">
+            <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">
               ✓ &nbsp;Same-week availability
             </p>
-            <p style="margin:0 0 10px; font-size:14px; color:#5e6470; line-height:1.6;">
+            <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">
               ✓ &nbsp;Vetted, insured local cleaners
             </p>
-            <p style="margin:0; font-size:14px; color:#5e6470; line-height:1.6;">
+            <p style="margin:0; font-size:14px; color:${C.inkSoft}; line-height:1.6;">
               ✓ &nbsp;Satisfaction guaranteed
             </p>
           </td>
         </tr>
       </table>
 
-      <p style="color:#5e6470; font-size:14px; line-height:1.7;">
+      <p style="color:${C.inkSoft}; font-size:14px; line-height:1.7;">
         Questions? Reply to this email — we're happy to help.
       </p>
     `,
@@ -503,20 +504,20 @@ interface LeadEmail {
 export async function sendLeadNotificationToAdmin(lead: LeadEmail) {
   const row = (label: string, value?: string | null) =>
     value
-      ? `<tr><td style="padding:6px 0; color:#8a93a3; font-size:13px; width:140px;">${label}</td>
-         <td style="padding:6px 0; color:#2b2b2b; font-size:14px;">${value}</td></tr>`
+      ? `<tr><td style="padding:6px 0; color:${C.muted}; font-size:13px; width:140px;">${label}</td>
+         <td style="padding:6px 0; color:${C.ink}; font-size:14px;">${value}</td></tr>`
       : ''
 
   const html = emailShell({
     preheader: `New lead: ${lead.name} — ${lead.phone}`,
     body: `
-      <h1 style="font-family:Georgia,serif; font-size:26px; color:#1a2b4a; margin:0 0 6px; font-weight:400;">
+      <h1 style="font-family:Georgia,serif; font-size:26px; color:${C.primary}; margin:0 0 6px; font-weight:400;">
         🔥 New lead — call them back fast.
       </h1>
-      <p style="color:#5e6470; font-size:14px; margin:0 0 24px; line-height:1.6;">
+      <p style="color:${C.inkSoft}; font-size:14px; margin:0 0 24px; line-height:1.6;">
         Speed wins. The faster you reach out, the more likely they book.
       </p>
-      <table width="100%" cellpadding="0" cellspacing="0" style="background:#f3f5f2; border-radius:8px; padding:8px 20px; margin-bottom:24px;">
+      <table width="100%" cellpadding="0" cellspacing="0" style="background:${C.surface}; border-radius:8px; padding:8px 20px; margin-bottom:24px;">
         <tr><td style="padding:8px 0;">
           <table width="100%" cellpadding="0" cellspacing="0">
             ${row('Name', lead.name)}
@@ -532,7 +533,7 @@ export async function sendLeadNotificationToAdmin(lead: LeadEmail) {
       <table width="100%" cellpadding="0" cellspacing="0">
         <tr><td align="center">
           <a href="tel:${(lead.phone || '').replace(/[^0-9+]/g, '')}"
-             style="display:inline-block; background:#9eaa8f; color:#1a2b4a; text-decoration:none;
+             style="display:inline-block; background:${C.accent}; color:${C.primary}; text-decoration:none;
                     font-size:15px; font-weight:600; padding:14px 32px; border-radius:6px;">
             Call ${lead.name.split(' ')[0]} now →
           </a>
@@ -557,36 +558,36 @@ export async function sendLeadConfirmationToCustomer(lead: LeadEmail) {
   const html = emailShell({
     preheader: `Thanks ${firstName} — we'll be in touch shortly.`,
     body: `
-      <h1 style="font-family:Georgia,serif; font-size:28px; color:#1a2b4a; margin:0 0 8px; font-weight:400;">
+      <h1 style="font-family:Georgia,serif; font-size:28px; color:${C.primary}; margin:0 0 8px; font-weight:400;">
         Thanks, ${firstName} — we've got your request.
       </h1>
-      <p style="color:#5e6470; font-size:15px; margin:0 0 24px; line-height:1.6;">
-        A member of the Crisp Home Co. team will reach out shortly with your quote
+      <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 24px; line-height:1.6;">
+        A member of the ${BIZ.name} team will reach out shortly with your quote
         and to answer any questions. We typically respond within a couple of hours
         during business hours (9 AM–7 PM MT).
       </p>
       <table width="100%" cellpadding="0" cellspacing="0"
-             style="background:#f3f5f2; border-radius:8px; margin-bottom:24px;">
+             style="background:${C.surface}; border-radius:8px; margin-bottom:24px;">
         <tr><td style="padding:20px 24px;">
-          <p style="margin:0 0 10px; font-size:14px; color:#5e6470; line-height:1.6;">✓ &nbsp;Flat-rate pricing — no hourly surprises</p>
-          <p style="margin:0 0 10px; font-size:14px; color:#5e6470; line-height:1.6;">✓ &nbsp;Background-checked, insured local cleaners</p>
-          <p style="margin:0 0 10px; font-size:14px; color:#5e6470; line-height:1.6;">✓ &nbsp;Same-week availability</p>
-          <p style="margin:0; font-size:14px; color:#5e6470; line-height:1.6;">✓ &nbsp;100% satisfaction guarantee</p>
+          <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">✓ &nbsp;Flat-rate pricing — no hourly surprises</p>
+          <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">✓ &nbsp;Background-checked, insured local cleaners</p>
+          <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">✓ &nbsp;Same-week availability</p>
+          <p style="margin:0; font-size:14px; color:${C.inkSoft}; line-height:1.6;">✓ &nbsp;100% satisfaction guarantee</p>
         </td></tr>
       </table>
-      <p style="color:#5e6470; font-size:15px; margin:0 0 24px; line-height:1.6;">
+      <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 24px; line-height:1.6;">
         Can't wait? You can see your exact price and book online right now:
       </p>
       <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8px;">
         <tr><td align="center">
           <a href="${BRAND_URL}/book"
-             style="display:inline-block; background:#9eaa8f; color:#1a2b4a; text-decoration:none;
+             style="display:inline-block; background:${C.accent}; color:${C.primary}; text-decoration:none;
                     font-size:15px; font-weight:600; padding:14px 32px; border-radius:6px;">
             See My Instant Price →
           </a>
         </td></tr>
       </table>
-      <p style="color:#8a93a3; font-size:13px; margin:20px 0 0; line-height:1.6;">
+      <p style="color:${C.muted}; font-size:13px; margin:20px 0 0; line-height:1.6;">
         Questions? Just reply to this email — we're happy to help.
       </p>
     `,
@@ -595,7 +596,7 @@ export async function sendLeadConfirmationToCustomer(lead: LeadEmail) {
   await resend.emails.send({
     from:    FROM,
     to:      lead.email,
-    subject: `Thanks ${firstName} — your Crisp Home Co. quote is on the way`,
+    subject: `Thanks ${firstName} — your ${BIZ.name} quote is on the way`,
     html,
   })
 }
@@ -610,15 +611,15 @@ function emailShell({ preheader, body }: { preheader: string; body: string }): s
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Crisp Home Co.</title>
+  <title>${BIZ.name}</title>
   <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
 </head>
-<body style="margin:0; padding:0; background:#f3f5f2; -webkit-text-size-adjust:100%;">
+<body style="margin:0; padding:0; background:${C.surface}; -webkit-text-size-adjust:100%;">
   <!-- Preheader text (hidden) -->
-  <div style="display:none; max-height:0; overflow:hidden; color:#f3f5f2;">${preheader}</div>
+  <div style="display:none; max-height:0; overflow:hidden; color:${C.surface};">${preheader}</div>
 
   <!-- Wrapper -->
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f3f5f2;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:${C.surface};">
     <tr>
       <td align="center" style="padding:40px 16px 48px;">
 
@@ -627,32 +628,32 @@ function emailShell({ preheader, body }: { preheader: string; body: string }): s
 
           <!-- Header -->
           <tr>
-            <td style="background:linear-gradient(135deg,#1a2b4a 0%,#11203b 100%); border-radius:12px 12px 0 0; padding:28px 40px;">
-              <p style="font-family:Georgia,'Times New Roman',serif; color:#fffdf9; font-size:20px; margin:0; font-weight:400; letter-spacing:-0.01em;">
-                Crisp Home Co.
+            <td style="background:linear-gradient(135deg,${C.primary} 0%,${C.primaryDeep} 100%); border-radius:12px 12px 0 0; padding:28px 40px;">
+              <p style="font-family:Georgia,'Times New Roman',serif; color:${C.paper}; font-size:20px; margin:0; font-weight:400; letter-spacing:-0.01em;">
+                ${BIZ.name}
               </p>
-              <p style="color:#9eaa8f; font-size:12px; margin:5px 0 0; font-style:italic; font-family:Georgia,serif;">
-                &ldquo;Come home to crisp.&rdquo;
+              <p style="color:${C.accent}; font-size:12px; margin:5px 0 0; font-style:italic; font-family:Georgia,serif;">
+                &ldquo;${BIZ.tagline}&rdquo;
               </p>
             </td>
           </tr>
 
           <!-- Body -->
           <tr>
-            <td style="background:#fffdf9; padding:36px 40px;">
+            <td style="background:${C.paper}; padding:36px 40px;">
               ${body}
             </td>
           </tr>
 
           <!-- Footer -->
           <tr>
-            <td style="background:#f3f5f2; border-radius:0 0 12px 12px; padding:20px 40px; text-align:center; border-top:1px solid #e4e8e1;">
-              <p style="color:#8a93a3; font-size:12px; margin:0; line-height:1.6;">
-                Salt Lake City, Utah &nbsp;·&nbsp;
-                <a href="mailto:hello@crisphomeco.com" style="color:#8a93a3; text-decoration:none;">hello@crisphomeco.com</a>
+            <td style="background:${C.surface}; border-radius:0 0 12px 12px; padding:20px 40px; text-align:center; border-top:1px solid ${C.surfaceDeep};">
+              <p style="color:${C.muted}; font-size:12px; margin:0; line-height:1.6;">
+                ${BIZ.serviceAreaLabel} &nbsp;·&nbsp;
+                <a href="mailto:${BIZ.email}" style="color:${C.muted}; text-decoration:none;">${BIZ.email}</a>
               </p>
               <p style="color:#b0b8c4; font-size:11px; margin:6px 0 0;">
-                © ${new Date().getFullYear()} Crisp Home Co. All rights reserved.
+                © ${new Date().getFullYear()} ${BIZ.name} All rights reserved.
               </p>
             </td>
           </tr>
@@ -668,7 +669,7 @@ function emailShell({ preheader, body }: { preheader: string; body: string }): s
 function detailRow(label: string, value: string): string {
   return `
   <tr>
-    <td style="padding:6px 0; color:#8a93a3; font-size:13px; width:120px; vertical-align:top;">${label}</td>
-    <td style="padding:6px 0; color:#2b2b2b; font-size:13px; font-weight:500;">${value}</td>
+    <td style="padding:6px 0; color:${C.muted}; font-size:13px; width:120px; vertical-align:top;">${label}</td>
+    <td style="padding:6px 0; color:${C.ink}; font-size:13px; font-weight:500;">${value}</td>
   </tr>`
 }

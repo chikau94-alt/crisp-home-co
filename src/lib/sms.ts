@@ -1,3 +1,4 @@
+import { siteConfig } from '@config/site.config'
 import twilio from 'twilio'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 
@@ -37,7 +38,7 @@ export async function sendBookingSMS(bookingId: string): Promise<void> {
     `📅 ${booking.scheduled_date} · ${booking.arrival_window}`,
     `🔁 ${booking.frequency} · ${booking.size_band}`,
     `💰 $${price} today`,
-    `🔗 crisphomeco.com/admin`,
+    `🔗 ${siteConfig.business.domain}/admin`,
   ].join('\n')
 
   await client.messages.create({
@@ -68,7 +69,7 @@ export async function sendLeadSMS(lead: LeadSMS): Promise<void> {
   if (lead.sizeBand)         lines.push(`🏠 ${lead.sizeBand}`)
   if (lead.serviceType)      lines.push(`🧽 ${lead.serviceType}`)
   if (lead.preferredContact) lines.push(`💬 Prefers: ${lead.preferredContact}`)
-  lines.push(`🔗 crisphomeco.com/admin`)
+  lines.push(`🔗 ${siteConfig.business.domain}/admin`)
 
   await client.messages.create({
     body: lines.join('\n'),

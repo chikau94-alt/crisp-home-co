@@ -1,10 +1,11 @@
+import { siteConfig } from '@config/site.config'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import LeadCard, { type Lead } from './LeadCard'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Leads — Crisp Home Co.' }
+export const metadata = { title: `Leads — ${siteConfig.business.name}` }
 
 export default async function LeadsPage() {
   const supabase = await createClient()

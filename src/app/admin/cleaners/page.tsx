@@ -1,10 +1,11 @@
+import { siteConfig } from '@config/site.config'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import CleanersManager from './CleanersManager'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Cleaners — Crisp Home Co.' }
+export const metadata = { title: `Cleaners — ${siteConfig.business.name}` }
 
 export default async function CleanersPage() {
   const supabase = await createClient()

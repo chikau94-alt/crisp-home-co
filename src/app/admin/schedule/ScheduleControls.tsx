@@ -1,8 +1,9 @@
 'use client'
 
 import { useRouter, usePathname, useSearchParams } from 'next/navigation'
+import { ARRIVAL_WINDOWS } from '@/lib/pricing'
 
-const WINDOWS = ['8-10', '10-12', '12-2', '2-4', '4-6']
+const WINDOWS = ARRIVAL_WINDOWS.map(w => w.id)
 
 export function ViewToggle({ view }: { view: 'day' | 'week' }) {
   const router       = useRouter()

@@ -1,8 +1,9 @@
+import { siteConfig } from '@config/site.config'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
-import { SIZE_BANDS, FREQUENCIES, fmt } from '@/lib/pricing'
+import { SIZE_BANDS, FREQUENCIES, fmt, WINDOW_LABELS } from '@/lib/pricing'
 import AssignCleanerDropdown from './AssignCleanerDropdown'
 
 interface BookingRow {
@@ -25,14 +26,11 @@ interface BookingRow {
 interface CleanerOption { id: string; name: string }
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Admin — Crisp Home Co.' }
+export const metadata = { title: `Admin — ${siteConfig.business.name}` }
 
 const SIZE_LABEL: Record<string, string> = Object.fromEntries(SIZE_BANDS.map(b => [b.id, b.label]))
 const FREQ_LABEL: Record<string, string> = Object.fromEntries(FREQUENCIES.map(f => [f.id, f.label]))
-const WINDOW_LABEL: Record<string, string> = {
-  '8-10':  '8–10 AM', '10-12': '10 AM–12 PM',
-  '12-2':  '12–2 PM', '2-4':   '2–4 PM', '4-6':   '4–6 PM',
-}
+const WINDOW_LABEL = WINDOW_LABELS
 const STATUS_STYLES: Record<string, string> = {
   pending:   'bg-amber-50 text-amber-700 border-amber-200',
   confirmed: 'bg-blue-50 text-blue-700 border-blue-200',

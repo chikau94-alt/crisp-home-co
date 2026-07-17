@@ -1,5 +1,6 @@
 'use server'
 
+import { siteConfig } from '@config/site.config'
 import { getStripe } from '@/lib/stripe'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { calculatePrice, fmt, type SizeBand, type Frequency, type AddOns } from '@/lib/pricing'
@@ -66,7 +67,7 @@ export async function createPaymentSession(
     currency:            'usd',
     customer:            stripeCustomer.id,
     setup_future_usage:  isRecurring ? 'off_session' : undefined,
-    description:         `Crisp Home Co. — ${isRecurring ? 'first deep clean (recurring plan)' : 'one-time deep clean'}`,
+    description:         `${siteConfig.business.name} — ${isRecurring ? 'first deep clean (recurring plan)' : 'one-time deep clean'}`,
     metadata: {
       sizeBand, frequency, scheduledDate, arrivalWindow,
       address, name, email,
@@ -85,7 +86,7 @@ export async function createPaymentSession(
   // ── 4. Insert address row ─────────────────────────────────────────────────────
   const { data: addr, error: addrErr } = await db
     .from('addresses')
-    .insert({ customer_id: customer.id, street: address, city: 'Salt Lake City', state: 'UT', notes: notes || null })
+    .insert({ customer_id: customer.id, street: address, city: siteConfig.business.city, state: siteConfig.business.state, notes: notes || null })
     .select('id')
     .single()
 
@@ -175,7 +176,7 @@ export async function chargeRecurringVisit(bookingId: string): Promise<void> {
     currency:       'usd',
     customer:       customer.stripe_customer_id,
     payment_method: customer.stripe_payment_method_id,
-    description:    `Crisp Home Co. — recurring visit charge`,
+    description:    `${siteConfig.business.name} — recurring visit charge`,
     off_session:    true,
     confirm:        true,
     metadata:       { bookingId },

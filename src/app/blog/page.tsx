@@ -1,10 +1,11 @@
+import { siteConfig } from '@config/site.config'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { BLOG_POSTS, getBlogCategories } from '@/lib/blog'
+import { BLOG_POSTS, getBlogCategories } from '@config/content/blog'
 
 export const metadata: Metadata = {
-  title: 'Home Cleaning Blog — Salt Lake City | Crisp Home Co.',
-  description: 'Tips, guides, and pricing info for Salt Lake City homeowners. Learn how to find a great cleaner, what things cost, and how to keep your home consistently crisp.',
+  title: `Home Cleaning Blog — ${siteConfig.business.city} | ${siteConfig.business.name}`,
+  description: `Tips, guides, and pricing info for ${siteConfig.business.city} homeowners. Learn how to find a great cleaner, what things cost, and how to keep your home consistently crisp.`,
 }
 
 export default function BlogIndexPage() {
@@ -14,17 +15,17 @@ export default function BlogIndexPage() {
     <div className="min-h-screen bg-cream font-[family-name:var(--font-body)]">
 
       {/* Header */}
-      <div style={{ background: 'linear-gradient(135deg, #1a2b4a 0%, #11203b 100%)' }}
+      <div style={{ background: 'linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-deep) 100%)' }}
            className="px-6 py-16 md:py-24">
         <div className="max-w-3xl mx-auto">
           <Link href="/" className="font-[family-name:var(--font-display)] text-white text-lg mb-8 block">
-            Crisp Home Co.
+            {siteConfig.branding.logo.text}
           </Link>
           <h1 className="font-[family-name:var(--font-display)] text-white text-4xl md:text-5xl leading-tight mb-4">
             Home Cleaning Guides
           </h1>
           <p className="text-white/60 text-lg leading-relaxed">
-            Tips, pricing, and guides for Salt Lake City homeowners.
+            Tips, pricing, and guides for {siteConfig.business.city} homeowners.
           </p>
         </div>
       </div>

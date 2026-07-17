@@ -2,39 +2,70 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
-import { getNeighborhood, NEIGHBORHOOD_SLUGS } from '@/lib/neighborhoods'
+import { getNeighborhood, NEIGHBORHOOD_SLUGS, AREA_PAGE_COPY } from '@config/content/areas'
+import { getServicePage, SERVICE_SLUGS } from '@config/content/services'
+import { siteConfig } from '@config/site.config'
+import ServiceLandingPage from '@/components/ServiceLandingPage'
 import SlotsCounter from './SlotsCounter'
 import PromoCode from './PromoCode'
 
 export const revalidate = 60
 
-interface Props { params: Promise<{ neighborhood: string }> }
+const { business, branding, marketing } = siteConfig
 
+interface Props { params: Promise<{ slug: string }> }
+
+// One dynamic route serves both service landing pages and area landing pages.
 export async function generateStaticParams() {
-  return NEIGHBORHOOD_SLUGS.map(slug => ({ neighborhood: slug }))
+  return [...SERVICE_SLUGS, ...NEIGHBORHOOD_SLUGS].map(slug => ({ slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { neighborhood: slug } = await params
+  const { slug } = await params
+
+  const service = getServicePage(slug)
+  if (service) {
+    return {
+      title:       service.seoTitle,
+      description: service.seoDescription,
+      openGraph: {
+        title:       service.seoTitle,
+        description: service.seoDescription,
+        url:         `${business.siteUrl}/${slug}`,
+      },
+      alternates: { canonical: `${business.siteUrl}/${slug}` },
+    }
+  }
+
   const n = getNeighborhood(slug)
   if (!n) return {}
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://crisphomeco.com'
   return {
     title: n.seoTitle,
     description: n.seoDescription,
     openGraph: {
       title: n.seoTitle,
       description: n.seoDescription,
-      url: `${siteUrl}/${slug}`,
-      siteName: 'Crisp Home Co.',
+      url: `${business.siteUrl}/${slug}`,
+      siteName: business.name,
       type: 'website',
     },
-    alternates: { canonical: `${siteUrl}/${slug}` },
+    alternates: { canonical: `${business.siteUrl}/${slug}` },
   }
 }
 
-export default async function NeighborhoodPage({ params }: Props) {
-  const { neighborhood: slug } = await params
+/** Render `*word*` markers as italics. */
+function renderEm(text: string) {
+  return text.split('*').map((part, i) =>
+    i % 2 === 1 ? <em key={i}>{part}</em> : <span key={i}>{part}</span>
+  )
+}
+
+export default async function SlugPage({ params }: Props) {
+  const { slug } = await params
+
+  const service = getServicePage(slug)
+  if (service) return <ServiceLandingPage page={service} />
+
   const n = getNeighborhood(slug)
   if (!n) notFound()
 
@@ -45,7 +76,7 @@ export default async function NeighborhoodPage({ params }: Props) {
     .eq('slug', slug)
     .single()
 
-  const slotsRemaining = campaign?.slots_remaining ?? 5
+  const slotsRemaining = campaign?.slots_remaining ?? marketing.areaOffer.defaultSlots
 
   const expiryDate = new Date()
   expiryDate.setDate(expiryDate.getDate() + 30)
@@ -54,7 +85,9 @@ export default async function NeighborhoodPage({ params }: Props) {
   const promoCode = n.slug
     .split('-')
     .map(w => w.toUpperCase())
-    .join('') + '30'
+    .join('') + String(marketing.areaOffer.percent)
+
+  const referral = marketing.referral
 
   return (
     <div className="min-h-screen bg-cream font-[family-name:var(--font-body)]">
@@ -62,7 +95,7 @@ export default async function NeighborhoodPage({ params }: Props) {
       {/* Nav */}
       <header className="bg-navy px-6 py-4 flex items-center justify-between">
         <Link href="/" className="font-[family-name:var(--font-display)] text-white text-lg tracking-tight">
-          Crisp Home Co.
+          {branding.logo.text}
         </Link>
         <Link
           href="/book"
@@ -73,7 +106,7 @@ export default async function NeighborhoodPage({ params }: Props) {
       </header>
 
       {/* Hero */}
-      <section style={{ background: 'linear-gradient(135deg, #1a2b4a 0%, #11203b 100%)' }} className="px-6 py-20 md:py-28 text-center">
+      <section style={{ background: 'linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-deep) 100%)' }} className="px-6 py-20 md:py-28 text-center">
         <p className="text-sage-soft text-sm tracking-widest uppercase mb-4">Now serving {n.name}</p>
         <h1 className="font-[family-name:var(--font-display)] text-white text-4xl md:text-6xl font-normal leading-tight mb-6 max-w-3xl mx-auto">
           {n.headline.split(n.name).map((part, i, arr) => (
@@ -101,8 +134,10 @@ export default async function NeighborhoodPage({ params }: Props) {
         <div className="bg-white rounded-2xl border border-cream-deep shadow-sm overflow-hidden">
           <div className="px-8 py-6 border-b border-cream-deep text-center">
             <p className="text-mist text-xs tracking-widest uppercase mb-1">Introductory offer · {n.name}</p>
-            <h2 className="font-[family-name:var(--font-display)] text-navy text-3xl font-normal mb-2">30% off your first clean</h2>
-            <p className="text-ink-soft text-sm">Exclusively for {n.name} neighbors. Limited slots.</p>
+            <h2 className="font-[family-name:var(--font-display)] text-navy text-3xl font-normal mb-2">
+              {marketing.areaOffer.percent}% off your first clean
+            </h2>
+            <p className="text-ink-soft text-sm">{AREA_PAGE_COPY.offerSub.replace('{area}', n.name)}</p>
           </div>
           <div className="px-8 py-8 flex flex-col items-center gap-4">
             <PromoCode code={promoCode} expiryStr={expiryStr} />
@@ -122,17 +157,13 @@ export default async function NeighborhoodPage({ params }: Props) {
           How it works
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            { step: '1', title: 'Get instant pricing', body: 'Pick your home size and frequency. See your exact price — no callbacks, no estimates.' },
-            { step: '2', title: 'Choose your day', body: 'Pick a date and 2-hour arrival window that works for you.' },
-            { step: '3', title: 'We handle the rest', body: `A vetted Crisp cleaner arrives in ${n.name} on time. You come home to crisp.` },
-          ].map(({ step, title, body }) => (
-            <div key={step} className="bg-white rounded-xl border border-cream-deep shadow-sm px-6 py-6 flex flex-col gap-3">
+          {AREA_PAGE_COPY.steps.map(({ title, body }, i) => (
+            <div key={title} className="bg-white rounded-xl border border-cream-deep shadow-sm px-6 py-6 flex flex-col gap-3">
               <span className="w-9 h-9 rounded-full bg-sage/20 text-navy font-bold text-sm flex items-center justify-center">
-                {step}
+                {i + 1}
               </span>
               <h3 className="font-semibold text-ink text-base">{title}</h3>
-              <p className="text-ink-soft text-sm leading-relaxed">{body}</p>
+              <p className="text-ink-soft text-sm leading-relaxed">{body.replace('{area}', n.name)}</p>
             </div>
           ))}
         </div>
@@ -149,7 +180,7 @@ export default async function NeighborhoodPage({ params }: Props) {
               <div key={i} className="bg-white rounded-xl border border-cream-deep shadow-sm px-6 py-6 flex flex-col gap-3">
                 <div className="flex gap-0.5">
                   {Array.from({ length: t.stars }).map((_, j) => (
-                    <svg key={j} width="16" height="16" viewBox="0 0 24 24" fill="#9eaa8f">
+                    <svg key={j} width="16" height="16" viewBox="0 0 24 24" fill="var(--color-sage)">
                       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                     </svg>
                   ))}
@@ -163,31 +194,33 @@ export default async function NeighborhoodPage({ params }: Props) {
       )}
 
       {/* Referral */}
-      <section style={{ background: 'linear-gradient(135deg, #1a2b4a 0%, #11203b 100%)' }} className="px-6 py-16">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="text-sage-soft text-sm tracking-widest uppercase mb-3">Referral program</p>
-          <h2 className="font-[family-name:var(--font-display)] text-white text-4xl font-normal mb-4">
-            Give $50, Get $50
-          </h2>
-          <p className="text-sage-soft/80 text-lg mb-3 leading-relaxed">
-            Refer a {n.name} neighbor and you both get $50 off your next clean.
-          </p>
-          <p className="text-sage-soft/60 text-sm mb-8">
-            After your first booking, we'll email you a personal referral link to share.
-          </p>
-          <Link
-            href="/book"
-            className="inline-block bg-sage text-navy font-bold px-8 py-3.5 rounded-lg hover:bg-sage-soft transition-colors"
-          >
-            Book first, then refer →
-          </Link>
-        </div>
-      </section>
+      {referral.enabled && (
+        <section style={{ background: 'linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-deep) 100%)' }} className="px-6 py-16">
+          <div className="max-w-2xl mx-auto text-center">
+            <p className="text-sage-soft text-sm tracking-widest uppercase mb-3">Referral program</p>
+            <h2 className="font-[family-name:var(--font-display)] text-white text-4xl font-normal mb-4">
+              Give ${referral.giveAmount}, Get ${referral.getAmount}
+            </h2>
+            <p className="text-sage-soft/80 text-lg mb-3 leading-relaxed">
+              Refer a {n.name} neighbor and you both get ${referral.getAmount} off your next clean.
+            </p>
+            <p className="text-sage-soft/60 text-sm mb-8">
+              After your first booking, we&apos;ll email you a personal referral link to share.
+            </p>
+            <Link
+              href="/book"
+              className="inline-block bg-sage text-navy font-bold px-8 py-3.5 rounded-lg hover:bg-sage-soft transition-colors"
+            >
+              Book first, then refer →
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* Final CTA */}
       <section className="bg-cream-deep px-6 py-16 text-center">
         <h2 className="font-[family-name:var(--font-display)] text-navy text-3xl font-normal mb-3">
-          Ready for a <em>crisp</em> home?
+          {renderEm(AREA_PAGE_COPY.finalCtaTitle)}
         </h2>
         <p className="text-ink-soft mb-8 max-w-md mx-auto">
           Only {slotsRemaining} introductory slot{slotsRemaining !== 1 ? 's' : ''} left this month for {n.name}. Book in under 2 minutes.
@@ -202,8 +235,8 @@ export default async function NeighborhoodPage({ params }: Props) {
 
       {/* Footer */}
       <footer className="bg-navy px-6 py-8 text-center">
-        <p className="font-[family-name:var(--font-display)] text-white text-base mb-1">Crisp Home Co.</p>
-        <p className="text-sage-soft/60 text-xs">Salt Lake City, Utah · hello@crisphomeco.com</p>
+        <p className="font-[family-name:var(--font-display)] text-white text-base mb-1">{business.name}</p>
+        <p className="text-sage-soft/60 text-xs">{business.serviceAreaLabel} · {business.email}</p>
         <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1">
           {NEIGHBORHOOD_SLUGS.filter(s => s !== slug).slice(0, 8).map(s => {
             const nb = getNeighborhood(s)

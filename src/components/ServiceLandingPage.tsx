@@ -1,21 +1,24 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import type { ServicePage } from '@/lib/services'
+import type { ServicePage } from '@config/content/services'
+import { siteConfig } from '@config/site.config'
+
+const { business, copy } = siteConfig
 
 const SCHEMA_ORG = (page: ServicePage) => {
   const base = {
     '@context': 'https://schema.org',
     '@type': page.schema,
-    name: page.schema === 'LocalBusiness' ? 'Crisp Home Co.' : page.hero.headline,
+    name: page.schema === 'LocalBusiness' ? business.name : page.hero.headline,
     description: page.seoDescription,
-    url: `https://crisphomeco.com/${page.slug}`,
+    url: `${business.siteUrl}/${page.slug}`,
     areaServed: {
       '@type': 'City',
-      name: 'Salt Lake City',
-      addressRegion: 'UT',
+      name: business.city,
+      addressRegion: business.state,
     },
-    telephone: '+13852375485',
-    email: 'hello@crisphomeco.com',
+    telephone: business.phone,
+    email: business.email,
   }
   return JSON.stringify(base)
 }
@@ -33,16 +36,19 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
       {/* Hero */}
       <div className="relative px-6 py-16 md:py-24 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=75&auto=format&fit=crop"
-          alt="Clean home interior"
+          src={copy.hero.image.src}
+          alt={copy.hero.image.alt}
           fill
           className="object-cover object-center"
           unoptimized
         />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(26,43,74,0.95) 0%, rgba(17,32,59,0.92) 100%)' }} />
+        <div
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(135deg, color-mix(in srgb, var(--color-navy) 95%, transparent) 0%, color-mix(in srgb, var(--color-navy-deep) 92%, transparent) 100%)' }}
+        />
         <div className="relative z-10 max-w-4xl mx-auto">
           <Link href="/" className="font-[family-name:var(--font-display)] text-white/60 hover:text-white transition-colors text-sm mb-8 inline-block">
-            ← Crisp Home Co.
+            ← {business.name}
           </Link>
           {page.badge && (
             <div className="inline-flex items-center gap-2 bg-sage/20 border border-sage/30 text-sage text-xs px-3 py-1 rounded-full mb-4">
@@ -71,10 +77,10 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
             </Link>
           </div>
           <a
-            href="tel:+13852375485"
+            href={`tel:${business.phone}`}
             className="inline-block mt-4 text-white/50 hover:text-white text-sm transition-colors"
           >
-            Or call (385) 237-5485
+            Or call {business.phoneDisplay}
           </a>
         </div>
       </div>
@@ -82,21 +88,11 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
       {/* Trust bar */}
       <div className="border-b border-cream-deep bg-white/50 px-6 py-4">
         <div className="max-w-4xl mx-auto flex flex-wrap gap-6 items-center justify-center md:justify-start text-mist text-xs">
-          <span className="flex items-center gap-2">
-            <span className="text-sage">✓</span> Background-checked cleaners
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="text-sage">✓</span> Flat-rate pricing
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="text-sage">✓</span> Fully insured
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="text-sage">✓</span> Same-week availability
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="text-sage">✓</span> 100% satisfaction guarantee
-          </span>
+          {copy.trustBadges.map(badge => (
+            <span key={badge} className="flex items-center gap-2">
+              <span className="text-sage">✓</span> {badge}
+            </span>
+          ))}
         </div>
       </div>
 
@@ -171,7 +167,7 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
               {page.cta.button}
             </Link>
             <a
-              href="mailto:hello@crisphomeco.com"
+              href={`mailto:${business.email}`}
               className="inline-flex items-center justify-center px-8 py-4 rounded-md border border-cream-deep text-ink text-sm hover:bg-cream-deep/50 transition-colors"
             >
               Email us a question

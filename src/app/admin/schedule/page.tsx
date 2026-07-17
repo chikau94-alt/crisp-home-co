@@ -1,8 +1,9 @@
+import { siteConfig } from '@config/site.config'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
-import { SIZE_BANDS, FREQUENCIES } from '@/lib/pricing'
+import { SIZE_BANDS, FREQUENCIES, ARRIVAL_WINDOWS, WINDOW_LABELS } from '@/lib/pricing'
 import { DateNav, ViewToggle, getMonday } from './ScheduleControls'
 
 interface BookingSlot {
@@ -19,16 +20,9 @@ interface BookingSlot {
 }
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Schedule — Crisp Home Co.' }
+export const metadata = { title: `Schedule — ${siteConfig.business.name}` }
 
-const WINDOW_LABELS: Record<string, string> = {
-  '8-10':  '8–10 AM',
-  '10-12': '10 AM–12 PM',
-  '12-2':  '12–2 PM',
-  '2-4':   '2–4 PM',
-  '4-6':   '4–6 PM',
-}
-const WINDOWS = ['8-10', '10-12', '12-2', '2-4', '4-6']
+const WINDOWS = ARRIVAL_WINDOWS.map(w => w.id)
 
 const SIZE_LABEL: Record<string, string> = Object.fromEntries(SIZE_BANDS.map(b => [b.id, b.label]))
 const FREQ_LABEL: Record<string, string> = Object.fromEntries(FREQUENCIES.map(f => [f.id, f.label]))
