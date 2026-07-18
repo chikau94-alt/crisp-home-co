@@ -15,7 +15,8 @@ const ADMIN_TO   = process.env.ADMIN_EMAIL!
 const BRAND_URL  = BIZ.siteUrl
 
 const ADDON_LABELS: Record<string, string> = {
-  oven:    'Inside oven', fridge: 'Inside fridge',
+  pets:    'Pets in home', heavy:  'Heavy / extra dirty',
+  oven:    'Inside oven',  fridge: 'Inside fridge',
   windows: 'Interior windows', laundry: 'Laundry wash & fold',
 }
 
@@ -49,7 +50,7 @@ async function fetchEmailData(bookingId: string): Promise<EmailData> {
       first_visit_price, recurring_price, one_time_price,
       customers ( name, email, phone ),
       addresses ( street ),
-      booking_addons ( addon_type, quantity, unit_price )
+      booking_modifiers ( modifier_key, quantity, unit_price )
     `)
     .eq('id', bookingId)
     .single()
@@ -58,7 +59,7 @@ async function fetchEmailData(bookingId: string): Promise<EmailData> {
 
   const customer   = booking.customers as unknown as { name: string; email: string; phone: string }
   const addr       = booking.addresses as unknown as { street: string }
-  const rawAddons  = (booking.booking_addons ?? []) as Array<{ addon_type: string; quantity: number; unit_price: number }>
+  const rawAddons  = (booking.booking_modifiers ?? []) as Array<{ modifier_key: string; quantity: number; unit_price: number }>
   const isRecurring = booking.frequency === 'weekly' || booking.frequency === 'biweekly'
 
   const sizeBandLabel   = SIZE_BANDS.find(b => b.id === booking.size_band)?.label ?? booking.size_band
@@ -70,7 +71,7 @@ async function fetchEmailData(bookingId: string): Promise<EmailData> {
   })
 
   const addons = rawAddons.map(a => ({
-    label:  `${ADDON_LABELS[a.addon_type] ?? a.addon_type}${a.quantity > 1 ? ` ×${a.quantity}` : ''}`,
+    label:  `${ADDON_LABELS[a.modifier_key] ?? a.modifier_key}${a.quantity > 1 ? ` ×${a.quantity}` : ''}`,
     amount: a.quantity * a.unit_price,
   }))
 

@@ -79,8 +79,6 @@ export async function submitBooking(payload: BookingPayload): Promise<never> {
     address_id:        addr.id,
     size_band:         sizeBand,
     frequency,
-    pets,
-    heavy:             heavyDirty,
     status:            'pending' as const,
     scheduled_date:    scheduledDate,
     arrival_window:    arrivalWindow,
@@ -101,26 +99,33 @@ export async function submitBooking(payload: BookingPayload): Promise<never> {
     throw new Error('Failed to save booking: ' + bookingErr?.message)
   }
 
-  // ── 4. Insert add-ons ────────────────────────────────────────────────────────
-  const addonRows: {
+  // ── 4. Insert modifier rows (pets/heavy toggles + à-la-carte add-ons) ─────────
+  const ADDON = siteConfig.services.addonPricing
+  const heavyChargeToday =
+    pricing.kind === 'recurring' ? pricing.firstHeavySurcharge :
+    pricing.kind === 'single'    ? pricing.heavySurcharge      : 0
+
+  const modifierRows: {
     booking_id: string
-    addon_type: string
+    modifier_key: string
     quantity: number
     unit_price: number
   }[] = []
 
-  if (oven)         addonRows.push({ booking_id: booking.id, addon_type: 'oven',    quantity: 1,       unit_price: 30 })
-  if (fridge)       addonRows.push({ booking_id: booking.id, addon_type: 'fridge',  quantity: 1,       unit_price: 30 })
-  if (windows > 0)  addonRows.push({ booking_id: booking.id, addon_type: 'windows', quantity: windows, unit_price: 8  })
-  if (laundry > 0)  addonRows.push({ booking_id: booking.id, addon_type: 'laundry', quantity: laundry, unit_price: 25 })
+  if (pets)         modifierRows.push({ booking_id: booking.id, modifier_key: 'pets',    quantity: 1,       unit_price: ADDON.pets })
+  if (heavyDirty)   modifierRows.push({ booking_id: booking.id, modifier_key: 'heavy',   quantity: 1,       unit_price: heavyChargeToday })
+  if (oven)         modifierRows.push({ booking_id: booking.id, modifier_key: 'oven',    quantity: 1,       unit_price: ADDON.oven })
+  if (fridge)       modifierRows.push({ booking_id: booking.id, modifier_key: 'fridge',  quantity: 1,       unit_price: ADDON.fridge })
+  if (windows > 0)  modifierRows.push({ booking_id: booking.id, modifier_key: 'windows', quantity: windows, unit_price: ADDON.windowPerUnit })
+  if (laundry > 0)  modifierRows.push({ booking_id: booking.id, modifier_key: 'laundry', quantity: laundry, unit_price: ADDON.laundryPerLoad })
 
-  if (addonRows.length > 0) {
-    const { error: addonErr } = await supabaseAdmin()
-      .from('booking_addons')
-      .insert(addonRows)
+  if (modifierRows.length > 0) {
+    const { error: modifierErr } = await supabaseAdmin()
+      .from('booking_modifiers')
+      .insert(modifierRows)
 
-    if (addonErr) {
-      throw new Error('Failed to save add-ons: ' + addonErr?.message)
+    if (modifierErr) {
+      throw new Error('Failed to save add-ons: ' + modifierErr?.message)
     }
   }
 

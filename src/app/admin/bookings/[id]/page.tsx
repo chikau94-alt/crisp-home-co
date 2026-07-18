@@ -28,7 +28,7 @@ export default async function BookingDetailPage({ params }: Props) {
       customers ( name, email, phone ),
       addresses ( street ),
       cleaners ( name ),
-      booking_addons ( addon_type, quantity, unit_price ),
+      booking_modifiers ( modifier_key, quantity, unit_price ),
       booking_photos ( id, storage_path, uploaded_at )
     `)
     .eq('id', id)
@@ -54,7 +54,8 @@ export default async function BookingDetailPage({ params }: Props) {
     })
   )
 
-  const addonLabels: Record<string, string> = {
+  const modifierLabels: Record<string, string> = {
+    pets: 'Pets in home', heavy: 'Heavy / extra dirty',
     oven: 'Inside oven', fridge: 'Inside fridge',
     windows: 'Interior windows', laundry: 'Laundry wash & fold',
   }
@@ -105,14 +106,14 @@ export default async function BookingDetailPage({ params }: Props) {
             )}
           </div>
 
-          {booking.booking_addons?.length > 0 && (
+          {booking.booking_modifiers?.length > 0 && (
             <div className="px-6 pb-5 border-t border-cream-deep pt-4">
               <p className="text-xs font-semibold text-ink-soft uppercase tracking-wider mb-2">Add-ons</p>
               <div className="flex flex-wrap gap-2">
-                {(booking.booking_addons as Array<{ addon_type: string; quantity: number; unit_price: number }>)
+                {(booking.booking_modifiers as Array<{ modifier_key: string; quantity: number; unit_price: number }>)
                   .map(a => (
-                    <span key={a.addon_type} className="text-xs px-2.5 py-1 rounded-full bg-cream border border-cream-deep text-ink-soft">
-                      {addonLabels[a.addon_type] ?? a.addon_type}
+                    <span key={a.modifier_key} className="text-xs px-2.5 py-1 rounded-full bg-cream border border-cream-deep text-ink-soft">
+                      {modifierLabels[a.modifier_key] ?? a.modifier_key}
                       {a.quantity > 1 ? ` ×${a.quantity}` : ''}
                     </span>
                   ))}

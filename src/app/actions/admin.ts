@@ -142,7 +142,7 @@ export async function deleteBooking(bookingId: string) {
 
   // Delete child records then booking
   await db.from('booking_photos').delete().eq('booking_id', bookingId)
-  await db.from('booking_addons').delete().eq('booking_id', bookingId)
+  await db.from('booking_modifiers').delete().eq('booking_id', bookingId)
   const { error } = await db.from('bookings').delete().eq('id', bookingId)
   if (error) throw new Error('Failed to delete booking: ' + error.message)
 

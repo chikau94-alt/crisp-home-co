@@ -24,7 +24,7 @@ export default async function BookingConfirmationPage({ params, searchParams }: 
       *,
       customers ( name, email, phone ),
       addresses ( street ),
-      booking_addons ( addon_type, quantity, unit_price )
+      booking_modifiers ( modifier_key, quantity, unit_price )
     `)
     .eq('id', id)
     .single()
@@ -54,6 +54,8 @@ export default async function BookingConfirmationPage({ params, searchParams }: 
   const windowLabel = WINDOW_LABELS[booking.arrival_window] ?? booking.arrival_window
 
   const addonLabels: Record<string, string> = {
+    pets:    'Pets in home',
+    heavy:   'Heavy / extra dirty',
     oven:    'Inside oven',
     fridge:  'Inside fridge',
     windows: 'Interior windows',
@@ -174,15 +176,15 @@ export default async function BookingConfirmationPage({ params, searchParams }: 
               />
             )}
 
-            {booking.booking_addons?.length > 0 && (
+            {booking.booking_modifiers?.length > 0 && (
               <>
                 <div className="h-px bg-cream-deep my-1" />
-                {booking.booking_addons.map((a: {
-                  addon_type: string; quantity: number; unit_price: number
+                {booking.booking_modifiers.map((a: {
+                  modifier_key: string; quantity: number; unit_price: number
                 }) => (
                   <Row
-                    key={a.addon_type}
-                    label={`${addonLabels[a.addon_type] ?? a.addon_type}${a.quantity > 1 ? ` ×${a.quantity}` : ''}`}
+                    key={a.modifier_key}
+                    label={`${addonLabels[a.modifier_key] ?? a.modifier_key}${a.quantity > 1 ? ` ×${a.quantity}` : ''}`}
                     value={fmt(a.quantity * a.unit_price)}
                   />
                 ))}
