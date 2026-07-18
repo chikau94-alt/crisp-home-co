@@ -1,3 +1,8 @@
+// ⚠️ PLACEHOLDER CONTENT: every testimonial below is illustrative sample copy
+// written to show the intended tone and layout — none are real customer
+// quotes. Before a client site goes live, replace them with real reviews
+// (or remove the empty slots) so nothing fabricated ever reaches a visitor.
+
 export interface NeighborhoodTestimonial {
   name: string
   quote: string

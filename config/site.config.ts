@@ -215,6 +215,8 @@ export const siteConfig = {
       subheadline:    'Flat-rate residential cleaning with instant transparent pricing. Book in under two minutes — no callbacks, no quotes, no surprises.',
       ctaPrimary:     'See instant pricing',
       ctaSecondary:   'Get a free quote',
+      // ⚠️ PLACEHOLDER PHOTO: generic licensed stock, not a real photo of this
+      // business's actual work. Swap for real job photos when available.
       image: {
         src: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&q=80&auto=format&fit=crop',
         alt: 'Spotlessly clean modern kitchen',
@@ -230,6 +232,8 @@ export const siteConfig = {
       title:  'What crisp looks like.',
       sub:    'Every room. Every surface. Every visit.',
       cta:    'Book your first clean →',
+      // ⚠️ PLACEHOLDER PHOTOS: generic licensed stock, not real completed jobs.
+      // Swap for real client work as it comes in.
       photos: [
         { src: 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80&auto=format&fit=crop', alt: 'Bright, spotless living room with white sofa',  label: 'Living areas' },
         { src: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80&auto=format&fit=crop',  alt: 'Gleaming white bathroom with fresh towels',     label: 'Bathrooms' },
