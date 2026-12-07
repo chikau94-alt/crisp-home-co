@@ -39,6 +39,24 @@ No public posts, replies or Google updates before **2026-12-14** (cleaners must 
 cleans first). Before that date, runs may only find groups, read their rules, send join
 requests and answer join questions.
 
+## Cleaner recruiting (active now; not limited by the 2026-12-14 start date)
+Crisp needs 3 vetted independent cleaners. Until marketing/groups.md shows "Recruiting: paused"
+(Chika pauses it once he has 3), every daily run also recruits:
+- Facebook: find Salt Lake job, gig, "cleaning jobs" and Spanish-language community groups that
+  allow job posts; join (at most 5 requests per run, shared with the neighborhood-group limit) and
+  post the recruiting ad, at most 3 recruiting posts per day, each group at most once every 14 days.
+  Record these groups in groups.md with type "recruiting".
+- Nextdoor: one "know a great house cleaner who wants more work?" post (once, then every 30 days).
+- Solo cleaners: find one-person cleaning businesses advertising on Facebook Marketplace and
+  Nextdoor (not companies with teams). List them in groups.md under "Solo cleaners" with a link and
+  a drafted message. Do NOT send messages until Chika approves the first batch in chat; after he
+  approves, send at most 5 per day using the approved wording.
+- Recruiting copy: use the posts in the "Crisp Cleaner Recruiting Kit" doc
+  (https://claude.ai/artifact/4y8knRKq36L1qwiH5zpwFq), varied each time. Always link
+  https://www.crisphomeco.com/join. Pay claim: "flat pay per job, about $30 to $35 per hour of
+  cleaning, paid within 48 hours". Never claim Crisp already has clients or a waitlist.
+- Report new applicants are not visible to you; Chika sees them in /admin/leads.
+
 ## Hard rules
 1. Never invent reviews, testimonials, customer stories, client counts, ratings, years in
    business, "slots left", deadlines or any claim the business can't back. Crisp has no
@@ -54,7 +72,8 @@ requests and answer join questions.
    else, including complaints, anything about a specific home or schedule, anything
    awkward, and every direct message: do NOT reply. Flag it in the daily report with a link
    so Chika answers personally.
-7. Never like, follow, friend, message or tag people. Never post in groups outside Utah.
+7. Never like, follow, friend, message or tag people (the only exception: approved recruiting
+   messages to solo cleaners, above). Never post in groups outside Utah.
 8. Never post photos claimed as Crisp's work unless they are real Crisp job photos that
    Chika supplied (none yet). Text-only posts or crisphomeco.com link previews only.
 9. Never enter passwords, payment details or personal data. If a site asks you to sign in,

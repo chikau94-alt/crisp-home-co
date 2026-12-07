@@ -8,6 +8,13 @@ Update this table every run. "Last post" is the date of Crisp's most recent post
 | Group | URL | Neighborhood | Members | Business posts allowed? (rule, quoted briefly) | Status | Last post |
 |---|---|---|---|---|---|---|
 
+Recruiting: active
+
+## Solo cleaners (recruiting; messages need Chika's approval of the first batch)
+
+| Name | Where found (link) | Area | Drafted message | Status |
+|---|---|---|---|---|
+
 ## Nextdoor
 
 | Neighborhood feed | Status | Last post |
