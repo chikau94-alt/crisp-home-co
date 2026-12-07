@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/quote`, priority: 0.9,  changeFrequency: 'monthly' as const },
     { url: `${BASE}/blog`,  priority: 0.8,  changeFrequency: 'weekly'  as const },
     { url: `${BASE}/refer`, priority: 0.6,  changeFrequency: 'monthly' as const },
+    { url: `${BASE}/join`,  priority: 0.6,  changeFrequency: 'monthly' as const },
   ]
 
   const service_pages = SERVICE_SLUGS.map(slug => ({

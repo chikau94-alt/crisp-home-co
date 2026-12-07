@@ -110,6 +110,7 @@ export function SiteFooter() {
               <li><Link href="/quote" className="hover:text-white transition-colors">Custom quote</Link></li>
               <li><Link href="/refer" className="hover:text-white transition-colors">Refer a friend</Link></li>
               <li><Link href="/blog" className="hover:text-white transition-colors">Cleaning guides</Link></li>
+              <li><Link href="/join" className="hover:text-white transition-colors">Clean with Crisp</Link></li>
             </ul>
           </div>
         </div>
