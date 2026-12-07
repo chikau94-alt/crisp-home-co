@@ -3,5 +3,9 @@
 Newest first. One line per action: date, channel, where, what (first line or title), link.
 
 ## 2026-12-07
+- Facebook, Salt Lake City jobs (30.3K): recruiting post "Hiring: independent house cleaners in Salt Lake City (flat pay per job, about $30 to $35/hr)", https://www.facebook.com/groups/1561860874135386/posts/4628663467455096/
+- Facebook, NOW HIRING JOBS IN Salt Lake City!! (9.2K): joined; recruiting post "Now hiring: house cleaners (independent, 1099), Salt Lake east side", pending admin approval
+- Facebook, checked Sugar House Community group: bans business promotion, not joined
+- Browser stopped responding before joining SLC Jobs Hiring
 - Setup: playbook, groups table and this log created. Facebook and Nextdoor not signed in
   in Chrome; Google Business Profile not found under the signed-in Google account.
