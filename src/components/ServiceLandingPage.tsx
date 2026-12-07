@@ -2,36 +2,41 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { ServicePage } from '@config/content/services'
 import { siteConfig } from '@config/site.config'
+import { SiteHeader, SiteFooter, serviceName } from '@/components/SiteChrome'
+import { jsonLd, faqSchema, breadcrumbSchema, BUSINESS_ID } from '@/lib/seo'
 
 const { business, copy } = siteConfig
 
-const SCHEMA_ORG = (page: ServicePage) => {
-  const base = {
-    '@context': 'https://schema.org',
-    '@type': page.schema,
-    name: page.schema === 'LocalBusiness' ? business.name : page.hero.headline,
-    description: page.seoDescription,
-    url: `${business.siteUrl}/${page.slug}`,
-    areaServed: {
-      '@type': 'City',
-      name: business.city,
-      addressRegion: business.state,
+const SCHEMA_ORG = (page: ServicePage) =>
+  jsonLd([
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: serviceName(page.seoTitle),
+      serviceType: serviceName(page.seoTitle),
+      description: page.seoDescription,
+      url: `${business.siteUrl}/${page.slug}`,
+      provider: { '@id': BUSINESS_ID },
+      areaServed: { '@type': 'City', name: business.city, addressRegion: business.state },
     },
-    telephone: business.phone,
-    email: business.email,
-  }
-  return JSON.stringify(base)
-}
+    faqSchema(page.faq),
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: serviceName(page.seoTitle), path: `/${page.slug}` },
+    ]),
+  ])
 
 export default function ServiceLandingPage({ page }: { page: ServicePage }) {
   return (
-    <div className="min-h-screen bg-cream font-[family-name:var(--font-body)]">
+    <div className="min-h-screen flex flex-col bg-cream font-[family-name:var(--font-body)]">
 
       {/* JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: SCHEMA_ORG(page) }}
       />
+
+      <SiteHeader />
 
       {/* Hero */}
       <div className="relative px-6 py-16 md:py-24 overflow-hidden">
@@ -47,9 +52,6 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
           style={{ background: 'linear-gradient(135deg, color-mix(in srgb, var(--color-navy) 95%, transparent) 0%, color-mix(in srgb, var(--color-navy-deep) 92%, transparent) 100%)' }}
         />
         <div className="relative z-10 max-w-4xl mx-auto">
-          <Link href="/" className="font-[family-name:var(--font-display)] text-white/60 hover:text-white transition-colors text-sm mb-8 inline-block">
-            ← {business.name}
-          </Link>
           {page.badge && (
             <div className="inline-flex items-center gap-2 bg-sage/20 border border-sage/30 text-sage text-xs px-3 py-1 rounded-full mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-sage block" />
@@ -176,15 +178,7 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
         </div>
       </div>
 
-      {/* Footer nav */}
-      <div className="border-t border-cream-deep px-6 py-8">
-        <div className="max-w-4xl mx-auto flex flex-wrap gap-4 text-xs text-mist">
-          <Link href="/" className="hover:text-ink transition-colors">Home</Link>
-          <Link href="/book" className="hover:text-ink transition-colors">Book Now</Link>
-          <Link href="/blog" className="hover:text-ink transition-colors">Blog</Link>
-          <Link href="/refer" className="hover:text-ink transition-colors">Refer a Friend</Link>
-        </div>
-      </div>
+      <SiteFooter />
     </div>
   )
 }

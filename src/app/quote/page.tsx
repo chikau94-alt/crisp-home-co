@@ -4,7 +4,7 @@ import Link from 'next/link'
 import QuoteForm from './QuoteForm'
 
 export const metadata: Metadata = {
-  title:       `Get a Free Cleaning Quote — ${siteConfig.business.city} | ${siteConfig.business.name}`,
+  title:       { absolute: `Get a Free Cleaning Quote — ${siteConfig.business.city} | ${siteConfig.business.name}` },
   description: `Request a free, no-obligation house cleaning quote in ${siteConfig.business.city}. No payment required — tell us about your home and we'll reach out with your price.`,
   openGraph: {
     title:       `Get a Free Cleaning Quote — ${siteConfig.business.name}`,

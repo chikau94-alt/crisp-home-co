@@ -143,7 +143,7 @@ export const siteConfig = {
     phoneDisplay:     '(385) 237-5485',
     email:            'hello@crisphomeco.com',
     domain:           'crisphomeco.com',
-    siteUrl:          'https://crisphomeco.com',
+    siteUrl:          'https://www.crisphomeco.com',
     city:             'Salt Lake City',
     state:            'UT',
     serviceAreaLabel: 'Salt Lake City, Utah',
@@ -297,7 +297,7 @@ export const siteConfig = {
   },
   seo: {
     titleDefault:  'Crisp Home Co. — Premium Residential Cleaning in Salt Lake City',
-    titleTemplate: '%s — Crisp Home Co.',
+    titleTemplate: '%s — Crisp Home Co.', // pages whose title already names the brand use { absolute }
     description:   'Flat-rate residential cleaning with instant transparent pricing. No callbacks, no surprises. Book in under two minutes.',
     ogDescription: 'Flat-rate residential cleaning with instant transparent pricing. Book in minutes — no callbacks, no quotes, no surprises.',
     keywords: [

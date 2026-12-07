@@ -2,10 +2,12 @@ import { siteConfig } from '@config/site.config'
 import twilio from 'twilio'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 
-const client = twilio(
-  process.env.TWILIO_ACCOUNT_SID!,
-  process.env.TWILIO_AUTH_TOKEN!
-)
+// Created on first send, not at import, so builds don't need Twilio credentials.
+let _client: ReturnType<typeof twilio> | null = null
+function client() {
+  if (!_client) _client = twilio(process.env.TWILIO_ACCOUNT_SID!, process.env.TWILIO_AUTH_TOKEN!)
+  return _client
+}
 
 export async function sendBookingSMS(bookingId: string): Promise<void> {
   const db = getSupabaseAdmin()
@@ -41,7 +43,7 @@ export async function sendBookingSMS(bookingId: string): Promise<void> {
     `🔗 ${siteConfig.business.domain}/admin`,
   ].join('\n')
 
-  await client.messages.create({
+  await client().messages.create({
     body,
     from: process.env.TWILIO_FROM_NUMBER!,
     to:   process.env.ADMIN_PHONE!,
@@ -71,7 +73,7 @@ export async function sendLeadSMS(lead: LeadSMS): Promise<void> {
   if (lead.preferredContact) lines.push(`💬 Prefers: ${lead.preferredContact}`)
   lines.push(`🔗 ${siteConfig.business.domain}/admin`)
 
-  await client.messages.create({
+  await client().messages.create({
     body: lines.join('\n'),
     from: process.env.TWILIO_FROM_NUMBER!,
     to:   process.env.ADMIN_PHONE!,

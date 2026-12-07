@@ -2,9 +2,11 @@ import { siteConfig } from '@config/site.config'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BLOG_POSTS, getBlogCategories } from '@config/content/blog'
+import { SiteHeader, SiteFooter } from '@/components/SiteChrome'
 
 export const metadata: Metadata = {
-  title: `Home Cleaning Blog — ${siteConfig.business.city} | ${siteConfig.business.name}`,
+  title: { absolute: `Home Cleaning Blog — ${siteConfig.business.city} | ${siteConfig.business.name}` },
+  alternates: { canonical: `${siteConfig.business.siteUrl}/blog` },
   description: `Tips, guides, and pricing info for ${siteConfig.business.city} homeowners. Learn how to find a great cleaner, what things cost, and how to keep your home consistently crisp.`,
 }
 
@@ -12,15 +14,13 @@ export default function BlogIndexPage() {
   const categories = getBlogCategories()
 
   return (
-    <div className="min-h-screen bg-cream font-[family-name:var(--font-body)]">
+    <div className="min-h-screen flex flex-col bg-cream font-[family-name:var(--font-body)]">
+      <SiteHeader />
 
       {/* Header */}
       <div style={{ background: 'linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-deep) 100%)' }}
            className="px-6 py-16 md:py-24">
         <div className="max-w-3xl mx-auto">
-          <Link href="/" className="font-[family-name:var(--font-display)] text-white text-lg mb-8 block">
-            {siteConfig.branding.logo.text}
-          </Link>
           <h1 className="font-[family-name:var(--font-display)] text-white text-4xl md:text-5xl leading-tight mb-4">
             Home Cleaning Guides
           </h1>
@@ -73,6 +73,7 @@ export default function BlogIndexPage() {
           </Link>
         </div>
       </div>
+      <SiteFooter />
     </div>
   )
 }

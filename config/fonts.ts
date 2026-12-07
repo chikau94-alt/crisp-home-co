@@ -9,6 +9,8 @@ import { Fraunces, Outfit } from 'next/font/google'
 export const displayFont = Fraunces({
   variable: '--font-display-src',
   subsets: ['latin'],
+  style: ['normal', 'italic'],
+  axes: ['opsz', 'SOFT'], // optical sizing: finer detail at display sizes
   display: 'swap',
 })
 
