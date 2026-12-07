@@ -3,7 +3,13 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { SIZE_BANDS, FREQUENCIES, WINDOW_LABELS, fmt } from '@/lib/pricing'
 import { siteConfig } from '@config/site.config'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+// Created on first send, not at import: builds (including Vercel previews)
+// must not need the API key just to compile pages that import this file.
+let _resend: Resend | null = null
+function resend(): Resend {
+  if (!_resend) _resend = new Resend(process.env.RESEND_API_KEY)
+  return _resend
+}
 
 const BIZ = siteConfig.business
 const C   = siteConfig.branding.colors
@@ -199,7 +205,7 @@ export async function sendBookingConfirmation(bookingId: string) {
     `,
   })
 
-  await resend.emails.send({
+  await resend().emails.send({
     from:    FROM,
     to:      d.customerEmail,
     subject: `Booking confirmed — ${d.formattedDate}`,
@@ -237,7 +243,7 @@ export async function sendAdminNotification(bookingId: string) {
     `,
   })
 
-  await resend.emails.send({
+  await resend().emails.send({
     from:    FROM,
     to:      ADMIN_TO,
     subject: `New booking: ${d.customerName} — ${d.formattedDate}`,
@@ -297,7 +303,7 @@ export async function sendReminderEmail(bookingId: string) {
     `,
   })
 
-  await resend.emails.send({
+  await resend().emails.send({
     from:    FROM,
     to:      d.customerEmail,
     subject: `Reminder: your clean is tomorrow — ${d.arrivalLabel}`,
@@ -359,7 +365,7 @@ export async function sendReviewRequestEmail(bookingId: string) {
     `,
   })
 
-  await resend.emails.send({
+  await resend().emails.send({
     from:    FROM,
     to:      d.customerEmail,
     subject: `How was your clean, ${d.firstName}? ⭐`,
@@ -418,7 +424,7 @@ export async function sendReferralRewardEmail(
     `,
   })
 
-  await resend.emails.send({
+  await resend().emails.send({
     from:    FROM,
     to:      referrerEmail,
     subject: `You've earned $${REF.getAmount} off — ${referredName} just booked!`,
@@ -481,7 +487,7 @@ export async function sendAbandonedBookingEmail(
     `,
   })
 
-  await resend.emails.send({
+  await resend().emails.send({
     from:    FROM,
     to:      customerEmail,
     subject: `You left something behind — your booking is waiting`,
@@ -543,7 +549,7 @@ export async function sendLeadNotificationToAdmin(lead: LeadEmail) {
     `,
   })
 
-  await resend.emails.send({
+  await resend().emails.send({
     from:     FROM,
     to:       ADMIN_TO,
     replyTo:  lead.email,
@@ -594,7 +600,7 @@ export async function sendLeadConfirmationToCustomer(lead: LeadEmail) {
     `,
   })
 
-  await resend.emails.send({
+  await resend().emails.send({
     from:    FROM,
     to:      lead.email,
     subject: `Thanks ${firstName} — your ${BIZ.name} quote is on the way`,
