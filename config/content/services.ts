@@ -21,11 +21,11 @@ export const SERVICE_PAGES: ServicePage[] = [
       headline:    'Move Out Clean. Deposit Back.',
       subheadline: 'Professional move-out cleaning across Salt Lake City. Flat-rate pricing — know your exact cost before you book.',
     },
-    badge: 'Most booked before move-out',
+    badge: 'Inside oven + fridge included',
     features: [
       { title: 'Inside oven & fridge included', body: 'Most services charge extra. Ours doesn\'t. Both are standard on every move-out clean.' },
-      { title: 'Empty-home specialists', body: 'We clean after you\'ve moved out — giving us full access to every corner, baseboard, and surface.' },
-      { title: 'Landlord-ready results', body: 'We clean to professional inspection standards. Our clients get their deposits back.' },
+      { title: 'Built for empty homes', body: 'We clean after you\'ve moved out — giving us full access to every corner, baseboard, and surface.' },
+      { title: 'Landlord-ready results', body: 'We clean to the checklist landlords and property managers inspect against.' },
       { title: 'Same-week availability', body: 'Moving timelines are tight. We can usually be there within 2 days of your move-out date.' },
     ],
     pricing: [
@@ -51,7 +51,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       headline:    'Protect Your 5-Star Rating.',
       subheadline: 'Professional Airbnb turnover cleaning across Salt Lake City. Consistent results, flat-rate pricing, same-week availability.',
     },
-    badge: 'Trusted by SLC hosts',
+    badge: 'Flat rate per turnover',
     features: [
       { title: 'Full turnover reset', body: 'Every visit is treated as a fresh start — floors, bathrooms, kitchen, beds, and every surface guests will touch.' },
       { title: 'Flat-rate per turnover', body: 'Know your cleaning cost before every guest checks out. No hourly billing, no surprise fees.' },
@@ -230,7 +230,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       headline:    'Construction Done. Now Make It Crisp.',
       subheadline: 'Post-renovation and construction cleaning across Salt Lake City. We remove the dust, debris, and residue so your space is truly ready.',
     },
-    badge: 'Renovation specialists',
+    badge: 'Construction dust, top to bottom',
     features: [
       { title: 'Construction dust is different', body: 'Fine drywall and concrete dust settles everywhere — vents, surfaces, inside cabinets. Standard cleaning misses it. We don\'t.' },
       { title: 'Debris removal', body: 'We remove construction debris, packaging, and waste left by contractors as part of the clean.' },
@@ -293,7 +293,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     features: [
       { title: 'Right-sized pricing', body: 'Condos are typically under 1,500 sq ft. Our base rate starts at $145/visit for recurring plans.' },
       { title: 'Building access experience', body: 'We\'re experienced with high-rises, gated buildings, and parking-limited properties across SLC.' },
-      { title: 'Move-in / move-out specialists', body: 'Buying or selling your condo? We clean to professional standards that satisfy buyers and management companies alike.' },
+      { title: 'Move-in and move-out ready', body: 'Buying or selling your condo? We clean to professional standards that satisfy buyers and management companies alike.' },
       { title: 'Downtown SLC and Sugar House', body: 'We serve condo buildings throughout the city — from Liberty Wells to The Avenues to Millcreek.' },
     ],
     pricing: [

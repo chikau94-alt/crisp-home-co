@@ -1,0 +1,93 @@
+import { siteConfig } from '@config/site.config'
+import { NEIGHBORHOODS } from '@config/content/areas'
+
+const { business, services } = siteConfig
+
+/** Serialize JSON-LD safely for a <script> tag (escapes `<`, per Next.js guidance). */
+export function jsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c')
+}
+
+export const BUSINESS_ID = `${business.siteUrl}/#business`
+
+/**
+ * Site-wide business entity. Service-area business: no street address is
+ * published, so areaServed carries the cities and neighborhoods instead.
+ * Offers come straight from the rate card, so prices here can never drift
+ * from what the booking flow charges.
+ */
+export function localBusinessSchema() {
+  const offers = services.sizeBands.flatMap(band => [
+    {
+      '@type': 'Offer',
+      name: `One-time or first clean (deep clean), ${band.label}`,
+      price: band.rates.onetime,
+      priceCurrency: 'USD',
+    },
+    {
+      '@type': 'Offer',
+      name: `Bi-weekly cleaning, ${band.label}`,
+      price: band.rates.biweekly,
+      priceCurrency: 'USD',
+    },
+    {
+      '@type': 'Offer',
+      name: `Weekly cleaning, ${band.label}`,
+      price: band.rates.weekly,
+      priceCurrency: 'USD',
+    },
+  ])
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': BUSINESS_ID,
+    name: business.name,
+    slogan: business.tagline,
+    url: business.siteUrl,
+    telephone: business.phone,
+    email: business.email,
+    image: `${business.siteUrl}/opengraph-image`,
+    priceRange: '$$$',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: business.city,
+      addressRegion: business.state,
+      addressCountry: 'US',
+    },
+    areaServed: [
+      { '@type': 'City', name: business.city },
+      ...NEIGHBORHOODS.map(n => ({ '@type': 'Place', name: `${n.name}, ${business.state}` })),
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Flat-rate residential cleaning',
+      itemListElement: offers,
+    },
+  }
+}
+
+export function faqSchema(faq: readonly { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  }
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: `${business.siteUrl}${item.path}`,
+    })),
+  }
+}

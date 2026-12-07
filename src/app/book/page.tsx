@@ -4,7 +4,7 @@ import Link from 'next/link'
 import BookingFlow from './BookingFlow'
 
 export const metadata: Metadata = {
-  title: `Book a Clean — ${siteConfig.business.name}`,
+  title: { absolute: `Book a Clean — ${siteConfig.business.name}` },
   description: `Book your premium flat-rate home cleaning in ${siteConfig.business.city}. Instant pricing, no callbacks.`,
 }
 

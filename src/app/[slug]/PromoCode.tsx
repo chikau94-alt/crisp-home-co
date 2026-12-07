@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-export default function PromoCode({ code, expiryStr }: { code: string; expiryStr: string }) {
+export default function PromoCode({ code }: { code: string }) {
   const [copied, setCopied] = useState(false)
 
   function copy() {
@@ -26,7 +26,7 @@ export default function PromoCode({ code, expiryStr }: { code: string; expiryStr
           {copied ? '✓ Copied!' : 'Copy'}
         </span>
       </button>
-      <p className="text-mist text-xs">Expires {expiryStr}</p>
+      <p className="text-mist text-xs">Applies to your first clean</p>
     </div>
   )
 }

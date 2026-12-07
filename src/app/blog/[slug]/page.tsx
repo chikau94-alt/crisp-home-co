@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getBlogPost, BLOG_POSTS } from '@config/content/blog'
+import { SiteHeader, SiteFooter } from '@/components/SiteChrome'
+import { jsonLd, breadcrumbSchema, BUSINESS_ID } from '@/lib/seo'
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -14,9 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getBlogPost(slug)
   if (!post) return {}
+  const title = post.seoTitle.includes(siteConfig.business.name) ? { absolute: post.seoTitle } : post.seoTitle
   return {
-    title:       post.seoTitle,
+    title,
     description: post.description,
+    alternates:  { canonical: `${siteConfig.business.siteUrl}/blog/${post.slug}` },
     openGraph: {
       title:       post.seoTitle,
       description: post.description,
@@ -72,7 +76,28 @@ export default async function BlogPostPage({ params }: Props) {
   const relatedPosts = BLOG_POSTS.filter(p => p.slug !== slug).slice(0, 3)
 
   return (
-    <div className="min-h-screen bg-cream font-[family-name:var(--font-body)]">
+    <div className="min-h-screen flex flex-col bg-cream font-[family-name:var(--font-body)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd([
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: post.title,
+            description: post.description,
+            datePublished: post.publishedAt,
+            mainEntityOfPage: `${siteConfig.business.siteUrl}/blog/${post.slug}`,
+            author: { '@id': BUSINESS_ID },
+            publisher: { '@id': BUSINESS_ID },
+          },
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Guides', path: '/blog' },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+        ]) }}
+      />
+      <SiteHeader />
 
       {/* Header */}
       <div style={{ background: 'linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-deep) 100%)' }}
@@ -137,6 +162,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </div>
       )}
+      <SiteFooter />
     </div>
   )
 }

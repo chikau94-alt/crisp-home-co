@@ -3,6 +3,7 @@ import Script from "next/script";
 import { siteConfig } from "@config/site.config";
 import { displayFont, bodyFont } from "@config/fonts";
 import "./globals.css";
+import { jsonLd, localBusinessSchema } from "@/lib/seo";
 
 const { business, branding, seo, integrations } = siteConfig;
 
@@ -81,6 +82,10 @@ export default function RootLayout({
       style={brandVars}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd(localBusinessSchema()) }}
+        />
         {children}
         {gads && (
           <>

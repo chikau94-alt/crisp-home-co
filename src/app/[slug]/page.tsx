@@ -1,17 +1,17 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { getNeighborhood, NEIGHBORHOOD_SLUGS, AREA_PAGE_COPY } from '@config/content/areas'
 import { getServicePage, SERVICE_SLUGS } from '@config/content/services'
 import { siteConfig } from '@config/site.config'
 import ServiceLandingPage from '@/components/ServiceLandingPage'
-import SlotsCounter from './SlotsCounter'
+import { SiteHeader, SiteFooter } from '@/components/SiteChrome'
+import { jsonLd, breadcrumbSchema, BUSINESS_ID } from '@/lib/seo'
 import PromoCode from './PromoCode'
 
 export const revalidate = 60
 
-const { business, branding, marketing } = siteConfig
+const { business, marketing } = siteConfig
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getServicePage(slug)
   if (service) {
     return {
-      title:       service.seoTitle,
+      title:       { absolute: service.seoTitle },
       description: service.seoDescription,
       openGraph: {
         title:       service.seoTitle,
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const n = getNeighborhood(slug)
   if (!n) return {}
   return {
-    title: n.seoTitle,
+    title: { absolute: n.seoTitle },
     description: n.seoDescription,
     openGraph: {
       title: n.seoTitle,
@@ -69,18 +69,8 @@ export default async function SlugPage({ params }: Props) {
   const n = getNeighborhood(slug)
   if (!n) notFound()
 
-  const db = getSupabaseAdmin()
-  const { data: campaign } = await db
-    .from('neighborhood_campaigns')
-    .select('slots_remaining')
-    .eq('slug', slug)
-    .single()
-
-  const slotsRemaining = campaign?.slots_remaining ?? marketing.areaOffer.defaultSlots
-
-  const expiryDate = new Date()
-  expiryDate.setDate(expiryDate.getDate() + 30)
-  const expiryStr = expiryDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+  // No countdowns or "slots left" here: scarcity and expiry claims must be
+  // real, and a rolling 30-day "expires" date never actually expires.
 
   const promoCode = n.slug
     .split('-')
@@ -90,20 +80,25 @@ export default async function SlugPage({ params }: Props) {
   const referral = marketing.referral
 
   return (
-    <div className="min-h-screen bg-cream font-[family-name:var(--font-body)]">
+    <div className="min-h-screen flex flex-col bg-cream font-[family-name:var(--font-body)]">
 
-      {/* Nav */}
-      <header className="bg-navy px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="font-[family-name:var(--font-display)] text-white text-lg tracking-tight">
-          {branding.logo.text}
-        </Link>
-        <Link
-          href="/book"
-          className="text-sm font-semibold bg-sage text-navy px-4 py-2 rounded-md hover:bg-sage-soft transition-colors"
-        >
-          Book now
-        </Link>
-      </header>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd([
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: `House cleaning in ${n.name}`,
+            serviceType: 'Residential cleaning',
+            provider: { '@id': BUSINESS_ID },
+            areaServed: { '@type': 'Place', name: `${n.name}, ${business.state}` },
+            url: `${business.siteUrl}/${n.slug}`,
+          },
+          breadcrumbSchema([{ name: 'Home', path: '/' }, { name: n.name, path: `/${n.slug}` }]),
+        ]) }}
+      />
+
+      <SiteHeader />
 
       {/* Hero */}
       <section style={{ background: 'linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-deep) 100%)' }} className="px-6 py-20 md:py-28 text-center">
@@ -118,8 +113,6 @@ export default async function SlugPage({ params }: Props) {
         <p className="text-sage-soft/80 text-lg md:text-xl mb-10 max-w-xl mx-auto leading-relaxed">
           {n.subheadline}
         </p>
-
-        <SlotsCounter initial={slotsRemaining} slug={slug} neighborhoodName={n.name} />
 
         <Link
           href="/book"
@@ -140,7 +133,7 @@ export default async function SlugPage({ params }: Props) {
             <p className="text-ink-soft text-sm">{AREA_PAGE_COPY.offerSub.replace('{area}', n.name)}</p>
           </div>
           <div className="px-8 py-8 flex flex-col items-center gap-4">
-            <PromoCode code={promoCode} expiryStr={expiryStr} />
+            <PromoCode code={promoCode} />
             <Link
               href="/book"
               className="w-full max-w-xs text-center bg-navy text-white font-semibold py-3.5 rounded-lg hover:bg-navy/80 transition-colors"
@@ -223,7 +216,7 @@ export default async function SlugPage({ params }: Props) {
           {renderEm(AREA_PAGE_COPY.finalCtaTitle)}
         </h2>
         <p className="text-ink-soft mb-8 max-w-md mx-auto">
-          Only {slotsRemaining} introductory slot{slotsRemaining !== 1 ? 's' : ''} left this month for {n.name}. Book in under 2 minutes.
+          See your exact price for {n.name} and book in under 2 minutes.
         </p>
         <Link
           href="/book"
@@ -233,21 +226,7 @@ export default async function SlugPage({ params }: Props) {
         </Link>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-navy px-6 py-8 text-center">
-        <p className="font-[family-name:var(--font-display)] text-white text-base mb-1">{business.name}</p>
-        <p className="text-sage-soft/60 text-xs">{business.serviceAreaLabel} · {business.email}</p>
-        <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1">
-          {NEIGHBORHOOD_SLUGS.filter(s => s !== slug).slice(0, 8).map(s => {
-            const nb = getNeighborhood(s)
-            return nb ? (
-              <Link key={s} href={`/${s}`} className="text-white/30 text-xs hover:text-white/60 transition-colors">
-                {nb.name}
-              </Link>
-            ) : null
-          })}
-        </div>
-      </footer>
+      <SiteFooter />
 
     </div>
   )
