@@ -80,3 +80,38 @@ export const HOME_FAQ = [
     a: 'A flat $15 per visit for homes with pets, for the extra time on hair and dander.',
   },
 ] as const
+
+/**
+ * The homepage's problem section. Left: what the ideal client is tired of,
+ * in their words. Right: the specific, true thing Crisp does about it.
+ */
+export const PAIN_POINTS = [
+  {
+    pain: 'Three phone calls and an in-home walkthrough just to find out what it costs.',
+    fix: 'Your exact price online in seconds, locked the moment you book.',
+  },
+  {
+    pain: 'Hourly billing that creeps up, and an invoice you have to decode.',
+    fix: 'One flat rate by home size. No meter running, no hidden fees.',
+  },
+  {
+    pain: 'Losing a morning waiting for someone who shows up when they show up.',
+    fix: 'A 2-hour arrival window you choose. If we are late, we make it right.',
+  },
+  {
+    pain: 'Quality that depends on who comes, slipping a little more each visit.',
+    fix: 'A written checklist every cleaner follows, room by room, every visit.',
+  },
+  {
+    pain: 'Paying for a clean, then redoing the corners yourself on Saturday.',
+    fix: 'Anything missed, tell us within 48 hours. We come back and re-clean it free.',
+  },
+] as const
+
+// Signed by the owner. Edit the wording freely; keep it a promise he keeps.
+export const FOUNDER_PROMISE = {
+  quote:
+    'If anything in your home is not right, tell us within 48 hours and we will come back and make it right, at no charge. You should never have to check our work.',
+  name: 'Chika',
+  role: 'founder of Crisp Home Co.',
+} as const

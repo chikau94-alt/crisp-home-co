@@ -1,11 +1,20 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import HeroPrice from "@/components/HeroPrice";
 import { SiteHeader, SiteFooter, NAV_SERVICES, serviceName } from "@/components/SiteChrome";
 import { siteConfig } from "@config/site.config";
 import { NEIGHBORHOODS } from "@config/content/areas";
-import { CRISP_STANDARD, HOME_FAQ } from "@config/content/home";
+import { CRISP_STANDARD, HOME_FAQ, PAIN_POINTS, FOUNDER_PROMISE } from "@config/content/home";
 import { jsonLd, faqSchema } from "@/lib/seo";
+
+// Photography: licensed Unsplash interiors used as atmosphere only, never
+// captioned or presented as Crisp's own work. Replace with real job photos.
+import homeDusk from "../../public/images/home-dusk.jpg";
+import livingWarm from "../../public/images/living-warm.jpg";
+import bathMarble from "../../public/images/bath-marble.jpg";
+import kitchenWhite from "../../public/images/kitchen-white.jpg";
+import bedroomHotel from "../../public/images/bedroom-hotel.jpg";
 
 const { business, services } = siteConfig;
 
@@ -14,6 +23,11 @@ export const metadata: Metadata = {
 };
 
 const display = "font-[family-name:var(--font-display)]";
+const btnPrimary =
+  "inline-flex items-center justify-center min-h-13 px-8 rounded-md bg-sage text-navy font-semibold shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)] hover:bg-sage-soft transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-soft";
+const btnGhostLight =
+  "inline-flex items-center justify-center min-h-13 px-8 rounded-md border border-white/35 text-white hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-soft";
+const h2Big = `${display} text-balance font-light text-[2.6rem] leading-[1.05] md:text-6xl md:leading-[1.02] tracking-[-0.015em]`;
 
 export default function Home() {
   return (
@@ -22,102 +36,123 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(HOME_FAQ)) }}
       />
-      <SiteHeader />
       <Hero />
+      <Problem />
+      <Interlude />
+      <Price />
       <Standard />
-      <Pricing />
+      <FounderPromise />
       <HowItWorks />
       <ServicesAndAreas />
       <Faq />
-      <BookingSection />
+      <FinalCta />
       <SiteFooter />
     </main>
   );
 }
 
-const PROMISES = [
-  "Arrives in the 2-hour window you pick",
-  "Price locked the moment you book",
-  "Missed a spot? Free re-clean within 48 hours",
-];
-
+/* Hero: the moment the brand is named after */
 function Hero() {
   return (
-    <section className="bg-navy-deep text-white px-5 md:px-8 pt-10 pb-20 md:pt-16 md:pb-28">
-      <div className="max-w-6xl mx-auto grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16 items-center">
-        <div>
-          <p className="text-sage-soft text-base mb-6">House cleaning in {business.serviceAreaLabel}</p>
-          <h1 className={`${display} text-[2.75rem] leading-[1.04] md:text-7xl md:leading-[1.02] tracking-tight`}>
-            Your exact price, before we ever see your home.
+    <section className="relative min-h-[100svh] flex flex-col bg-navy-deep text-white overflow-hidden">
+      <Image
+        src={homeDusk}
+        alt="A modern home at dusk, every window lit"
+        fill
+        priority
+        placeholder="blur"
+        sizes="100vw"
+        className="object-cover object-[62%_center]"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(to top, color-mix(in srgb, var(--color-navy-deep) 96%, transparent) 0%, color-mix(in srgb, var(--color-navy-deep) 55%, transparent) 45%, color-mix(in srgb, var(--color-navy-deep) 20%, transparent) 75%, color-mix(in srgb, var(--color-navy-deep) 45%, transparent) 100%)",
+        }}
+      />
+      <SiteHeader variant="overlay" />
+
+      <div className="relative z-10 mt-auto px-5 md:px-8 pb-14 md:pb-20 pt-40">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-sage-soft text-base md:text-lg mb-5">Premium house cleaning in {business.serviceAreaLabel}</p>
+          <h1 className={`${display} font-light text-[3.6rem] leading-[0.95] md:text-[7.5rem] md:leading-[0.92] tracking-[-0.02em] max-w-4xl`}>
+            Come home to <em className="italic font-normal">crisp.</em>
           </h1>
-          <p className="text-white/70 text-lg md:text-xl leading-relaxed mt-6 max-w-xl">
-            Flat-rate cleaning, priced by home size and schedule. No walkthrough, no hourly billing,
-            no callback. Pick your options and the number is right there.
+          <div className="mt-8 md:mt-10 grid gap-8 md:grid-cols-[minmax(0,34rem)_auto] md:items-end md:justify-between">
+            <p className="text-white/80 text-lg md:text-xl leading-relaxed">
+              For Salt Lake homes that should feel like a hotel suite every time you walk in. One flat
+              price, one written standard, and nothing for you to manage.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a href="#price" className={btnPrimary}>See your price</a>
+              <a href="#standard" className={btnGhostLight}>What every clean includes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* The problem, in the client's own words */
+function Problem() {
+  return (
+    <section className="px-5 md:px-8 py-24 md:py-36">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-20 lg:items-end">
+          <h2 className={`${h2Big} text-navy`}>You hired help. Then you ended up managing it.</h2>
+          <p className="text-ink-soft text-lg leading-relaxed">
+            Chasing a quote. Waiting on a window that slides. Explaining your home to a new face
+            every few weeks. Redoing the corners on Saturday. A cleaning service is supposed to give
+            you time back, not hand you another job.
           </p>
-          <ul className="mt-8 flex flex-col gap-3 text-white/85">
-            {PROMISES.map((p) => (
-              <li key={p} className="flex items-start gap-3">
-                <svg className="mt-1 shrink-0 text-sage" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                {p}
+        </div>
+
+        <div className="mt-16 md:mt-24">
+          <div className="hidden md:grid grid-cols-2 gap-16 pb-4 text-sm text-ink-soft">
+            <p>What you have been putting up with</p>
+            <p>What Crisp does instead</p>
+          </div>
+          <ul className="border-t border-navy/20">
+            {PAIN_POINTS.map((p) => (
+              <li key={p.pain} className="grid gap-3 md:grid-cols-2 md:gap-16 py-8 md:py-10 border-b border-navy/20">
+                <p className="text-ink-soft text-lg leading-snug">{p.pain}</p>
+                <p className={`${display} text-navy text-2xl md:text-[1.75rem] leading-snug`}>{p.fix}</p>
               </li>
             ))}
           </ul>
         </div>
-        <HeroPrice />
       </div>
     </section>
   );
 }
 
-function Standard() {
+/* A breath between sections: what the result feels like */
+function Interlude() {
   return (
-    <section className="px-5 md:px-8 py-20 md:py-28">
-      <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl">
-          <h2 className={`${display} text-navy text-4xl md:text-5xl leading-tight tracking-tight`}>
-            The Crisp Standard
-          </h2>
-          <p className="text-ink-soft text-lg leading-relaxed mt-4">
-            One checklist, every home, every visit. Your cleaner works through it room by room, and
-            your first clean adds the deep-clean details that make every visit after it faster.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-px bg-cream-deep border border-cream-deep rounded-lg overflow-hidden md:grid-cols-2 lg:grid-cols-4">
-          {CRISP_STANDARD.map((group, i) => (
-            <div key={group.room} className={`p-6 md:p-7 ${i === CRISP_STANDARD.length - 1 ? "bg-navy text-white" : "bg-white"}`}>
-              <h3 className={`${display} text-xl mb-5 ${i === CRISP_STANDARD.length - 1 ? "text-white" : "text-navy"}`}>
-                {group.room}
-              </h3>
-              <ul className="flex flex-col">
-                {group.tasks.map((t) => (
-                  <li
-                    key={t}
-                    className={`flex items-start gap-3 py-2.5 text-[0.9375rem] leading-snug border-t first:border-t-0 ${
-                      i === CRISP_STANDARD.length - 1 ? "border-white/10 text-white/85" : "border-cream-deep text-ink"
-                    }`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`mt-[3px] h-3.5 w-3.5 shrink-0 rounded-[3px] border ${
-                        i === CRISP_STANDARD.length - 1 ? "border-sage-soft" : "border-navy/50"
-                      }`}
-                    />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+    <section className="relative h-[70svh] min-h-[420px] md:h-[85vh] overflow-hidden bg-navy-deep">
+      <Image
+        src={livingWarm}
+        alt="A sunlit living room, cushions straight and the rug clear"
+        fill
+        placeholder="blur"
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/10 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 px-5 md:px-8 pb-10 md:pb-16">
+        <p className={`${display} font-light italic text-white max-w-6xl mx-auto text-4xl md:text-6xl leading-tight`}>
+          Saturday, given back.
+        </p>
       </div>
     </section>
   );
 }
 
-function Pricing() {
+/* Price: the differentiator, shown not described */
+function Price() {
   const a = services.addonPricing;
   const addons = [
     ["Pets in the home", `+$${a.pets}`],
@@ -129,143 +164,225 @@ function Pricing() {
   ];
 
   return (
-    <section id="pricing" className="scroll-mt-6 bg-white border-y border-cream-deep px-5 md:px-8 py-20 md:py-28">
-      <div className="max-w-6xl mx-auto grid gap-14 lg:grid-cols-[1fr_1.6fr]">
-        <div>
-          <h2 className={`${display} text-navy text-4xl md:text-5xl leading-tight tracking-tight`}>
-            Every price, published.
-          </h2>
-          <p className="text-ink-soft text-lg leading-relaxed mt-4">
-            Most cleaning companies make you wait for a quote. Here is our whole rate card. The first
-            visit is always a deep clean at the one-time rate; recurring visits drop to the rate in
-            their column.
-          </p>
-          <p className="text-ink-soft mt-4">
-            Monthly visits are priced at the one-time rate. Over 4,500 sq ft?{" "}
-            <Link href="/quote" className="text-navy underline underline-offset-4 decoration-sage hover:decoration-navy">
-              Get a custom quote
-            </Link>
-            .
-          </p>
+    <section id="price" className="scroll-mt-4 bg-navy-deep text-white px-5 md:px-8 py-24 md:py-36">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20 items-center">
+          <div>
+            <h2 className={h2Big}>Your exact price, before anyone sets foot inside.</h2>
+            <p className="text-white/70 text-lg leading-relaxed mt-6 max-w-lg">
+              No walkthrough, no estimate, no hourly meter running. Choose your home size and how
+              often, and the number you see is the number you pay.
+            </p>
+            <p className="text-white/70 leading-relaxed mt-4 max-w-lg">
+              Every new home starts with a deep clean at the one-time rate. Recurring visits then drop
+              to the lower rate and stay there.
+            </p>
+          </div>
+          <HeroPrice />
         </div>
 
-        <div className="min-w-0">
-          {/* Phones: one block per home size, all three prices visible */}
-          <ul className="md:hidden flex flex-col">
-            {services.sizeBands.map((b) => (
-              <li key={b.id} className="border-t border-cream-deep py-5">
-                <p className="text-ink font-medium">{b.label}</p>
-                <p className="text-ink-soft text-sm">{b.description}</p>
-                <dl className="mt-3 grid grid-cols-3 gap-2">
-                  {([["First clean", b.rates.onetime], ["Every 2 weeks", b.rates.biweekly], ["Weekly", b.rates.weekly]] as const).map(([label, price]) => (
-                    <div key={label}>
-                      <dt className="text-ink-soft text-xs">{label}</dt>
-                      <dd className={`${display} text-navy text-2xl tabular-nums`}>${price}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </li>
-            ))}
-          </ul>
-          <div className="hidden md:block">
-            <table className="w-full text-left border-collapse">
+        <div id="pricing" className="scroll-mt-4 mt-24 md:mt-32 grid gap-14 lg:grid-cols-[1fr_1.6fr]">
+          <div>
+            <h3 className={`${display} font-light text-3xl md:text-4xl`}>The full rate card</h3>
+            <p className="text-white/65 leading-relaxed mt-4">
+              Published, because you should not have to ask. Monthly visits are priced at the one-time
+              rate. Over 4,500 sq ft?{" "}
+              <Link href="/quote" className="text-white underline underline-offset-4 decoration-sage hover:decoration-white">
+                Request a custom quote
+              </Link>
+              .
+            </p>
+          </div>
+
+          <div className="min-w-0">
+            <ul className="md:hidden flex flex-col">
+              {services.sizeBands.map((b) => (
+                <li key={b.id} className="border-t border-white/15 py-5">
+                  <p className="text-white font-medium">{b.label}</p>
+                  <p className="text-white/55 text-sm">{b.description}</p>
+                  <dl className="mt-3 grid grid-cols-3 gap-2">
+                    {([["First clean", b.rates.onetime], ["Every 2 weeks", b.rates.biweekly], ["Weekly", b.rates.weekly]] as const).map(([label, price]) => (
+                      <div key={label}>
+                        <dt className="text-white/55 text-xs">{label}</dt>
+                        <dd className={`${display} text-2xl tabular-nums`}>${price}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <table className="hidden md:table w-full text-left border-collapse">
               <caption className="sr-only">Flat-rate cleaning prices by home size and frequency</caption>
               <thead>
-                <tr className="text-ink-soft text-sm">
+                <tr className="text-white/55 text-sm">
                   <th scope="col" className="font-normal py-3 pr-4">Home size</th>
-                  <th scope="col" className="font-normal py-3 px-4 text-right">First or one-time clean</th>
+                  <th scope="col" className="font-normal py-3 px-4 text-right">First or one-time</th>
                   <th scope="col" className="font-normal py-3 px-4 text-right">Every 2 weeks</th>
                   <th scope="col" className="font-normal py-3 pl-4 text-right">Weekly</th>
                 </tr>
               </thead>
               <tbody>
                 {services.sizeBands.map((b) => (
-                  <tr key={b.id} className="border-t border-cream-deep">
+                  <tr key={b.id} className="border-t border-white/15">
                     <th scope="row" className="py-5 pr-4 text-left font-normal">
-                      <span className="block text-ink font-medium">{b.label}</span>
-                      <span className="block text-ink-soft text-sm">{b.description}</span>
+                      <span className="block text-white">{b.label}</span>
+                      <span className="block text-white/55 text-sm">{b.description}</span>
                     </th>
-                    <td className={`${display} py-5 px-4 text-right text-2xl text-navy tabular-nums`}>${b.rates.onetime}</td>
-                    <td className={`${display} py-5 px-4 text-right text-2xl text-navy tabular-nums`}>${b.rates.biweekly}</td>
-                    <td className={`${display} py-5 pl-4 text-right text-2xl text-navy tabular-nums`}>${b.rates.weekly}</td>
+                    <td className={`${display} py-5 px-4 text-right text-3xl tabular-nums`}>${b.rates.onetime}</td>
+                    <td className={`${display} py-5 px-4 text-right text-3xl tabular-nums`}>${b.rates.biweekly}</td>
+                    <td className={`${display} py-5 pl-4 text-right text-3xl tabular-nums`}>${b.rates.weekly}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </div>
 
-          <h3 className="text-ink font-medium mt-10 mb-3">Add-ons</h3>
-          <dl className="grid sm:grid-cols-2 gap-x-10">
-            {addons.map(([label, price]) => (
-              <div key={label} className="flex justify-between gap-4 py-2.5 border-t border-cream-deep text-[0.9375rem]">
-                <dt className="text-ink-soft">{label}</dt>
-                <dd className="text-ink font-medium tabular-nums">{price}</dd>
-              </div>
-            ))}
-          </dl>
+            <h4 className="text-white font-medium mt-12 mb-3">Add-ons</h4>
+            <dl className="grid sm:grid-cols-2 gap-x-10">
+              {addons.map(([label, price]) => (
+                <div key={label} className="flex justify-between gap-4 py-3 border-t border-white/15">
+                  <dt className="text-white/65">{label}</dt>
+                  <dd className="text-white tabular-nums">{price}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-const STEPS = [
-  { title: "Pick your home size and schedule", body: "Your total updates as you choose. Add pets, an oven or laundry if you need them." },
-  { title: "Choose a day and a 2-hour window", body: "Mornings through early evening, with same-week openings when the schedule allows." },
-  { title: "Come home to crisp", body: "A vetted, insured cleaner works through the Crisp Standard. Not right? We re-clean free." },
-];
-
-function HowItWorks() {
+/* The Crisp Standard: the written promise behind "consistent" */
+function Standard() {
   return (
-    <section className="px-5 md:px-8 py-20 md:py-28">
-      <div className="max-w-6xl mx-auto">
-        <h2 className={`${display} text-navy text-4xl md:text-5xl leading-tight tracking-tight max-w-2xl`}>
-          Booked in two minutes.
-        </h2>
-        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="border-t-2 border-navy pt-6">
-              <span className={`${display} text-sage text-3xl tabular-nums`} aria-hidden="true">{i + 1}</span>
-              <h3 className="text-ink text-lg font-medium mt-3">{s.title}</h3>
-              <p className="text-ink-soft leading-relaxed mt-2">{s.body}</p>
-            </li>
-          ))}
-        </ol>
+    <section id="standard" className="scroll-mt-4 px-5 md:px-8 py-24 md:py-36">
+      <div className="max-w-6xl mx-auto grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="lg:sticky lg:top-8 lg:self-start">
+          <h2 className={`${h2Big} text-navy`}>The Crisp Standard.</h2>
+          <p className="text-ink-soft text-lg leading-relaxed mt-6">
+            Quality that depends on who shows up is not a standard. Ours is written down, and every
+            cleaner works through it, room by room, every visit.
+          </p>
+          <div className="relative mt-10 aspect-[4/5] rounded-md overflow-hidden">
+            <Image
+              src={bathMarble}
+              alt="A marble bathroom with a freestanding tub and a clear vanity"
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-14">
+          {CRISP_STANDARD.map((group, i) => {
+            const isDeep = i === CRISP_STANDARD.length - 1;
+            return (
+              <div key={group.room} className={isDeep ? "bg-navy text-white rounded-md p-7 md:p-10" : ""}>
+                <h3 className={`${display} text-3xl ${isDeep ? "text-white" : "text-navy"}`}>{group.room}</h3>
+                {isDeep && <p className="text-white/65 mt-2">Your first visit is a deep clean. It adds all of this.</p>}
+                <ul className="mt-6">
+                  {group.tasks.map((t) => (
+                    <li
+                      key={t}
+                      className={`flex items-start gap-4 py-3.5 border-t leading-snug ${
+                        isDeep ? "border-white/15 text-white/85" : "border-navy/15 text-ink"
+                      }`}
+                    >
+                      <svg aria-hidden="true" className={`mt-0.5 shrink-0 ${isDeep ? "text-sage-soft" : "text-sage"}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
 
+/* The founder's promise */
+function FounderPromise() {
+  return (
+    <section className="relative overflow-hidden bg-navy-deep text-white px-5 md:px-8 py-24 md:py-36">
+      <Image src={kitchenWhite} alt="" fill placeholder="blur" sizes="100vw" className="object-cover opacity-[0.12]" />
+      <figure className="relative max-w-4xl mx-auto text-center">
+        <blockquote className={`${display} font-light italic text-[2rem] leading-[1.2] md:text-5xl md:leading-[1.18]`}>
+          {FOUNDER_PROMISE.quote}
+        </blockquote>
+        <figcaption className="mt-10 text-sage-soft">
+          {FOUNDER_PROMISE.name}, {FOUNDER_PROMISE.role}
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
+
+/* How it works: a real sequence, so it is numbered */
+const STEPS = [
+  { title: "Choose your home and schedule", body: "Your total updates as you go. Add pets, an oven or laundry if you need them." },
+  { title: "Pick a day and a 2-hour window", body: "Leave a key or a code, plus any notes on how you like things. They go to your cleaner." },
+  { title: "Walk in to a crisp home", body: "A vetted, insured cleaner works through the Crisp Standard. Anything missed, we come back for free." },
+];
+
+function HowItWorks() {
+  return (
+    <section className="px-5 md:px-8 pb-24 md:pb-36">
+      <div className="max-w-6xl mx-auto border-t border-navy/20 pt-24 md:pt-36">
+        <h2 className={`${h2Big} text-navy max-w-3xl`}>Booked in two minutes. Handled from there.</h2>
+        <ol className="mt-14 md:mt-20 grid gap-12 md:grid-cols-3 md:gap-10">
+          {STEPS.map((s, i) => (
+            <li key={s.title}>
+              <span className={`${display} font-light text-sage text-7xl leading-none tabular-nums`} aria-hidden="true">{i + 1}</span>
+              <h3 className="text-ink text-xl font-medium mt-6">{s.title}</h3>
+              <p className="text-ink-soft leading-relaxed mt-3">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-16">
+          <Link href="/book" className={btnPrimary}>Book your first clean</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* Services and neighborhoods: every landing page, linked */
 function ServicesAndAreas() {
   return (
-    <section className="bg-navy text-white px-5 md:px-8 py-20 md:py-28">
-      <div className="max-w-6xl mx-auto grid gap-16 lg:grid-cols-2">
-        <div id="services" className="scroll-mt-6">
-          <h2 className={`${display} text-4xl md:text-5xl leading-tight tracking-tight`}>Services</h2>
-          <p className="text-white/65 text-lg mt-4 max-w-md">
-            Recurring cleaning is what we do best. These cover everything else.
+    <section className="bg-white border-y border-cream-deep px-5 md:px-8 py-24 md:py-32">
+      <div className="max-w-6xl mx-auto grid gap-20 lg:grid-cols-2">
+        <div id="areas" className="scroll-mt-4">
+          <h2 className={`${display} font-light text-navy text-4xl md:text-5xl tracking-[-0.01em]`}>Where we clean</h2>
+          <p className="text-ink-soft text-lg mt-4 max-w-md">
+            Salt Lake City and the neighborhoods around it, from the Avenues down to Draper.
           </p>
-          <ul className="mt-8 grid sm:grid-cols-2 gap-x-8">
-            {NAV_SERVICES.map((s) => (
-              <li key={s.slug} className="border-t border-white/10">
-                <Link href={`/${s.slug}`} className="flex py-3 text-white/85 hover:text-white transition-colors">
-                  {serviceName(s.seoTitle)}
+          <ul className={`${display} mt-8 flex flex-wrap gap-x-5 gap-y-2 text-2xl md:text-[1.75rem] leading-snug text-navy`}>
+            {NEIGHBORHOODS.map((n) => (
+              <li key={n.slug}>
+                <Link href={`/${n.slug}`} className="hover:text-sage transition-colors underline-offset-[6px] decoration-1 hover:underline">
+                  {n.name}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
 
-        <div id="areas" className="scroll-mt-6">
-          <h2 className={`${display} text-4xl md:text-5xl leading-tight tracking-tight`}>Where we clean</h2>
-          <p className="text-white/65 text-lg mt-4 max-w-md">
-            Salt Lake City and the neighborhoods around it, from the Avenues down to Draper.
+        <div id="services" className="scroll-mt-4">
+          <h2 className={`${display} font-light text-navy text-4xl md:text-5xl tracking-[-0.01em]`}>Services</h2>
+          <p className="text-ink-soft text-lg mt-4 max-w-md">
+            Recurring cleaning is what we do best. These cover the moments in between.
           </p>
-          <ul className={`${display} mt-8 flex flex-wrap gap-x-5 gap-y-2 text-2xl md:text-[1.75rem] leading-snug`}>
-            {NEIGHBORHOODS.map((n) => (
-              <li key={n.slug}>
-                <Link href={`/${n.slug}`} className="text-white/85 hover:text-sage-soft transition-colors underline-offset-[6px] hover:underline decoration-1">
-                  {n.name}
+          <ul className="mt-8 grid sm:grid-cols-2 gap-x-8">
+            {NAV_SERVICES.map((s) => (
+              <li key={s.slug} className="border-t border-cream-deep">
+                <Link href={`/${s.slug}`} className="flex py-3 text-ink hover:text-navy transition-colors">
+                  {serviceName(s.seoTitle)}
                 </Link>
               </li>
             ))}
@@ -278,17 +395,17 @@ function ServicesAndAreas() {
 
 function Faq() {
   return (
-    <section className="px-5 md:px-8 py-20 md:py-28">
-      <div className="max-w-3xl mx-auto">
-        <h2 className={`${display} text-navy text-4xl md:text-5xl leading-tight tracking-tight`}>Questions</h2>
-        <div className="mt-10 border-b border-cream-deep">
+    <section className="px-5 md:px-8 py-24 md:py-36">
+      <div className="max-w-6xl mx-auto grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <h2 className={`${h2Big} text-navy`}>Questions, answered plainly.</h2>
+        <div className="border-b border-navy/20">
           {HOME_FAQ.map((f) => (
-            <details key={f.q} className="group border-t border-cream-deep">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy [&::-webkit-details-marker]:hidden">
+            <details key={f.q} className="group border-t border-navy/20">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <span aria-hidden="true" className="text-sage text-2xl leading-none transition-transform group-open:rotate-45 motion-reduce:transition-none">+</span>
               </summary>
-              <p className="pb-6 -mt-1 text-ink-soft leading-relaxed max-w-2xl">{f.a}</p>
+              <p className="pb-7 -mt-1 text-ink-soft leading-relaxed max-w-2xl">{f.a}</p>
             </details>
           ))}
         </div>
@@ -297,24 +414,30 @@ function Faq() {
   );
 }
 
-function BookingSection() {
+function FinalCta() {
   return (
-    <section id="book" className="scroll-mt-6 bg-sage/25 border-t border-cream-deep px-5 md:px-8 py-20 md:py-24">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-        <div className="max-w-2xl">
-          <h2 className={`${display} text-navy text-4xl md:text-5xl leading-tight tracking-tight`}>
-            Ready when you are.
+    <section id="book" className="relative min-h-[80svh] flex items-end overflow-hidden bg-navy-deep text-white">
+      <Image
+        src={bedroomHotel}
+        alt="A made bed with pressed linens and soft lamplight"
+        fill
+        placeholder="blur"
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/60 to-navy-deep/10" />
+      <div className="relative w-full px-5 md:px-8 pb-16 md:pb-24">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-10">
+          <h2 className={`${display} font-light text-[2.8rem] leading-[1.02] md:text-7xl md:leading-[0.98] tracking-[-0.02em] max-w-3xl`}>
+            Tonight could be the last night you clean.
           </h2>
-          <p className="text-ink mt-4 text-lg leading-relaxed">
-            Five short steps. You see the full total, first deep clean included, before you pay anything.
-          </p>
+          <div className="flex flex-col gap-3 md:items-end">
+            <Link href="/book" className={btnPrimary}>See your price and book</Link>
+            <a href={`tel:${business.phone}`} className="text-white/75 hover:text-white transition-colors text-center">
+              Or call {business.phoneDisplay}
+            </a>
+          </div>
         </div>
-        <Link
-          href="/book"
-          className="inline-flex items-center justify-center min-h-14 px-10 rounded-md bg-navy text-white text-lg font-semibold hover:bg-navy-deep transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
-        >
-          See my price and book
-        </Link>
       </div>
     </section>
   );
