@@ -17,4 +17,4 @@ Update this table every run. "Last post" is the date of Crisp's most recent post
 
 | Listing | Account | Status | Last post |
 |---|---|---|---|
-| Crisp Home Co. | not found under the signed-in Google account on 2026-12-07 | needs Chika | |
+| Crisp Home Co. (verified, shows in Search as "Your business on Google") | Managed by the Google account on Chika's phone; the Google account signed in to Chrome had 0 businesses on 2026-12-07 | needs manager access for the Chrome account | |
