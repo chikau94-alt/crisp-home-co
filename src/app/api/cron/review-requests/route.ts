@@ -11,17 +11,18 @@ export async function GET(req: NextRequest) {
 
   const db = getSupabaseAdmin()
 
-  const yesterday = new Date()
-  yesterday.setDate(yesterday.getDate() - 1)
-  const dateStr = yesterday.toISOString().split('T')[0]
+  // Cleans from the last 7 days up to yesterday, so a missed run catches up.
+  const day = (n: number) => new Date(Date.now() - n * 864e5).toISOString().split('T')[0]
 
   // Find confirmed bookings whose scheduled_date was yesterday
   // and haven't had a review request sent yet
   const { data: bookings, error } = await db
     .from('bookings')
     .select('id, customers ( email )')
-    .eq('status', 'confirmed')
-    .eq('scheduled_date', dateStr)
+    // 'completed' too: cleaners now mark jobs complete from their job page
+    .in('status', ['confirmed', 'completed'])
+    .lte('scheduled_date', day(1))
+    .gte('scheduled_date', day(7))
     .is('review_requested_at', null)
 
   if (error) {

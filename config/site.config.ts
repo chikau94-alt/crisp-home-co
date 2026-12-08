@@ -23,6 +23,7 @@ export interface SiteConfig {
     city: string
     state: string          // 2-letter
     serviceAreaLabel: string // e.g. 'Salt Lake City, Utah' — hero pill, footer, OG image
+    mailingAddress: string | null // postal address shown in marketing email footers (US law requires one)
     locale: string         // e.g. 'en_US'
     timezone: string       // IANA, e.g. 'America/Denver' — document cron times against this
   }
@@ -150,6 +151,7 @@ export const siteConfig = {
     city:             'Salt Lake City',
     state:            'UT',
     serviceAreaLabel: 'Salt Lake City, Utah',
+    mailingAddress:   null, // TODO: add the LLC's mailing address or a PO box before follow-up emails send
     locale:           'en_US',
     timezone:         'America/Denver',
   },

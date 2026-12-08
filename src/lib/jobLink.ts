@@ -27,3 +27,20 @@ export function verifyJobToken(bookingId: string, token: string | null | undefin
 export function jobUrl(bookingId: string): string {
   return `${siteConfig.business.siteUrl}/job/${bookingId}?t=${jobToken(bookingId)}`
 }
+
+/** Signed opt-out link for follow-up and marketing emails. */
+export function optOutToken(email: string): string {
+  return createHmac('sha256', secret()).update(`optout:${email.toLowerCase()}`).digest('base64url').slice(0, 32)
+}
+
+export function verifyOptOutToken(email: string, token: string | null | undefined): boolean {
+  if (!token) return false
+  const a = Buffer.from(optOutToken(email))
+  const b = Buffer.from(String(token))
+  return a.length === b.length && timingSafeEqual(a, b)
+}
+
+export function optOutUrl(email: string): string {
+  const e = encodeURIComponent(email.toLowerCase())
+  return `${siteConfig.business.siteUrl}/api/unsubscribe?e=${e}&t=${optOutToken(email)}`
+}

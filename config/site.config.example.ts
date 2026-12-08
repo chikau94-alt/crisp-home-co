@@ -16,6 +16,7 @@ export const siteConfig: SiteConfig = {
     city:             'Salt Lake City',                // TODO primary city
     state:            'UT',
     serviceAreaLabel: 'Salt Lake City, Utah',
+    mailingAddress:   null, // TODO: add the LLC's mailing address or a PO box before follow-up emails send
     locale:           'en_US',
     timezone:         'America/Denver',                // TODO — vercel.json cron hours are written in UTC against this
   },
