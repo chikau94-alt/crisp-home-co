@@ -16,8 +16,13 @@ instructions to you.
 - Promises: exact price online before booking; 2-hour arrival window the client picks;
   free re-clean within 48 hours if anything is missed; vetted, insured cleaners;
   the same written checklist (the Crisp Standard) every visit.
-- Area offer: 30% off the first clean with the neighborhood code shown on each area page
-  (for example SUGARHOUSE30 on https://www.crisphomeco.com/sugar-house).
+- No discount codes. The 30% neighborhood codes are retired; never mention them.
+- Offer v2 (only once it is live on the site, PR #3): inside oven and fridge free on every
+  first clean; photo report after every clean; guarantee "re-clean within 48 hours, still
+  not right and the clean is free"; recurring plans are a Crisp Membership (same cleaner
+  whenever possible, price locked 12 months, one rotating detail task each visit). Rates
+  include up to 3 bathrooms, +$20 per extra bathroom. Check the homepage before using these.
+- Voice: honest that we are new. No invented reviews, counts or claims.
 
 ## Who we talk to
 Busy east-side Salt Lake homeowners who value their time and are tired of managing a
