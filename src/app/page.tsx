@@ -5,7 +5,7 @@ import HeroPrice from "@/components/HeroPrice";
 import { SiteHeader, SiteFooter, NAV_SERVICES, serviceName } from "@/components/SiteChrome";
 import { siteConfig } from "@config/site.config";
 import { NEIGHBORHOODS } from "@config/content/areas";
-import { CRISP_STANDARD, HOME_FAQ, PAIN_POINTS, FOUNDER_PROMISE } from "@config/content/home";
+import { CRISP_STANDARD, HOME_FAQ, PAIN_POINTS, FOUNDER_PROMISE, MEMBERSHIP_PERKS, CLEANER_PAY_LINE, GUARANTEE } from "@config/content/home";
 import { jsonLd, faqSchema } from "@/lib/seo";
 
 // Photography: licensed Unsplash interiors used as atmosphere only, never
@@ -41,6 +41,7 @@ export default function Home() {
       <Interlude />
       <Price />
       <Standard />
+      <Membership />
       <FounderPromise />
       <HowItWorks />
       <ServicesAndAreas />
@@ -157,8 +158,9 @@ function Price() {
   const addons = [
     ["Pets in the home", `+$${a.pets}`],
     ["Heavy or extra dirty", `+${Math.round(a.heavyDirtyPct * 100)}%`],
-    ["Inside the oven", `+$${a.oven}`],
-    ["Inside the fridge", `+$${a.fridge}`],
+    ["Inside the oven", `Free on first clean, then $${a.oven}`],
+    ["Inside the fridge", `Free on first clean, then $${a.fridge}`],
+    [`Each bathroom over ${a.includedBathrooms}`, `+$${a.extraBathroom}`],
     ["Interior windows", `$${a.windowPerUnit} each`],
     ["Laundry, washed and folded", `$${a.laundryPerLoad} per load`],
   ];
@@ -185,8 +187,9 @@ function Price() {
           <div>
             <h3 className={`${display} font-light text-3xl md:text-4xl`}>The full rate card</h3>
             <p className="text-white/65 leading-relaxed mt-4">
-              Published, because you should not have to ask. Monthly visits are priced at the one-time
-              rate. Over 4,500 sq ft?{" "}
+              Published, because you should not have to ask. Every rate includes up to{" "}
+              {services.addonPricing.includedBathrooms} full bathrooms, and every first clean includes the inside
+              of the oven and fridge, free. Monthly visits are priced at the one-time rate. Over 4,500 sq ft?{" "}
               <Link href="/quote" className="text-white underline underline-offset-4 decoration-sage hover:decoration-white">
                 Request a custom quote
               </Link>
@@ -306,6 +309,35 @@ function Standard() {
   );
 }
 
+/* Recurring plans, sold as a membership */
+function Membership() {
+  return (
+    <section id="membership" className="scroll-mt-4 bg-white border-y border-cream-deep px-5 md:px-8 py-24 md:py-36">
+      <div className="max-w-6xl mx-auto grid gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+        <div>
+          <h2 className={`${h2Big} text-navy`}>Crisp Membership.</h2>
+          <p className="text-ink-soft text-lg leading-relaxed mt-6">
+            Every weekly, every-2-weeks and monthly plan is a membership. No contract, no sign-up fee:
+            just the rate card, and these on every visit.
+          </p>
+          <p className="text-ink leading-relaxed mt-6 border-l-2 border-sage pl-5">{CLEANER_PAY_LINE}</p>
+          <div className="mt-10">
+            <Link href="/book" className={btnPrimary}>Start a membership</Link>
+          </div>
+        </div>
+        <ul className="border-t border-navy/15">
+          {MEMBERSHIP_PERKS.map((p) => (
+            <li key={p.title} className="py-6 border-b border-navy/15">
+              <h3 className={`${display} text-navy text-2xl`}>{p.title}</h3>
+              <p className="text-ink-soft leading-relaxed mt-2">{p.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /* The founder's promise */
 function FounderPromise() {
   return (
@@ -315,7 +347,8 @@ function FounderPromise() {
         <blockquote className={`${display} font-light italic text-[2rem] leading-[1.2] md:text-5xl md:leading-[1.18]`}>
           {FOUNDER_PROMISE.quote}
         </blockquote>
-        <figcaption className="mt-10 text-sage-soft">
+        <p className="relative mt-8 text-white/70 max-w-2xl mx-auto">{GUARANTEE}</p>
+        <figcaption className="mt-8 text-sage-soft">
           {FOUNDER_PROMISE.name}, {FOUNDER_PROMISE.role}
         </figcaption>
       </figure>

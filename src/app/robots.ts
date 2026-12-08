@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
       // Private or per-customer pages: nothing for search engines here.
-      disallow: ['/admin', '/api/', '/booking/'],
+      disallow: ['/admin', '/api/', '/booking/', '/job/'],
     },
     sitemap: `${siteConfig.business.siteUrl}/sitemap.xml`,
     host: siteConfig.business.siteUrl,

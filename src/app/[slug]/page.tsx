@@ -7,7 +7,6 @@ import { siteConfig } from '@config/site.config'
 import ServiceLandingPage from '@/components/ServiceLandingPage'
 import { SiteHeader, SiteFooter } from '@/components/SiteChrome'
 import { jsonLd, breadcrumbSchema, BUSINESS_ID } from '@/lib/seo'
-import PromoCode from './PromoCode'
 
 export const revalidate = 60
 
@@ -72,11 +71,6 @@ export default async function SlugPage({ params }: Props) {
   // No countdowns or "slots left" here: scarcity and expiry claims must be
   // real, and a rolling 30-day "expires" date never actually expires.
 
-  const promoCode = n.slug
-    .split('-')
-    .map(w => w.toUpperCase())
-    .join('') + String(marketing.areaOffer.percent)
-
   const referral = marketing.referral
 
   return (
@@ -122,23 +116,24 @@ export default async function SlugPage({ params }: Props) {
         </Link>
       </section>
 
-      {/* Promo */}
+      {/* First-clean offer (no codes, no deadlines: it is the standing offer) */}
       <section className="max-w-2xl mx-auto px-6 py-14">
         <div className="bg-white rounded-2xl border border-cream-deep shadow-sm overflow-hidden">
           <div className="px-8 py-6 border-b border-cream-deep text-center">
-            <p className="text-mist text-xs tracking-widest uppercase mb-1">Introductory offer · {n.name}</p>
             <h2 className="font-[family-name:var(--font-display)] text-navy text-3xl font-normal mb-2">
-              {marketing.areaOffer.percent}% off your first clean
+              Inside oven and fridge, free
             </h2>
             <p className="text-ink-soft text-sm">{AREA_PAGE_COPY.offerSub.replace('{area}', n.name)}</p>
           </div>
           <div className="px-8 py-8 flex flex-col items-center gap-4">
-            <PromoCode code={promoCode} />
+            <p className="text-ink-soft text-sm text-center max-w-sm">
+              No code needed. Plus a photo report after every clean, and our guarantee: if it is still not right after a re-clean, the clean is free.
+            </p>
             <Link
               href="/book"
               className="w-full max-w-xs text-center bg-navy text-white font-semibold py-3.5 rounded-lg hover:bg-navy/80 transition-colors"
             >
-              Claim offer at checkout
+              See my price
             </Link>
           </div>
         </div>

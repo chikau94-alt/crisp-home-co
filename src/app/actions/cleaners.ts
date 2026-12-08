@@ -2,10 +2,12 @@
 
 import { revalidatePath } from 'next/cache'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
+import { requireAdmin } from '@/lib/requireAdmin'
 
 export async function addCleaner(payload: {
   name: string; phone: string; email: string
 }) {
+  await requireAdmin()
   const { name, phone, email } = payload
   const { error } = await getSupabaseAdmin()
     .from('cleaners')
@@ -18,6 +20,7 @@ export async function addCleaner(payload: {
 export async function updateCleaner(payload: {
   id: string; name: string; phone: string; email: string; active: boolean
 }) {
+  await requireAdmin()
   const { id, name, phone, email, active } = payload
   const { error } = await getSupabaseAdmin()
     .from('cleaners')

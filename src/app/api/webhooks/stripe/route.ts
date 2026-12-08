@@ -37,7 +37,8 @@ export async function POST(request: NextRequest) {
         .update({ status: 'confirmed', payment_status: 'succeeded' })
         .eq('id', booking.id)
 
-      const isRecurring = booking.frequency === 'weekly' || booking.frequency === 'biweekly'
+      // Monthly plans also need the saved card for later visits
+      const isRecurring = booking.frequency === 'weekly' || booking.frequency === 'biweekly' || booking.frequency === 'monthly'
       if (isRecurring && pi.payment_method && pi.customer) {
         await db
           .from('customers')

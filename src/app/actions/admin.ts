@@ -1,5 +1,10 @@
 'use server'
 
+import { requireAdmin } from '@/lib/requireAdmin'
+import { jobUrl } from '@/lib/jobLink'
+import { sendCleanerJobEmail, sendPhotoReportEmail } from '@/lib/email'
+import { sendCleanerJobSMS } from '@/lib/sms'
+
 import { revalidatePath } from 'next/cache'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 
@@ -15,6 +20,7 @@ export async function assignCleaner(
   bookingId: string,
   cleanerId: string | null
 ): Promise<AssignResult> {
+  await requireAdmin()
   const db = getSupabaseAdmin()
 
   if (!cleanerId) {
@@ -50,6 +56,15 @@ export async function assignCleaner(
   // Assign regardless — conflict is a warning, not a block
   await db.from('bookings').update({ cleaner_id: cleanerId }).eq('id', bookingId)
 
+  // Send the cleaner their job link (job details, photo upload, photo report).
+  // A failed notice never blocks the assignment.
+  try {
+    const { data: cleaner } = await db.from('cleaners').select('name, phone, email').eq('id', cleanerId).single()
+    if (cleaner) await notifyCleanerOfJob(bookingId, cleaner)
+  } catch (e) {
+    console.error('assignCleaner: cleaner notice failed', e)
+  }
+
   revalidatePath('/admin')
   revalidatePath('/admin/schedule')
 
@@ -63,6 +78,7 @@ export async function assignCleaner(
 // ── Mark booking complete ─────────────────────────────────────────────────────
 
 export async function markBookingComplete(bookingId: string) {
+  await requireAdmin()
   const { error } = await getSupabaseAdmin()
     .from('bookings')
     .update({ status: 'completed' })
@@ -75,6 +91,7 @@ export async function markBookingComplete(bookingId: string) {
 // ── Completion photo upload ───────────────────────────────────────────────────
 
 export async function uploadCompletionPhoto(formData: FormData) {
+  await requireAdmin()
   const file      = formData.get('photo') as File
   const bookingId = formData.get('bookingId') as string
 
@@ -101,6 +118,7 @@ export async function uploadCompletionPhoto(formData: FormData) {
 }
 
 export async function deleteBookingPhoto(photoId: string, storagePath: string, bookingId: string) {
+  await requireAdmin()
   await getSupabaseAdmin().storage.from('booking-photos').remove([storagePath])
   await getSupabaseAdmin().from('booking_photos').delete().eq('id', photoId)
   revalidatePath(`/admin/bookings/${bookingId}`)
@@ -109,6 +127,7 @@ export async function deleteBookingPhoto(photoId: string, storagePath: string, b
 // ── Send reminder email ───────────────────────────────────────────────────────
 
 export async function sendReminderEmail(bookingId: string) {
+  await requireAdmin()
   const { sendReminderEmail: send } = await import('@/lib/email')
   await send(bookingId)
 }
@@ -116,6 +135,7 @@ export async function sendReminderEmail(bookingId: string) {
 // ── Cancel booking ────────────────────────────────────────────────────────────
 
 export async function cancelBooking(bookingId: string) {
+  await requireAdmin()
   const { error } = await getSupabaseAdmin()
     .from('bookings')
     .update({ status: 'cancelled' })
@@ -128,6 +148,7 @@ export async function cancelBooking(bookingId: string) {
 // ── Delete booking ────────────────────────────────────────────────────────────
 
 export async function deleteBooking(bookingId: string) {
+  await requireAdmin()
   const db = getSupabaseAdmin()
 
   // Remove photos from storage first
@@ -155,6 +176,7 @@ export async function updateLeadStatus(
   leadId: string,
   status: 'new' | 'contacted' | 'converted' | 'lost'
 ): Promise<void> {
+  await requireAdmin()
   const db = getSupabaseAdmin()
   const patch: Record<string, unknown> = { status }
   if (status === 'contacted')  patch.contacted_at  = new Date().toISOString()
@@ -166,8 +188,35 @@ export async function updateLeadStatus(
 }
 
 export async function updateLeadNotes(leadId: string, notes: string): Promise<void> {
+  await requireAdmin()
   const db = getSupabaseAdmin()
   const { error } = await db.from('leads').update({ notes }).eq('id', leadId)
   if (error) throw new Error('Failed to save notes: ' + error.message)
   revalidatePath('/admin/leads')
+}
+
+// ── Cleaner job notice + photo report ────────────────────────────────────────
+
+async function notifyCleanerOfJob(bookingId: string, cleaner: { name: string; phone: string | null; email: string | null }) {
+  const link = jobUrl(bookingId)
+  const sends: Promise<unknown>[] = []
+  if (cleaner.email) sends.push(sendCleanerJobEmail(bookingId, { name: cleaner.name, email: cleaner.email }, link))
+  if (cleaner.phone) sends.push(sendCleanerJobSMS(bookingId, cleaner.phone, link))
+  await Promise.allSettled(sends)
+}
+
+/** Admin fallback: send (or resend) the client's photo report. */
+export async function sendPhotoReport(bookingId: string): Promise<{ ok: boolean; error?: string }> {
+  await requireAdmin()
+  const { count } = await getSupabaseAdmin()
+    .from('booking_photos')
+    .select('id', { count: 'exact', head: true })
+    .eq('booking_id', bookingId)
+  if (!count) return { ok: false, error: 'Upload at least one photo first.' }
+  try {
+    await sendPhotoReportEmail(bookingId)
+    return { ok: true }
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : 'Send failed' }
+  }
 }

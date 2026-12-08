@@ -26,14 +26,18 @@ export function GET() {
 - Pricing is flat-rate by home size and visit frequency, never by the hour
 - Every new customer's first visit is a deep clean, charged at the one-time rate
 - Arrival is within a 2-hour window the customer chooses
-- Re-clean guarantee: if something is missed, the cleaner returns within 48 hours at no charge
+- Guarantee: if any room is not right, Crisp re-cleans it free within 48 hours; if it is still not right, that clean is free
+- Every first clean includes the inside of the oven and fridge free
+- A photo report (room-by-room photos) is sent after every clean
+- Recurring plans are a membership: the same cleaner whenever possible, price locked for 12 months, one rotating detail task each visit
+- Rates include up to ${addonPricing.includedBathrooms} full bathrooms; each extra bathroom is $${addonPricing.extraBathroom} per visit
 - Homes over 4,500 sq ft get a custom quote
 - Contact: ${business.phoneDisplay}, ${business.email}
 
 ## Prices (USD)
 ${rates}
 - Monthly visits are priced at the one-time rate
-- Add-ons: pets +$${addonPricing.pets}; heavy or extra dirty +${Math.round(addonPricing.heavyDirtyPct * 100)}%; inside oven +$${addonPricing.oven}; inside fridge +$${addonPricing.fridge}; interior windows $${addonPricing.windowPerUnit} each; laundry $${addonPricing.laundryPerLoad} per load
+- Add-ons: pets +$${addonPricing.pets}; heavy or extra dirty +${Math.round(addonPricing.heavyDirtyPct * 100)}%; inside oven and inside fridge free on the first clean, then $${addonPricing.oven} each; interior windows $${addonPricing.windowPerUnit} each; laundry $${addonPricing.laundryPerLoad} per load
 
 ## Pages
 - [Book and see your price](${url}/book)

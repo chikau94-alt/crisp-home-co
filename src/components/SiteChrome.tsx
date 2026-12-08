@@ -70,8 +70,8 @@ export function SiteFooter() {
             </Link>
             <p className="font-[family-name:var(--font-display)] italic text-sage-soft">{business.tagline}</p>
             <p className="text-sm leading-relaxed max-w-xs">
-              Flat-rate residential cleaning across the Salt Lake valley. Your exact price before you book, a 2-hour
-              arrival window, and a free re-clean if anything is missed.
+              Flat-rate residential cleaning across the Salt Lake valley. Your exact price before you book, a photo
+              report after every clean, and a re-clean guarantee: still not right, the clean is free.
             </p>
             <div className="flex flex-col gap-1 text-sm">
               <a href={`tel:${business.phone}`} className="hover:text-white transition-colors">{business.phoneDisplay}</a>

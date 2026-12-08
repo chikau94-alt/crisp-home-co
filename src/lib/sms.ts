@@ -79,3 +79,23 @@ export async function sendLeadSMS(lead: LeadSMS): Promise<void> {
     to:   process.env.ADMIN_PHONE!,
   })
 }
+
+/** Text a cleaner their new job and its private link. */
+export async function sendCleanerJobSMS(bookingId: string, phone: string, link: string): Promise<void> {
+  const { data: b } = await getSupabaseAdmin()
+    .from('bookings')
+    .select('scheduled_date, arrival_window, addresses ( street )')
+    .eq('id', bookingId)
+    .single()
+  if (!b) return
+  const street = (b.addresses as unknown as { street: string } | null)?.street ?? ''
+  await client().messages.create({
+    body: [
+      `New Crisp job: ${b.scheduled_date}, ${b.arrival_window}`,
+      street,
+      `Job page (add room photos when done): ${link}`,
+    ].join('\n'),
+    from: process.env.TWILIO_FROM_NUMBER!,
+    to:   phone,
+  })
+}

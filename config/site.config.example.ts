@@ -62,6 +62,9 @@ export const siteConfig: SiteConfig = {
       fridge:         30,
       windowPerUnit:  8,
       laundryPerLoad: 25,
+      includedBathrooms: 3,
+      extraBathroom:     20,
+      firstCleanFree:    ['oven', 'fridge'],
     },
   },
   booking: {

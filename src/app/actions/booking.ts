@@ -26,6 +26,7 @@ export interface BookingPayload {
   fridge: boolean
   windows: number
   laundry: number
+  bathrooms: number
   // Promo code
   promoCode: string
   discountPercent: number

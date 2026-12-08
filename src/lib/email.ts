@@ -680,3 +680,100 @@ function detailRow(label: string, value: string): string {
     <td style="padding:6px 0; color:${C.ink}; font-size:13px; font-weight:500;">${value}</td>
   </tr>`
 }
+
+// ── Photo report (sent to the client when the cleaner finishes) ──────────────
+
+function esc(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+export async function sendPhotoReportEmail(bookingId: string) {
+  const d  = await fetchEmailData(bookingId)
+  const db = getSupabaseAdmin()
+
+  const { data: rows } = await db
+    .from('booking_photos')
+    .select('storage_path, uploaded_at')
+    .eq('booking_id', bookingId)
+    .order('uploaded_at', { ascending: true })
+
+  // Signed links last 7 days; the photos stay on file for the admin.
+  const photos = (await Promise.all(
+    (rows ?? []).map(async r => {
+      const { data } = await db.storage.from('booking-photos').createSignedUrl(r.storage_path, 60 * 60 * 24 * 7)
+      return data?.signedUrl ?? null
+    })
+  )).filter((u): u is string => !!u)
+
+  const { CRISP_STANDARD, GUARANTEE } = await import('@config/content/home')
+
+  const photoHtml = photos.map(url => `
+    <tr><td style="padding:0 0 12px;">
+      <a href="${url}"><img src="${url}" width="512" alt="Photo from your clean"
+         style="display:block; width:100%; max-width:512px; height:auto; border-radius:6px; border:1px solid ${C.surfaceDeep};"></a>
+    </td></tr>`).join('')
+
+  const standardHtml = CRISP_STANDARD.map(r => `
+    <p style="margin:0 0 4px; font-size:14px; color:${C.ink}; font-weight:600;">✓ &nbsp;${esc(r.room)}</p>
+    <p style="margin:0 0 12px; font-size:13px; color:${C.inkSoft}; line-height:1.6;">${r.tasks.map(esc).join(' · ')}</p>`).join('')
+
+  const html = emailShell({
+    preheader: `Your home is done, ${d.firstName}. Here's how it looks.`,
+    body: `
+      <h1 style="font-family:Georgia,serif; font-size:28px; color:${C.primary}; margin:0 0 8px; font-weight:400;">
+        Your home is crisp, ${esc(d.firstName)}.
+      </h1>
+      <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 24px; line-height:1.6;">
+        Here is your photo report from ${esc(d.formattedDate)} at ${esc(d.address)}.
+        Your cleaner checked every room against the Crisp Standard before leaving.
+      </p>
+      ${photos.length ? `<table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">${photoHtml}</table>` : ''}
+      <table width="100%" cellpadding="0" cellspacing="0" style="background:${C.surface}; border-radius:8px; margin-bottom:24px;">
+        <tr><td style="padding:20px 24px;">
+          <p style="margin:0 0 12px; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:${C.muted};">The Crisp Standard</p>
+          ${standardHtml}
+        </td></tr>
+      </table>
+      <p style="color:${C.ink}; font-size:14px; line-height:1.7; margin:0 0 8px;">
+        <strong>Something not right?</strong> Reply to this email or call ${esc(BIZ.phoneDisplay)}. ${esc(GUARANTEE)}
+      </p>
+      <p style="color:${C.inkSoft}; font-size:14px; line-height:1.7;">Thank you for choosing ${BIZ.name}.</p>
+    `,
+  })
+
+  await resend().emails.send({
+    from:    FROM,
+    to:      d.customerEmail,
+    replyTo: BIZ.email,
+    subject: `Your photo report: your home is crisp`,
+    html,
+  })
+}
+
+// ── Cleaner job notice (sent when a cleaner is assigned) ─────────────────────
+
+export async function sendCleanerJobEmail(bookingId: string, cleaner: { name: string; email: string }, link: string) {
+  const d = await fetchEmailData(bookingId)
+  const extras = d.addons.map(a => esc(a.label)).join(', ') || 'None'
+  const html = emailShell({
+    preheader: `New job: ${d.formattedDate}, ${d.arrivalLabel}`,
+    body: `
+      <h1 style="font-family:Georgia,serif; font-size:26px; color:${C.primary}; margin:0 0 8px; font-weight:400;">
+        New job, ${esc(cleaner.name.split(' ')[0])}
+      </h1>
+      <p style="color:${C.ink}; font-size:15px; line-height:1.7; margin:0 0 20px;">
+        <strong>${esc(d.formattedDate)}</strong>, arrive ${esc(d.arrivalLabel)}<br>
+        ${esc(d.address)}<br>
+        ${esc(d.sizeBandLabel)} · ${esc(d.frequencyLabel)}<br>
+        Extras: ${extras}
+      </p>
+      <p style="color:${C.inkSoft}; font-size:14px; line-height:1.7; margin:0 0 20px;">
+        When you finish, open your job page, add a photo of each room, and tap <strong>Send photo report</strong>.
+        The client gets it right away.
+      </p>
+      <p><a href="${link}" style="display:inline-block; background:${C.accent}; color:${C.primary}; text-decoration:none;
+            font-size:15px; font-weight:600; padding:14px 28px; border-radius:6px;">Open job page</a></p>
+    `,
+  })
+  await resend().emails.send({ from: FROM, to: cleaner.email, subject: `New Crisp job: ${d.formattedDate}`, html })
+}
