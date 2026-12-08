@@ -38,6 +38,26 @@ Sugar House, The Avenues, Federal Heights, Yalecrest, East Bench, Foothill, Holl
 | Nextdoor | A post in Chika's neighborhood feed; replies to "looking for a cleaner" requests in target neighborhoods | 1 post per week; recommendation replies whenever found (at most 5 per day) |
 | Google Business Profile | An update or offer post on the Crisp listing | 1 per week, Mondays |
 | Website | One new local cleaning guide on crisphomeco.com | 1 per week (separate weekly task) |
+| Facebook business page | Crisp's own page, once Chika creates it (see checklist below) | Follows the weekly mix below |
+
+## Weekly content mix
+Across all channels, each week aims for: 2 proof posts, 1 value post, 1 offer post, 1 story post.
+- **Proof:** real results only. Photo-report photos only for clients Chika has marked as
+  OK to share; real reviews quoted word for word. Until there is real proof, use a value post instead.
+- **Value:** a useful tip or local guide (link the week's new blog guide).
+- **Offer:** the standing first-clean offer (inside oven and fridge free) or the membership, with the price link.
+- **Story:** Chika as a new local owner: why Crisp exists, how cleaners are paid, what the photo report is.
+- Write to where the reader is: people who don't know they need help (a relatable problem),
+  people comparing options (how the Crisp Standard and guarantee work), people ready to book
+  (price link, nothing else). Shape: hook, the problem, what life looks like after, one next step.
+- Urgency only when it is true (for example, real open times this week). Never invent
+  deadlines, "spots left" counts or limited-time discounts.
+
+## Facebook business page checklist (for Chika, one time)
+Logo as the profile picture; banner that says "Flat-rate home cleaning, Salt Lake City" with the
+booking link; "Book now" button to https://www.crisphomeco.com/book; phone and website filled in;
+About text on outcomes (exact price up front, photo report, guarantee), not on passion.
+Social pages mostly help people verify Crisp is real; Google is where customers start.
 
 ## Posting start date
 No public posts, replies or Google updates before **2026-12-14** (cleaners must pass trial
