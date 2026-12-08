@@ -10,6 +10,12 @@
  *   5. alacarteCharge = sum of à-la-carte items × quantities
  *   6. One-time total = base + heavySurcharge + petsCharge + alacarteCharge
  *   7. Recurring: separate totals for first visit and subsequent visits
+ *
+ * Offer v2 (2026-12-08):
+ *   - Bathrooms above `includedBathrooms` add `extraBathroom` to every visit.
+ *   - Add-ons listed in `firstCleanFree` (inside oven, inside fridge) are free on
+ *     the first clean and charged at their normal price on later visits.
+ *   - Monthly plans get a `laterVisitTotal`, so later monthly visits can be charged.
  */
 
 import { siteConfig, type SiteConfig } from '@config/site.config'
@@ -47,6 +53,18 @@ export interface AddOns {
   fridge: boolean
   windows: number  // quantity; 0 = not selected
   laundry: number  // quantity; 0 = not selected
+  bathrooms: number // full bathrooms in the home
+}
+
+/** Bathroom surcharge applied to every visit. */
+export function extraBathroomCharge(bathrooms: number): number {
+  const extra = Math.max(0, Math.floor(bathrooms || 0) - ADDON.includedBathrooms)
+  return extra * ADDON.extraBathroom
+}
+
+/** True when an add-on is included free on the first clean. */
+export function freeOnFirstClean(key: 'oven' | 'fridge'): boolean {
+  return (ADDON.firstCleanFree as readonly string[]).includes(key)
 }
 
 // ─── Price breakdown types ────────────────────────────────────────────────────
@@ -58,8 +76,10 @@ export interface SinglePriceBreakdown {
   baseRate: number
   heavySurcharge: number
   petsCharge: number
-  alacarteCharge: number
-  total: number
+  bathroomCharge: number
+  alacarteCharge: number      // first clean (free add-ons excluded)
+  total: number               // what is charged for the first clean
+  laterVisitTotal: number     // monthly: each later visit (free add-ons charged)
 }
 
 /** Weekly or bi-weekly booking: different price for first vs subsequent visits */
@@ -72,7 +92,9 @@ export interface RecurringPriceBreakdown {
   firstHeavySurcharge: number
   recurringHeavySurcharge: number
   petsCharge: number
-  alacarteCharge: number
+  bathroomCharge: number
+  firstAlacarteCharge: number     // free first-clean add-ons excluded
+  recurringAlacarteCharge: number // every add-on charged
   firstVisitTotal: number
   recurringTotal: number
 }
@@ -88,15 +110,20 @@ export function calculatePrice(
 ): PriceBreakdown {
   const rates = RATE_CARD[band]
 
-  // Step 5: à-la-carte total
-  const alacarteCharge =
-    (addons.oven    ? ADDON.oven   : 0) +
-    (addons.fridge  ? ADDON.fridge : 0) +
-    addons.windows * ADDON.windowPerUnit +
-    addons.laundry * ADDON.laundryPerLoad
+  // Step 5: à-la-carte totals. Free first-clean add-ons are excluded from the
+  // first visit only; every later visit pays for whatever is selected.
+  const ovenPrice   = addons.oven   ? ADDON.oven   : 0
+  const fridgePrice = addons.fridge ? ADDON.fridge : 0
+  const qtyItems    = addons.windows * ADDON.windowPerUnit + addons.laundry * ADDON.laundryPerLoad
+  const recurringAlacarte = ovenPrice + fridgePrice + qtyItems
+  const firstAlacarte =
+    (freeOnFirstClean('oven')   ? 0 : ovenPrice) +
+    (freeOnFirstClean('fridge') ? 0 : fridgePrice) +
+    qtyItems
 
-  // Step 4: pets charge
-  const petsCharge = addons.pets ? ADDON.pets : 0
+  // Step 4: pets charge, and the bathroom surcharge (every visit)
+  const petsCharge     = addons.pets ? ADDON.pets : 0
+  const bathroomCharge = extraBathroomCharge(addons.bathrooms)
 
   if (frequency === 'onetime' || frequency === 'monthly') {
     // Monthly uses the one-time rate every visit (infrequent cleans take longer)
@@ -104,13 +131,15 @@ export function calculatePrice(
     // Step 3: heavy surcharge
     const heavy = addons.heavyDirty ? Math.round(base * ADDON.heavyDirtyPct) : 0
     return {
-      kind:           'single',
-      isMonthly:      frequency === 'monthly',
-      baseRate:       base,
-      heavySurcharge: heavy,
+      kind:            'single',
+      isMonthly:       frequency === 'monthly',
+      baseRate:        base,
+      heavySurcharge:  heavy,
       petsCharge,
-      alacarteCharge,
-      total:          base + heavy + petsCharge + alacarteCharge,
+      bathroomCharge,
+      alacarteCharge:  firstAlacarte,
+      total:           base + heavy + petsCharge + bathroomCharge + firstAlacarte,
+      laterVisitTotal: base + heavy + petsCharge + bathroomCharge + recurringAlacarte,
     }
   }
 
@@ -129,9 +158,11 @@ export function calculatePrice(
     firstHeavySurcharge:       firstHeavy,
     recurringHeavySurcharge:   recurringHeavy,
     petsCharge,
-    alacarteCharge,
-    firstVisitTotal:           firstBase + firstHeavy + petsCharge + alacarteCharge,
-    recurringTotal:            recurringBase + recurringHeavy + petsCharge + alacarteCharge,
+    bathroomCharge,
+    firstAlacarteCharge:       firstAlacarte,
+    recurringAlacarteCharge:   recurringAlacarte,
+    firstVisitTotal:           firstBase + firstHeavy + petsCharge + bathroomCharge + firstAlacarte,
+    recurringTotal:            recurringBase + recurringHeavy + petsCharge + bathroomCharge + recurringAlacarte,
   }
 }
 

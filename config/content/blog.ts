@@ -473,7 +473,7 @@ Often easier to maintain due to less square footage and newer finishes. Monthly 
 
 ## Ready to Come Home to Crisp?
 
-Use code **SUGARHOUSE30** for 30% off your first clean.
+Every first clean includes the inside of your oven and fridge, free.
 
 [**Book your Sugar House clean →**](/book)
     `,

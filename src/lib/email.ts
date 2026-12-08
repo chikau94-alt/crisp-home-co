@@ -2,6 +2,7 @@ import { Resend } from 'resend'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { SIZE_BANDS, FREQUENCIES, WINDOW_LABELS, fmt } from '@/lib/pricing'
 import { siteConfig } from '@config/site.config'
+import { optOutUrl } from '@/lib/jobLink'
 
 // Created on first send, not at import: builds (including Vercel previews)
 // must not need the API key just to compile pages that import this file.
@@ -440,6 +441,7 @@ export async function sendAbandonedBookingEmail(
 ) {
   const html = emailShell({
     preheader: 'You left something behind — your booking is waiting.',
+    optOut: optOutUrl(customerEmail),
     body: `
       <h1 style="font-family:Georgia,serif; font-size:28px; color:${C.primary}; margin:0 0 8px; font-weight:400;">
         You left something behind, ${firstName}.
@@ -610,7 +612,7 @@ export async function sendLeadConfirmationToCustomer(lead: LeadEmail) {
 
 // ── Shared HTML helpers ───────────────────────────────────────────────────────
 
-function emailShell({ preheader, body }: { preheader: string; body: string }): string {
+function emailShell({ preheader, body, optOut }: { preheader: string; body: string; optOut?: string }): string {
   return `
 <!DOCTYPE html>
 <html lang="en">
@@ -662,6 +664,8 @@ function emailShell({ preheader, body }: { preheader: string; body: string }): s
               <p style="color:#b0b8c4; font-size:11px; margin:6px 0 0;">
                 © ${new Date().getFullYear()} ${BIZ.name} All rights reserved.
               </p>
+              ${BIZ.mailingAddress ? `<p style="color:#b0b8c4; font-size:11px; margin:6px 0 0;">${BIZ.mailingAddress}</p>` : ''}
+              ${optOut ? `<p style="color:#b0b8c4; font-size:11px; margin:6px 0 0;"><a href="${optOut}" style="color:#b0b8c4;">Stop these emails</a></p>` : ''}
             </td>
           </tr>
 
@@ -679,4 +683,181 @@ function detailRow(label: string, value: string): string {
     <td style="padding:6px 0; color:${C.muted}; font-size:13px; width:120px; vertical-align:top;">${label}</td>
     <td style="padding:6px 0; color:${C.ink}; font-size:13px; font-weight:500;">${value}</td>
   </tr>`
+}
+
+// ── Photo report (sent to the client when the cleaner finishes) ──────────────
+
+function esc(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+export async function sendPhotoReportEmail(bookingId: string) {
+  const d  = await fetchEmailData(bookingId)
+  const db = getSupabaseAdmin()
+
+  const { data: rows } = await db
+    .from('booking_photos')
+    .select('storage_path, uploaded_at')
+    .eq('booking_id', bookingId)
+    .order('uploaded_at', { ascending: true })
+
+  // Signed links last 7 days; the photos stay on file for the admin.
+  const photos = (await Promise.all(
+    (rows ?? []).map(async r => {
+      const { data } = await db.storage.from('booking-photos').createSignedUrl(r.storage_path, 60 * 60 * 24 * 7)
+      return data?.signedUrl ?? null
+    })
+  )).filter((u): u is string => !!u)
+
+  const { CRISP_STANDARD, GUARANTEE } = await import('@config/content/home')
+
+  const photoHtml = photos.map(url => `
+    <tr><td style="padding:0 0 12px;">
+      <a href="${url}"><img src="${url}" width="512" alt="Photo from your clean"
+         style="display:block; width:100%; max-width:512px; height:auto; border-radius:6px; border:1px solid ${C.surfaceDeep};"></a>
+    </td></tr>`).join('')
+
+  const standardHtml = CRISP_STANDARD.map(r => `
+    <p style="margin:0 0 4px; font-size:14px; color:${C.ink}; font-weight:600;">✓ &nbsp;${esc(r.room)}</p>
+    <p style="margin:0 0 12px; font-size:13px; color:${C.inkSoft}; line-height:1.6;">${r.tasks.map(esc).join(' · ')}</p>`).join('')
+
+  const html = emailShell({
+    preheader: `Your home is done, ${d.firstName}. Here's how it looks.`,
+    body: `
+      <h1 style="font-family:Georgia,serif; font-size:28px; color:${C.primary}; margin:0 0 8px; font-weight:400;">
+        Your home is crisp, ${esc(d.firstName)}.
+      </h1>
+      <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 24px; line-height:1.6;">
+        Here is your photo report from ${esc(d.formattedDate)} at ${esc(d.address)}.
+        Your cleaner checked every room against the Crisp Standard before leaving.
+      </p>
+      ${photos.length ? `<table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">${photoHtml}</table>` : ''}
+      <table width="100%" cellpadding="0" cellspacing="0" style="background:${C.surface}; border-radius:8px; margin-bottom:24px;">
+        <tr><td style="padding:20px 24px;">
+          <p style="margin:0 0 12px; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:${C.muted};">The Crisp Standard</p>
+          ${standardHtml}
+        </td></tr>
+      </table>
+      <p style="color:${C.ink}; font-size:14px; line-height:1.7; margin:0 0 8px;">
+        <strong>Something not right?</strong> Reply to this email or call ${esc(BIZ.phoneDisplay)}. ${esc(GUARANTEE)}
+      </p>
+      <p style="color:${C.inkSoft}; font-size:14px; line-height:1.7;">Thank you for choosing ${BIZ.name}.</p>
+    `,
+  })
+
+  await resend().emails.send({
+    from:    FROM,
+    to:      d.customerEmail,
+    replyTo: BIZ.email,
+    subject: `Your photo report: your home is crisp`,
+    html,
+  })
+}
+
+// ── Cleaner job notice (sent when a cleaner is assigned) ─────────────────────
+
+export async function sendCleanerJobEmail(bookingId: string, cleaner: { name: string; email: string }, link: string) {
+  const d = await fetchEmailData(bookingId)
+  const extras = d.addons.map(a => esc(a.label)).join(', ') || 'None'
+  const html = emailShell({
+    preheader: `New job: ${d.formattedDate}, ${d.arrivalLabel}`,
+    body: `
+      <h1 style="font-family:Georgia,serif; font-size:26px; color:${C.primary}; margin:0 0 8px; font-weight:400;">
+        New job, ${esc(cleaner.name.split(' ')[0])}
+      </h1>
+      <p style="color:${C.ink}; font-size:15px; line-height:1.7; margin:0 0 20px;">
+        <strong>${esc(d.formattedDate)}</strong>, arrive ${esc(d.arrivalLabel)}<br>
+        ${esc(d.address)}<br>
+        ${esc(d.sizeBandLabel)} · ${esc(d.frequencyLabel)}<br>
+        Extras: ${extras}
+      </p>
+      <p style="color:${C.inkSoft}; font-size:14px; line-height:1.7; margin:0 0 20px;">
+        When you finish, open your job page, add a photo of each room, and tap <strong>Send photo report</strong>.
+        The client gets it right away.
+      </p>
+      <p><a href="${link}" style="display:inline-block; background:${C.accent}; color:${C.primary}; text-decoration:none;
+            font-size:15px; font-weight:600; padding:14px 28px; border-radius:6px;">Open job page</a></p>
+    `,
+  })
+  await resend().emails.send({ from: FROM, to: cleaner.email, subject: `New Crisp job: ${d.formattedDate}`, html })
+}
+
+// ── Follow-ups: leads, unfinished bookings, rebooking ────────────────────────
+// Honest urgency only: no fake deadlines or "spots left". Every one carries an
+// opt-out link and stops the moment the person books.
+
+function followupEmail(opts: {
+  first: string; heading: string; paras: string[]; cta?: { label: string; href: string }; signoff?: boolean
+}) {
+  const p = opts.paras.map(t => `<p style="color:${C.inkSoft}; font-size:15px; margin:0 0 16px; line-height:1.65;">${t}</p>`).join('')
+  const cta = opts.cta ? `
+      <table width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 20px;"><tr><td align="center">
+        <a href="${opts.cta.href}" style="display:inline-block; background:${C.accent}; color:${C.primary}; text-decoration:none;
+           font-size:15px; font-weight:600; padding:14px 32px; border-radius:6px;">${opts.cta.label}</a>
+      </td></tr></table>` : ''
+  return `
+      <h1 style="font-family:Georgia,serif; font-size:26px; color:${C.primary}; margin:0 0 16px; font-weight:400;">${opts.heading}</h1>
+      ${p}${cta}
+      ${opts.signoff ? `<p style="color:${C.inkSoft}; font-size:15px; margin:0; line-height:1.65;">Chika<br>Founder, ${BIZ.name}<br>${BIZ.phoneDisplay}</p>` : ''}`
+}
+
+const OFFER_LINE = 'Your first clean includes the inside of your oven and fridge, free.'
+const GUARANTEE_LINE = 'If any room is not right, we re-clean it within 48 hours. Still not right? That clean is free.'
+
+export type FollowupKind = 'lead1' | 'lead2' | 'abandoned2' | 'abandoned3' | 'rebook'
+
+export async function sendFollowupEmail(kind: FollowupKind, to: { email: string; name: string; customQuote?: boolean }) {
+  const first = esc(to.name.split(' ')[0] || 'there')
+  const book = { label: 'See my price', href: `${BRAND_URL}/book` }
+  const reply = 'Just reply to this email or call ' + BIZ.phoneDisplay + '.'
+  let subject = ''
+  let body = ''
+
+  switch (kind) {
+    case 'lead1':
+      subject = `Any questions, ${first}?`
+      body = followupEmail({ first, heading: `Any questions I can answer, ${first}?`, paras: to.customQuote ? [
+        'Thanks again for reaching out. Larger homes get a custom quote, and I want to get yours right.',
+        `If it helps, reply with a good time for a quick walkthrough call, or any details about the home. ${OFFER_LINE}`,
+        GUARANTEE_LINE,
+      ] : [
+        'Thanks again for reaching out. Most people want to know two things: the exact price, and what happens if something is missed.',
+        `Your exact price is online, no callback needed. ${OFFER_LINE}`,
+        `${GUARANTEE_LINE} ${reply}`,
+      ], cta: to.customQuote ? undefined : book, signoff: true })
+      break
+    case 'lead2':
+      subject = 'Last note from Crisp'
+      body = followupEmail({ first, heading: `One last note, ${first}`, paras: [
+        "I don't want to crowd your inbox, so this is my last follow-up.",
+        `Whenever you're ready, ${to.customQuote ? 'reply here and I will send your quote' : 'your price and open times are online'}. You get a photo report after every clean, so you can see the result even when you're not home.`,
+      ], cta: to.customQuote ? undefined : book, signoff: true })
+      break
+    case 'abandoned2':
+      subject = 'Your clean is one step away'
+      body = followupEmail({ first, heading: `Still want that clean, ${first}?`, paras: [
+        'You were one step from booking yesterday. Your price is the same flat rate it was then.',
+        `${OFFER_LINE} ${GUARANTEE_LINE}`,
+        `Something not working on the booking page? ${reply}`,
+      ], cta: { label: 'Finish booking', href: `${BRAND_URL}/book` }, signoff: true })
+      break
+    case 'abandoned3':
+      subject = 'Last note from Crisp'
+      body = followupEmail({ first, heading: `One last note, ${first}`, paras: [
+        "This is my last reminder about the booking you started. If the timing wasn't right, no problem.",
+        `When you're ready, it takes about two minutes. ${OFFER_LINE}`,
+      ], cta: { label: 'Book my clean', href: `${BRAND_URL}/book` }, signoff: true })
+      break
+    case 'rebook':
+      subject = `Ready for the next clean, ${first}?`
+      body = followupEmail({ first, heading: `Ready for the next one, ${first}?`, paras: [
+        "It's been about two weeks since your deep clean. That's usually when a home starts to need it again.",
+        'A Crisp Membership keeps it there: the same cleaner whenever possible, your price locked for 12 months, one extra detail task every visit, and a photo report each time. No contract.',
+        `Every-2-weeks visits start at $${siteConfig.services.sizeBands[0].rates.biweekly}. ${reply}`,
+      ], cta: { label: 'Start a membership', href: `${BRAND_URL}/book` }, signoff: true })
+      break
+  }
+
+  const html = emailShell({ preheader: subject, body, optOut: optOutUrl(to.email) })
+  await resend().emails.send({ from: FROM, to: to.email, replyTo: BIZ.email, subject, html })
 }

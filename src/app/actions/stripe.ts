@@ -1,5 +1,7 @@
 'use server'
 
+import { requireAdmin } from '@/lib/requireAdmin'
+
 import { siteConfig } from '@config/site.config'
 import { getStripe } from '@/lib/stripe'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
@@ -28,17 +30,19 @@ export async function createPaymentSession(
     name, email, phone,
     address, neighborhood, notes,
     sizeBand, frequency, pets, heavyDirty, scheduledDate, arrivalWindow,
-    oven, fridge, windows, laundry,
+    oven, fridge, windows, laundry, bathrooms,
     promoCode,
   } = payload
 
   // ── Server-side price recalculation (never trust the browser) ────────────────
-  const addons: AddOns = { pets, heavyDirty, oven, fridge, windows, laundry }
+  const addons: AddOns = { pets, heavyDirty, oven, fridge, windows, laundry, bathrooms: Math.min(Math.max(Math.floor(Number(bathrooms) || 1), 1), 12) }
   const pricing        = calculatePrice(sizeBand as SizeBand, frequency as Frequency, addons)
 
   const isRecurring  = pricing.kind === 'recurring'
+  const isMonthly    = pricing.kind === 'single' && pricing.isMonthly
   const baseToday    = isRecurring ? pricing.firstVisitTotal : pricing.total
-  const recurringAmt = isRecurring ? pricing.recurringTotal  : null
+  // Later-visit price: weekly/bi-weekly recurring rate, or the monthly later-visit total
+  const recurringAmt = isRecurring ? pricing.recurringTotal : isMonthly ? pricing.laterVisitTotal : null
   const freqLabel    = isRecurring ? pricing.frequencyLabel  : null
 
   // ── Server-side promo validation (never trust the browser discount) ───────────
@@ -66,7 +70,8 @@ export async function createPaymentSession(
     amount:              amountCents,
     currency:            'usd',
     customer:            stripeCustomer.id,
-    setup_future_usage:  isRecurring ? 'off_session' : undefined,
+    // Save the card for later visits on any repeating plan, monthly included
+    setup_future_usage:  isRecurring || isMonthly ? 'off_session' : undefined,
     description:         `${siteConfig.business.name} — ${isRecurring ? 'first deep clean (recurring plan)' : 'one-time deep clean'}`,
     metadata: {
       sizeBand, frequency, scheduledDate, arrivalWindow,
@@ -107,7 +112,7 @@ export async function createPaymentSession(
       stripe_payment_intent_id: paymentIntent.id,
       payment_status:          'pending',
       first_visit_price:       isRecurring ? amountToday            : null,
-      recurring_price:         isRecurring ? pricing.recurringTotal  : null,
+      recurring_price:         recurringAmt,
       one_time_price:          !isRecurring ? amountToday            : null,
       promo_code:              promoCode?.trim().toUpperCase() || null,
       discount_percent:        discountPercent || null,
@@ -133,6 +138,9 @@ export async function createPaymentSession(
   if (fridge)        modifierRows.push({ booking_id: booking.id, modifier_key: 'fridge',  quantity: 1,       unit_price: ADDON.fridge })
   if (windows > 0)   modifierRows.push({ booking_id: booking.id, modifier_key: 'windows', quantity: windows, unit_price: ADDON.windowPerUnit })
   if (laundry > 0)   modifierRows.push({ booking_id: booking.id, modifier_key: 'laundry', quantity: laundry, unit_price: ADDON.laundryPerLoad })
+  modifierRows.push({ booking_id: booking.id, modifier_key: 'bathrooms', quantity: addons.bathrooms, unit_price: 0 })
+  const extraBaths = Math.max(0, addons.bathrooms - ADDON.includedBathrooms)
+  if (extraBaths > 0) modifierRows.push({ booking_id: booking.id, modifier_key: 'extra_bathrooms', quantity: extraBaths, unit_price: ADDON.extraBathroom })
 
   if (modifierRows.length > 0) {
     await db.from('booking_modifiers').insert(modifierRows)
@@ -152,6 +160,7 @@ export async function createPaymentSession(
 
 // ── Off-session charge for a completed recurring visit ─────────────────────────
 export async function chargeRecurringVisit(bookingId: string): Promise<void> {
+  await requireAdmin()
   const stripe = getStripe()
   const db     = getSupabaseAdmin()
 

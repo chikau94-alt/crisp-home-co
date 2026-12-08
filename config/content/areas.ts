@@ -219,7 +219,7 @@ export const AREA_PAGE_COPY = {
     { title: 'Choose your day',     body: 'Pick a date and 2-hour arrival window that works for you.' },
     { title: 'We handle the rest',  body: 'A vetted Crisp cleaner arrives in {area} on time. You come home to crisp.' },
   ],
-  offerSub:      'For {area} neighbors booking their first clean.',
+  offerSub:      'On every first clean for {area} homes, on top of the full deep clean.',
   finalCtaTitle: 'Ready for a *crisp* home?',
 } as const
 

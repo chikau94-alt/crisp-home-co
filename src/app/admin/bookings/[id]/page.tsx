@@ -6,9 +6,15 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { SIZE_BANDS, FREQUENCIES, fmt, WINDOW_LABELS } from '@/lib/pricing'
 import { markBookingComplete, uploadCompletionPhoto, deleteBookingPhoto, sendReminderEmail, cancelBooking } from '@/app/actions/admin'
 import ReminderButton from './ReminderButton'
+import PhotoReportButton from './PhotoReportButton'
+import { jobUrl } from '@/lib/jobLink'
 import DeleteBookingButton from './DeleteBookingButton'
 
 export const dynamic = 'force-dynamic'
+
+function safeJobUrl(id: string): string {
+  try { return jobUrl(id) } catch { return 'Set JOB_LINK_SECRET in Vercel to enable cleaner job links' }
+}
 
 interface Props { params: Promise<{ id: string }> }
 
@@ -121,6 +127,8 @@ export default async function BookingDetailPage({ params }: Props) {
             </div>
           )}
         </div>
+
+        <PhotoReportButton bookingId={id} jobLink={safeJobUrl(id)} />
 
         {/* Completion photos */}
         <div className="bg-white rounded-xl border border-cream-deep shadow-sm overflow-hidden">

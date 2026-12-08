@@ -89,7 +89,7 @@ export default function HeroPrice() {
               ${perVisit}
             </p>
             <p className="text-ink-soft text-sm mt-2">
-              {recurring ? 'per visit, flat rate' : 'one-time deep clean, flat rate'}
+              {recurring ? 'per visit, up to 3 bathrooms' : 'deep clean, oven and fridge free'}
             </p>
           </div>
           <Link
@@ -101,7 +101,7 @@ export default function HeroPrice() {
         </div>
         {recurring && (
           <p className="text-sm text-ink mt-4 pt-4 border-t border-cream-deep">
-            Your first visit is a deep clean at ${firstVisit}.
+            Your first visit is a deep clean at ${firstVisit}, inside oven and fridge included free.
             {freq !== 'monthly' && ` After that, $${perVisit} every visit.`}
           </p>
         )}

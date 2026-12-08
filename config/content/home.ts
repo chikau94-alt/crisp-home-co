@@ -65,7 +65,7 @@ export const HOME_FAQ = [
   },
   {
     q: 'What if something gets missed?',
-    a: 'Tell us within 48 hours and we come back to re-clean it at no charge.',
+    a: 'Tell us within 48 hours and we come back and re-clean it free. If it is still not right after that, the whole clean is free.',
   },
   {
     q: 'When am I charged?',
@@ -74,6 +74,18 @@ export const HOME_FAQ = [
   {
     q: 'Do you clean homes over 4,500 square feet?',
     a: 'Yes. Larger homes vary too much for a flat rate, so request a custom quote and we will price it for you.',
+  },
+  {
+    q: 'What is included free on my first clean?',
+    a: 'Every first clean includes the inside of your oven and fridge at no charge, on top of the full deep clean. Other companies charge extra for both.',
+  },
+  {
+    q: 'Does the number of bathrooms change the price?',
+    a: 'Up to three full bathrooms are included in every rate. Each bathroom beyond three adds $20 per visit, and the booking tool shows it before you pay.',
+  },
+  {
+    q: 'How do I know the clean was done properly?',
+    a: 'After every visit your cleaner sends a photo report: room-by-room photos checked against the Crisp Standard. You see the result even when you were not home.',
   },
   {
     q: 'Do you charge extra for pets?',
@@ -104,14 +116,29 @@ export const PAIN_POINTS = [
   },
   {
     pain: 'Paying for a clean, then redoing the corners yourself on Saturday.',
-    fix: 'Anything missed, tell us within 48 hours. We come back and re-clean it free.',
+    fix: 'A photo report after every clean, and a re-clean within 48 hours if anything is missed. Still not right? The clean is free.',
   },
 ] as const
 
 // Signed by the owner. Edit the wording freely; keep it a promise he keeps.
 export const FOUNDER_PROMISE = {
   quote:
-    'If anything in your home is not right, tell us within 48 hours and we will come back and make it right, at no charge. You should never have to check our work.',
+    'If any room is not right, tell us within 48 hours and we will come back and re-clean it, free. If it is still not right, that clean is free. You should never have to check our work.',
   name: 'Chika',
   role: 'founder of Crisp Home Co.',
 } as const
+
+export const GUARANTEE =
+  'If any room is not right, tell us within 48 hours and we re-clean it free. If it is still not right, that clean is free.'
+
+/** Recurring plans are sold as a membership. Every perk must be one Crisp delivers. */
+export const MEMBERSHIP_PERKS = [
+  { title: 'The same cleaner, whenever possible', body: 'Someone who learns your home and how you like it, instead of a new face every visit.' },
+  { title: 'Your price, locked for 12 months', body: 'The rate you book at is the rate you pay for a full year.' },
+  { title: 'One extra detail, every visit', body: 'We rotate a detail task into each clean: baseboards, then the inside of the fridge, then window sills, and around again.' },
+  { title: 'Priority rescheduling', body: 'Members get first pick of open slots when plans change.' },
+  { title: 'A photo report after every clean', body: 'Room-by-room photos against the Crisp Standard, sent the moment we finish.' },
+] as const
+
+export const CLEANER_PAY_LINE =
+  'Our cleaners earn about $30 to $35 an hour, well above the local average. Well-paid cleaners stay, and the person who knows your home keeps coming back.'

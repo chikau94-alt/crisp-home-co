@@ -89,6 +89,7 @@ Price is set by home size band and visit frequency. Never by the hour.
 
 - **Monthly:** priced at the one-time rate for that band (infrequent cleans take longer).
 - **Over 4,500 sq ft:** custom quote only — route to a "request a custom quote" contact step, do not show a price.
+- **Bathrooms:** up to 3 included in every rate. Each bathroom over 3 adds +$20 per visit (first and recurring).
 
 ### Critical Rule — First Clean Is Always a Deep Clean
 
@@ -109,6 +110,17 @@ Price is set by home size band and visit frequency. Never by the hour.
 | Inside fridge            | Checkbox         | +$30               |
 | Interior windows         | Quantity selector | +$8 per window    |
 | Laundry wash and fold    | Quantity selector | +$25 per load     |
+
+**First-clean offer:** inside oven and inside fridge are free on every first clean (`firstCleanFree` in config). They are charged at $30 each on later visits.
+
+## Offer v2 (Dec 2026)
+
+- No discount codes. The 30% neighborhood codes are retired and inactive.
+- Guarantee: re-clean within 48 hours; if still not right, that clean is free.
+- Photo report after every clean: cleaner gets a signed job link (`/job/[id]?t=...`, `src/lib/jobLink.ts`) on assignment, uploads room photos, and sends the client report.
+- Recurring plans are a "Crisp Membership": same cleaner whenever possible, price locked 12 months, one rotating detail task per visit, priority rescheduling.
+- Cleaner pay ($30–35/hr) is part of the brand story.
+- Every admin server action must call `requireAdmin()` first.
 
 "Heavy/extra dirty" applies to homes not professionally cleaned in 3+ months.
 

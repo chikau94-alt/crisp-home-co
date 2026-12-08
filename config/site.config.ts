@@ -23,6 +23,7 @@ export interface SiteConfig {
     city: string
     state: string          // 2-letter
     serviceAreaLabel: string // e.g. 'Salt Lake City, Utah' — hero pill, footer, OG image
+    mailingAddress: string | null // postal address shown in marketing email footers (US law requires one)
     locale: string         // e.g. 'en_US'
     timezone: string       // IANA, e.g. 'America/Denver' — document cron times against this
   }
@@ -68,6 +69,9 @@ export interface SiteConfig {
       fridge: number
       windowPerUnit: number
       laundryPerLoad: number
+      includedBathrooms: number // bathrooms covered by the base rate
+      extraBathroom: number     // per bathroom above includedBathrooms, every visit
+      firstCleanFree: readonly ('oven' | 'fridge')[] // add-ons included free on every first clean
     }
   }
   booking: {
@@ -147,6 +151,7 @@ export const siteConfig = {
     city:             'Salt Lake City',
     state:            'UT',
     serviceAreaLabel: 'Salt Lake City, Utah',
+    mailingAddress:   null, // TODO: add the LLC's mailing address or a PO box before follow-up emails send
     locale:           'en_US',
     timezone:         'America/Denver',
   },
@@ -192,6 +197,9 @@ export const siteConfig = {
       fridge:         30,
       windowPerUnit:  8,
       laundryPerLoad: 25,
+      includedBathrooms: 3,
+      extraBathroom:     20,
+      firstCleanFree:    ['oven', 'fridge'],
     },
   },
   booking: {
@@ -225,7 +233,7 @@ export const siteConfig = {
     promises: [
       { icon: 'clock',  heading: 'On-time, every time', body: 'We show up in your chosen 2-hour window — or we make it right.' },
       { icon: 'card',   heading: 'Flat-rate pricing',   body: 'Your price is locked the moment you book. No hourly billing, no hidden fees.' },
-      { icon: 'shield', heading: 'Re-clean guarantee',  body: 'Not satisfied? We come back within 48 hours and re-clean at no charge.' },
+      { icon: 'shield', heading: 'Re-clean guarantee',  body: 'Not right? We re-clean within 48 hours, free. Still not right? The clean is free.' },
     ],
     photoGrid: {
       kicker: 'Results',

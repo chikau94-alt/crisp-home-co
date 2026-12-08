@@ -12,6 +12,7 @@ import {
   SIZE_BANDS,
   FREQUENCIES,
   calculatePrice,
+  freeOnFirstClean,
   fmt,
   type SizeBand,
   type Frequency,
@@ -88,6 +89,7 @@ export default function BookingFlow({ referralCode }: { referralCode?: string })
   const [fridge,       setFridge]       = useState(false)
   const [windows,      setWindows]      = useState(0)
   const [laundry,      setLaundry]      = useState(0)
+  const [bathrooms,    setBathrooms]    = useState(2)
   const [date,         setDate]         = useState<Date | null>(null)
   const [arrival,      setArrival]      = useState<string | null>(null)
   const [name,         setName]         = useState('')
@@ -111,7 +113,7 @@ export default function BookingFlow({ referralCode }: { referralCode?: string })
   const [qSqft,  setQSqft]  = useState('')
   const [qNotes, setQNotes] = useState('')
 
-  const addons: AddOns = { pets, heavyDirty, oven, fridge, windows, laundry }
+  const addons: AddOns = { pets, heavyDirty, oven, fridge, windows, laundry, bathrooms }
   const pricing: PriceBreakdown | null =
     size && frequency ? calculatePrice(size, frequency, addons) : null
 
@@ -159,7 +161,7 @@ export default function BookingFlow({ referralCode }: { referralCode?: string })
           sizeBand: size, frequency, pets, heavyDirty,
           scheduledDate: date.toISOString().split('T')[0],
           arrivalWindow: arrival ?? '',
-          oven, fridge, windows, laundry,
+          oven, fridge, windows, laundry, bathrooms,
           promoCode: promoApplied,
           discountPercent,
         })
@@ -196,7 +198,7 @@ export default function BookingFlow({ referralCode }: { referralCode?: string })
     setMode('booking'); setStep(1); setStepKey(k => k + 1)
     setSize(null); setFrequency(null)
     setPets(false); setHeavyDirty(false); setOven(false); setFridge(false)
-    setWindows(0); setLaundry(0)
+    setWindows(0); setLaundry(0); setBathrooms(2)
     setDate(null); setArrival(null)
     setName(''); setEmail(''); setPhone('')
     setNeighborhood(''); setAddress(''); setBookingNotes('')
@@ -396,7 +398,7 @@ export default function BookingFlow({ referralCode }: { referralCode?: string })
                   onSubmit={() => setMode('quoteConfirmed')}
                 />
               ) : step === 1 ? (
-                <Step1Size selected={size} onSelect={selectSize} />
+                <Step1Size selected={size} onSelect={selectSize} bathrooms={bathrooms} onBathrooms={setBathrooms} />
               ) : step === 2 ? (
                 <Step2Frequency selected={frequency} onSelect={setFrequency} size={size!} />
               ) : step === 3 ? (
@@ -557,10 +559,15 @@ function PaymentForm({
 function Step1Size({
   selected,
   onSelect,
+  bathrooms,
+  onBathrooms,
 }: {
   selected: SizeBand | null
   onSelect: (v: SizeBand | 'over4500') => void
+  bathrooms: number
+  onBathrooms: (v: number) => void
 }) {
+  const ADDON = siteConfig.services.addonPricing
   return (
     <div>
       <h2 className="font-[family-name:var(--font-display)] text-navy text-2xl md:text-3xl mb-1">
@@ -589,6 +596,28 @@ function Step1Size({
           variant="ghost"
         />
       </div>
+
+      <fieldset className="mt-7">
+        <legend className="text-ink font-semibold text-base mb-1">How many full bathrooms?</legend>
+        <p className="text-ink-soft text-sm mb-3">
+          Up to {ADDON.includedBathrooms} are included. Each extra bathroom is +${ADDON.extraBathroom} per visit.
+        </p>
+        <div className="grid grid-cols-6 gap-2">
+          {[1, 2, 3, 4, 5, 6].map(n => (
+            <button
+              key={n}
+              type="button"
+              aria-pressed={bathrooms === n}
+              onClick={() => onBathrooms(n)}
+              className={`min-h-11 rounded-lg border-2 text-sm font-semibold transition-colors ${
+                bathrooms === n ? 'border-navy bg-navy text-white' : 'border-cream-deep bg-white text-ink hover:border-sage'
+              }`}
+            >
+              {n === 6 ? '6+' : n}
+            </button>
+          ))}
+        </div>
+      </fieldset>
     </div>
   )
 }
@@ -789,8 +818,11 @@ function Step3Addons({
       </div>
 
       <div className="flex flex-col gap-3">
-        <CheckRow label="Inside oven"   price="+$30" checked={oven}   onChange={() => onOven(!oven)} />
-        <CheckRow label="Inside fridge" price="+$30" checked={fridge} onChange={() => onFridge(!fridge)} />
+        <p className="text-ink-soft text-sm -mb-1">
+          Inside oven and fridge are free on your first clean. Tick them to keep them on later visits ($30 each).
+        </p>
+        <CheckRow label="Inside oven"   price="Free first clean" checked={oven}   onChange={() => onOven(!oven)} />
+        <CheckRow label="Inside fridge" price="Free first clean" checked={fridge} onChange={() => onFridge(!fridge)} />
         <QuantityRow label="Interior windows"    unitPrice={8}  unitLabel="per window" quantity={windows} onChange={onWindows} />
         <QuantityRow label="Laundry wash & fold" unitPrice={25} unitLabel="per load"   quantity={laundry} onChange={onLaundry} />
       </div>
@@ -1217,9 +1249,13 @@ function SinglePriceDisplay({
         {discountPercent > 0 && (
           <p className="text-sage-soft text-xs mt-1">{discountPercent}% promo applied</p>
         )}
-        {bp.isMonthly && <p className="text-sage-soft text-sm mt-1">per month</p>}
+        {bp.isMonthly ? (
+          <p className="text-sage-soft text-sm mt-1">first clean, then {fmt(bp.laterVisitTotal)} per month</p>
+        ) : (
+          <p className="text-sage-soft text-sm mt-1">one-time deep clean</p>
+        )}
       </div>
-      <PriceLineItems bp={bp} isFirstVisit={false} addons={addons} />
+      <PriceLineItems bp={bp} isFirstVisit addons={addons} />
     </div>
   )
 }
@@ -1267,7 +1303,7 @@ function PriceLineItems({
   isFirstVisit: boolean
   addons: AddOns
 }) {
-  const isSingle    = bp.kind === 'single'
+  const ADDON       = siteConfig.services.addonPricing
   const isRecurring = bp.kind === 'recurring'
 
   const base  = isRecurring
@@ -1275,21 +1311,27 @@ function PriceLineItems({
     : bp.baseRate
   const heavy = isRecurring
     ? (isFirstVisit ? bp.firstHeavySurcharge : bp.recurringHeavySurcharge)
-    : (isSingle ? bp.heavySurcharge : 0)
+    : bp.heavySurcharge
   const pets  = bp.petsCharge
-  const ac    = bp.alacarteCharge
+  const baths = bp.bathroomCharge
+  const extraBaths = Math.max(0, addons.bathrooms - ADDON.includedBathrooms)
+
+  // Free first-clean add-ons show as "Free" on the first clean.
+  const addonRow = (key: 'oven' | 'fridge', label: string, price: number) =>
+    isFirstVisit && freeOnFirstClean(key)
+      ? { label: `${label} (free first clean)`, amount: 0 }
+      : { label, amount: price }
 
   const rows: { label: string; amount: number }[] = [
     { label: 'Base cleaning',  amount: base },
-    ...(heavy > 0         ? [{ label: 'Heavy/dirty (+20%)',  amount: heavy }] : []),
-    ...(pets  > 0         ? [{ label: 'Pets in home',        amount: pets  }] : []),
-    ...(addons.oven       ? [{ label: 'Inside oven',          amount: 30   }] : []),
-    ...(addons.fridge     ? [{ label: 'Inside fridge',        amount: 30   }] : []),
-    ...(addons.windows > 0 ? [{ label: `Windows (×${addons.windows})`, amount: addons.windows * 8  }] : []),
-    ...(addons.laundry > 0 ? [{ label: `Laundry (×${addons.laundry})`, amount: addons.laundry * 25 }] : []),
+    ...(heavy > 0          ? [{ label: 'Heavy/dirty (+20%)', amount: heavy }] : []),
+    ...(pets  > 0          ? [{ label: 'Pets in home',       amount: pets  }] : []),
+    ...(baths > 0          ? [{ label: `Extra bathrooms (×${extraBaths})`, amount: baths }] : []),
+    ...(addons.oven        ? [addonRow('oven', 'Inside oven', ADDON.oven)] : []),
+    ...(addons.fridge      ? [addonRow('fridge', 'Inside fridge', ADDON.fridge)] : []),
+    ...(addons.windows > 0 ? [{ label: `Windows (×${addons.windows})`, amount: addons.windows * ADDON.windowPerUnit  }] : []),
+    ...(addons.laundry > 0 ? [{ label: `Laundry (×${addons.laundry})`, amount: addons.laundry * ADDON.laundryPerLoad }] : []),
   ]
-
-  void ac  // ac is reflected in the individual addon rows
 
   if (rows.length <= 1) return null
 
@@ -1298,7 +1340,7 @@ function PriceLineItems({
       {rows.map(r => (
         <div key={r.label} className="flex justify-between text-xs">
           <span className="text-white/50">{r.label}</span>
-          <span className="text-white/70 tabular-nums">{fmt(r.amount)}</span>
+          <span className="text-white/70 tabular-nums">{r.amount === 0 ? 'Free' : fmt(r.amount)}</span>
         </div>
       ))}
     </div>
