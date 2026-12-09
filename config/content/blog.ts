@@ -11,6 +11,102 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug:        'hard-water-stains-salt-lake-city',
+    title:       'How to Remove Hard Water Stains in a Salt Lake City Home',
+    seoTitle:    'Hard Water Stains in Salt Lake City: How to Remove Them',
+    description: 'Salt Lake City\'s tap water tests hard to very hard. Here\'s how to remove hard water stains from shower glass, faucets, tile and toilets, and keep them off.',
+    category:    'Guides',
+    readTime:    6,
+    publishedAt: '2026-12-09',
+    content: `
+If your shower door looks foggy a day after you clean it, or a white crust keeps coming back around the faucet, it probably isn't your cleaning. It's the water. Salt Lake City's tap water is hard, and the minerals in it are what's left behind when it dries.
+
+Below you'll find how hard the water really is (by the city's own numbers), how to clear the buildup room by room without damaging anything, and a short routine to keep it off.
+
+## How Hard Is Salt Lake City's Water?
+
+Salt Lake City Public Utilities publishes the numbers. Its [2026 water quality report](https://www.slc.gov/utilities/wp-content/uploads/sites/22/2026/06/2026-04_Water-Quality-Report-2026-digital-FNL.pdf) lists the total hardness of each source that feeds the city's system:
+
+| **Water source** | **Total hardness (ppm)** | **USGS rating** |
+| Big Cottonwood treatment plant | 136 | Hard |
+| Parleys treatment plant | 175 | Hard |
+| City Creek treatment plant | 212 | Very hard |
+| City wells and springs | 154 to 571 | Hard to very hard |
+| Metropolitan Water District plants | 152 to 164 | Hard |
+| Jordan Valley Water Conservancy District | 184 | Very hard |
+
+The [U.S. Geological Survey](https://www.usgs.gov/water-science-school/science/hardness-water) rates water at 121 to 180 milligrams per liter as hard and anything above 180 as very hard, and [Penn State Extension](https://extension.psu.edu/water-softening) notes that parts per million and milligrams per liter are the same measure. So every source on the list is hard or very hard.
+
+Penn State also says hardness below 7 grains per gallon will probably not cause major scaling and soap film. In grains per gallon, the city's three treatment plants run 8.0 to 12.4, and its wells and springs go as high as 33.4.
+
+Your exact number depends on where your tap draws from. The city's utility serves Salt Lake City and parts of Millcreek, Holladay, Cottonwood Heights and other communities, and in summer, when mountain runoff drops, it adds well water to the mix. If another provider serves your street, check its water quality report or call and ask.
+
+## What Hard Water Does Around the House
+
+Hardness isn't a health concern, but [the USGS says](https://www.usgs.gov/water-science-school/science/hardness-water) hard water can cause mineral buildup in plumbing and fixtures and make soaps and detergents work less well. It's also one of the most common causes of cloudy dishes and glassware, and it's behind soap scum: soap reacts with the calcium in hard water to form it.
+
+That's the spotty shower glass, the chalky crust around the faucet, the clogged showerhead, the ring at the toilet's waterline, and the soap scum that grows back overnight.
+
+## What You Need
+
+Nothing fancy: white vinegar, a spray bottle, a little dish soap, microfiber cloths, a non-scratch scrub pad, a soft old toothbrush, a zip-top bag with a rubber band, and a squeegee.
+
+Both [Delta](https://www.deltafaucet.com/node/271) and [Moen](https://solutions.moen.com/Article_Library/Faucet_Finish_Care_and_Cleaning) list a 50/50 mix of vinegar and water for hard water spots on their faucets, so that's the base for everything below: white vinegar and water, half and half, in the spray bottle.
+
+## Two Rules Before You Start
+
+First, never mix vinegar and bleach, and rinse well before you switch products. [Washington State's Department of Health](https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers) warns that bleach mixed with an acid gives off chlorine gas, and it lists vinegar and toilet bowl cleaners among the products that contain acids.
+
+Second, keep vinegar off natural stone. [Daltile's stone care guide](https://www.daltile.com/how-to/how-to-care-for-and-maintain-tile/how-to-care-for-and-maintain-natural-stone) warns that even a light solution of vinegar and water will etch many natural stones, marble and limestone especially, and that etching can't be removed without refinishing the stone. On a stone shower or vanity, use a neutral cleaner made for stone instead. When in doubt, test a small hidden spot first.
+
+## Room by Room
+
+### Shower Glass
+
+Spray the glass until it's wet all over, with a few drops of dish soap in the bottle if there's soap scum too. Wait 10 to 15 minutes, scrub in small circles with the non-scratch pad, rinse with warm water and squeegee dry. Heavy spots may need a second round.
+
+If a haze is still there after two rounds, it may be etching rather than buildup. [The Glass Guru](https://www.theglassguru.com/how-to-remove-hard-water-stains-from-shower-glass/), a glass company, says the longer hard water stains sit, the more likely they are to permanently etch the glass, and that cleaning may not fully restore clarity once they have. The signs it lists include cloudiness that won't disappear and white staining that returns right after cleaning.
+
+### Faucets and Fixtures
+
+Faucets need a gentler touch, because the finish is what you're protecting. [Moen's care guide](https://solutions.moen.com/Article_Library/Faucet_Finish_Care_and_Cleaning) allows the 50/50 mix for water spots, on many finishes only for a limited time, followed by a plain-water rinse and a soft dry cloth. It warns against lime scale removers and green fibrous scrub pads, which can scratch, and says not following its instructions may void the warranty. Check your faucet maker's care page first.
+
+Then hold a cloth soaked in the mix on the crusty spots for a few minutes, work around the base and handles with the toothbrush, rinse and dry. The kitchen faucet gets the same treatment.
+
+### Showerheads and Aerators
+
+Scale builds up inside showerheads and faucet aerators too. If one unscrews easily, soak it in a cup of the mix for 15 to 30 minutes, brush the openings with the toothbrush, rinse and reinstall. If it won't come off, fill the zip-top bag with the mix and secure it around the head with the rubber band so the nozzles sit in the liquid. Keep the soak short on specialty finishes, then brush, rinse and run the water for a minute.
+
+### Tile and Tub
+
+On ceramic or porcelain tile and on the tub, spray the mix, wait about 10 minutes, scrub with the non-scratch pad and rinse well. Work from the top of the wall down.
+
+### The Toilet Ring
+
+For a crusty ring at the waterline, turn off the supply valve behind the toilet and flush to lower the water so the ring is exposed. Spray the ring with the mix, let it sit about 30 minutes, scrub with the toilet brush, then turn the water back on and flush. If you use a store-bought toilet bowl cleaner instead, remember: some contain acid, so never follow one with bleach.
+
+## Keep It From Coming Back
+
+Removing buildup is the hard part. Keeping it off takes a few minutes a week:
+
+- After every shower: squeegee the glass and walls. The [Natural Stone Institute](https://www.naturalstoneinstitute.org/consumers/care/) recommends the same habit to keep soap scum down in stone showers.
+- After using a sink: blot the faucet dry. [Delta](https://www.deltafaucet.com/node/271) notes that letting water evaporate on the surface can lead to mineral buildup.
+- Once a week: spray glass, faucets and tile (not stone) with the 50/50 mix, wait a few minutes, wipe, rinse and dry.
+- Once a month: soak the aerators and showerhead, and check the toilet ring.
+- To treat the cause: a water softener, which [Penn State Extension](https://extension.psu.edu/water-softening) describes as an ion exchange unit that reduces the calcium and magnesium in your water. A plumber can test your water and size one.
+
+## If You'd Rather Hand It Off
+
+Hard water never takes a week off. If you'd rather not spend Saturdays scrubbing, that's what we're here for. I'm Chika, and I run Crisp Home Co., a new cleaning company here in Salt Lake.
+
+Every new home starts with a [deep clean](/deep-cleaning), and every visit follows the same written checklist, the Crisp Standard, which covers the shower, tub and tile, the glass doors and the fixtures. Prices are flat and set by home size, for homes up to 4,500 square feet: $220 to $480 for the first clean, then $160 to $320 every two weeks or $145 to $290 weekly. Up to 3 bathrooms are included, and each extra one is $20 per visit. If anything is missed, we come back within 48 hours to re-clean it, and if it's still not right, that clean is free.
+
+One honest note: if your glass is already etched, cleaning may not fully undo it, ours included.
+
+When you're ready, you can [see your exact price online](/book) before you commit to anything. No call, no walkthrough.
+    `,
+  },
+  {
     slug:        'how-to-find-a-house-cleaner-salt-lake-city',
     title:       'How to Find a House Cleaner in Salt Lake City',
     seoTitle:    'How to Find a House Cleaner in Salt Lake City (2026 Guide)',
