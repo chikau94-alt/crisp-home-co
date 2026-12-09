@@ -151,7 +151,7 @@ export const siteConfig = {
     city:             'Salt Lake City',
     state:            'UT',
     serviceAreaLabel: 'Salt Lake City, Utah',
-    mailingAddress:   null, // TODO: add the LLC's mailing address or a PO box before follow-up emails send
+    mailingAddress:   '3556 S 5600 W, Salt Lake City, UT 84120',
     locale:           'en_US',
     timezone:         'America/Denver',
   },
