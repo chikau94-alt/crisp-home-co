@@ -1,5 +1,6 @@
 import { readTwilio, twiml, sms } from '@/lib/twilioWebhook'
 import { siteConfig } from '@config/site.config'
+import { getSupabaseAdmin } from '@/lib/supabase/admin'
 
 const BIZ = siteConfig.business
 
@@ -23,8 +24,11 @@ export async function POST(req: Request) {
   if (process.env.ADMIN_PHONE) {
     sends.push(sms().messages.create({
       from, to: process.env.ADMIN_PHONE,
-      body: `Missed call from ${caller || 'unknown number'}. They got the auto-text with the booking link. Call back when you can.`,
+      body: `Missed call from ${caller || 'unknown number'}. They got the auto-text with the booking link. Reply "call" to call them back from the business number.`,
     }))
+  }
+  if (/^\+1\d{10}$/.test(caller)) {
+    sends.push(Promise.resolve(getSupabaseAdmin().from('internal_settings').upsert({ key: 'sms_last_contact', value: caller })))
   }
   await Promise.allSettled(sends)
 
