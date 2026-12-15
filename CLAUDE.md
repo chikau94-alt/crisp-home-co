@@ -119,7 +119,7 @@ Price is set by home size band and visit frequency. Never by the hour.
 - Guarantee: re-clean within 48 hours; if still not right, that clean is free.
 - Photo report after every clean: cleaner gets a signed job link (`/job/[id]?t=...`, `src/lib/jobLink.ts`) on assignment, uploads room photos, and sends the client report.
 - Recurring plans are a "Crisp Membership": same cleaner whenever possible, price locked 12 months, one rotating detail task per visit, priority rescheduling.
-- Cleaner pay ($30–35/hr) is part of the brand story.
+- Cleaner pay is part of the brand story, always described per job ("paid well above the local average for every job"), never as an hourly rate: cleaners are 1099 contractors and hourly pay is an employment indicator under Utah's test.
 - Every admin server action must call `requireAdmin()` first.
 
 "Heavy/extra dirty" applies to homes not professionally cleaned in 3+ months.
