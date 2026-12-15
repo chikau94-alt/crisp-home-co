@@ -141,4 +141,4 @@ export const MEMBERSHIP_PERKS = [
 ] as const
 
 export const CLEANER_PAY_LINE =
-  'Our cleaners earn about $30 to $35 an hour, well above the local average. Well-paid cleaners stay, and the person who knows your home keeps coming back.'
+  'Our cleaners are paid well above the local average for every job. Well-paid cleaners stay, and the person who knows your home keeps coming back.'
