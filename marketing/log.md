@@ -2,6 +2,9 @@
 
 Newest first. One line per action: date, channel, where, what (first line or title), link.
 
+## 2026-12-16
+- 2026-12-16: Website guide published: House Cleaning Checklist for Selling a Home in Salt Lake City, https://www.crisphomeco.com/blog/cleaning-checklist-selling-home-salt-lake-city
+
 ## 2026-12-09
 - 2026-12-09: Website guide published: How to Remove Hard Water Stains in a Salt Lake City Home, https://www.crisphomeco.com/blog/hard-water-stains-salt-lake-city
 
