@@ -11,6 +11,107 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug:        'cleaning-checklist-selling-home-salt-lake-city',
+    title:       'House Cleaning Checklist for Selling a Home in Salt Lake City',
+    seoTitle:    'Cleaning Checklist for Selling a Home in Salt Lake City',
+    description: 'Selling a Salt Lake City home? A room-by-room cleaning checklist for photos and showings, and what Utah\'s purchase contract expects when you hand over the keys.',
+    category:    'Guides',
+    readTime:    6,
+    publishedAt: '2026-12-16',
+    content: `
+If you're getting ready to sell, cleaning is the part of the job that's fully in your hands. You can't change the floor plan or the market, but you can control how your home looks in the listing photos and how it feels when a buyer walks through the front door.
+
+Agents put it near the top of the list, too. In the National Association of Realtors' [2025 Profile of Home Staging](https://www.nar.realtor/press-releases/nar-report-reveals-home-staging-boosts-sale-prices-and-reduces-time-on-market), the most common home improvement recommendations agents made to home sellers were decluttering the home (91%), cleaning the entire home (88%) and improving curb appeal (77%).
+
+Here's the order to work in, a room-by-room checklist, a 15-minute reset for showing days, and what Utah's purchase contract expects from you when you hand over the keys.
+
+## Work in This Order
+
+Cleaning before you declutter means cleaning twice. This sequence saves you the second round:
+
+| **When** | **What to do** |
+| 3 to 4 weeks before listing | Declutter and start packing. Clear counters, shelves and closets so they're quick to clean. |
+| 1 to 2 weeks before | Finish small repairs and paint touch-ups, so their dust is gone before the deep clean. |
+| 1 to 3 days before photos | The deep clean, top to bottom, using the checklist below. |
+| While you're listed | A quick reset before every showing. |
+| After the movers leave | A final clean before the buyer gets the keys. |
+
+## The Deep Clean, Room by Room
+
+Work top to bottom in every room: ceiling fans, light fixtures and vents first, then walls and baseboards, floors last. And assume buyers will open everything, including cabinets, closets, the oven and the fridge.
+
+### Kitchen
+
+Start with the **oven and fridge**. Clean the oven interior and racks and the stovetop under the grates, then empty the fridge, wash the shelves and drawers, and wipe the door seals.
+
+Next come the **cabinets, hood and microwave**. Wipe cabinet fronts and handles, plus the insides of any cabinets you've already emptied. Degrease the range hood and its filter, and clean the microwave inside and out.
+
+Finish with the **sink, counters and backsplash**. Scrub the sink and polish the faucet, clear the counters down to two or three items, and scrub the backsplash grout. If white mineral spots keep coming back on the fixtures, our [hard water guide](/blog/hard-water-stains-salt-lake-city) covers how to remove them without damaging the finish.
+
+### Bathrooms
+
+In the **shower and tub**, scrub the tile and grout and clear the film off the glass door. If the caulk is stained or peeling, replacing it is a small job that makes an older bathroom look cared for.
+
+Clean the **toilet from top to floor**: the bowl, the seat hinges, the base and the floor behind it.
+
+Then polish the **mirror and fixtures**, wipe the exhaust fan cover, and clear the vanity. Fresh, matching towels finish the room.
+
+### Living Rooms and Bedrooms
+
+On **walls and trim**, wipe switch plates, door frames and baseboards, and lift scuffs off the walls. Test any scuff remover on a hidden spot first.
+
+For **windows and blinds**, clean the inside glass, sills and tracks, and dust the blinds slat by slat, so every room gets all the daylight it has.
+
+On the **floors**, vacuum carpets, including the edges and under furniture, and mop hard floors last. If carpets have pet or traffic stains, get a quote for professional carpet cleaning.
+
+Pack **closets** down to half full and keep their floors clear. Buyers will open the doors, so let them see the space.
+
+### Entry, Basement and Garage
+
+In winter, the **entry** works hardest. A Salt Lake winter listing comes with slush, grit and de-icing salt on every pair of boots, so put a sturdy mat outside and inside the door, set out a boot tray, and wipe salt residue off the entry floor before each showing.
+
+If your basement has **window wells**, clear out the leaves and debris and wash the glass from outside. Clean glass lets more daylight into the basement.
+
+Sweep the **garage** and clear the floor. Then wipe down the **front door**, the porch light and the house numbers, the first things a buyer sees up close.
+
+## Clear the Air
+
+Aim for a home that smells like nothing at all rather than like a candle. Take the trash out before showings, wash pet bedding, run the bathroom fans, and air the house out when the weather allows. On showing days, cook meals that don't leave a strong smell behind.
+
+## The 15-Minute Showing Reset
+
+Once you're listed, the job is keeping a lived-in home ready on short notice. Before each showing:
+
+- Make the beds and straighten the towels.
+- Clear the kitchen and bathroom counters.
+- Load the dishwasher and wipe the sink dry.
+- Empty the trash cans and take the bags out.
+- Put away shoes, coats and pet gear.
+- Wipe the entry floor and shake out the mats.
+- Turn on the lights and open the blinds.
+
+## Do You Have to Clean Before Closing in Utah?
+
+Yes, by the time the buyer takes possession. Utah's state-approved [Real Estate Purchase Contract](https://db.realestate.utah.gov/real-estate/documents/purchase-contract.pdf), the form published by the Utah Division of Real Estate, has the seller deliver the property "in broom-clean condition and free of debris and personal belongings." A revised version of the contract took effect November 1, 2026, and it [keeps the broom-clean requirement](https://bestutahrealestate.com/news/utah-new-real-estate-purchase-contract-changes-2026).
+
+Broom-clean is a floor, not a finish, and it's loosely defined. [A real estate agent writing in the Standard-Examiner](https://www.standard.net/lifestyle/home_and_family/2023/dec/01/fischer-dont-get-swept-up-in-selling-a-home-that-isnt-broom-clean) calls it "subject to wide interpretation." The safe reading: everything you aren't leaving for the buyer goes with you, down to the last boxes in the basement and garage, and every floor is swept or vacuumed.
+
+If you want a smooth handoff, go a step further. After the last load leaves, wipe down the kitchen and bathrooms, empty and clean the fridge, and do the floors one more time. Your agent can tell you exactly what your contract and any addenda require.
+
+## Doing It Yourself or Handing It Off
+
+A full deep clean is a big job, and it lands in the same weeks as packing, repairs and showings. If you'd rather hand off the inside of the house, that's the work we do. I'm Chika, and Crisp Home Co. is the cleaning company I started here in Salt Lake. We're new, so here's exactly what you'd get.
+
+A one-time clean with us is a full deep clean, priced flat by home size: $220 under 1,500 square feet, $300 for 1,500 to 2,500, $390 for 2,500 to 3,500 and $480 for 3,500 to 4,500. Homes over 4,500 square feet get a custom quote. Up to 3 full bathrooms are included (each extra one is $20), and the inside of the oven and fridge is free on every first clean. Pets add $15, and a home that hasn't been professionally cleaned in 3 months or more adds 20% to the base price.
+
+What's covered is written down: the [Crisp Standard checklist](/#standard), plus baseboards, door frames, window sills, vents, blinds and ceiling fans on a first clean. Interior window glass is an add-on at $8 a window. Inside cabinets, the garage and outdoor jobs like window wells aren't included.
+
+Your cleaner is vetted and insured, and sends you a photo report when they finish. That helps if you've already moved and can't see the house yourself. If any room isn't right, tell us within 48 hours and we'll come back and re-clean it at no charge. Still not right after that? That clean is free.
+
+If you'd like a hand before the listing photos or after the movers leave, you can [check your exact price online](/book) and choose a date and a 2-hour arrival window. You'll see the total before you pay anything.
+    `,
+  },
+  {
     slug:        'hard-water-stains-salt-lake-city',
     title:       'How to Remove Hard Water Stains in a Salt Lake City Home',
     seoTitle:    'Hard Water Stains in Salt Lake City: How to Remove Them',
