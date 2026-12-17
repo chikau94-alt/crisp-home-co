@@ -117,7 +117,11 @@ export function SiteFooter() {
 
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row gap-2 justify-between text-xs text-white/40">
           <p>© {new Date().getFullYear()} {business.name} All rights reserved.</p>
-          <p>Fully insured, serving {business.serviceAreaLabel}</p>
+          <p className="flex gap-4">
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+            <Link href="/sms-terms" className="hover:text-white transition-colors">Text terms</Link>
+            <span>Fully insured, serving {business.serviceAreaLabel}</span>
+          </p>
         </div>
       </div>
     </footer>
