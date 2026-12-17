@@ -78,8 +78,7 @@ Crisp needs 3 vetted independent cleaners. Until marketing/groups.md shows "Recr
   approves, send at most 5 per day using the approved wording.
 - Recruiting copy: use the posts in the "Crisp Cleaner Recruiting Kit" doc
   (https://claude.ai/artifact/4y8knRKq36L1qwiH5zpwFq), varied each time. Always link
-  https://www.crisphomeco.com/join. Pay claim: "flat pay per job, about $30 to $35 per hour of
-  cleaning, paid within 48 hours". Never claim Crisp already has clients or a waitlist.
+  https://www.crisphomeco.com/join. Pay claim: "flat pay per job, well above the local average, paid within 48 hours, you choose your jobs" (never state pay as an hourly rate: cleaners are 1099 contractors). Never claim Crisp already has clients or a waitlist.
 - Report new applicants are not visible to you; Chika sees them in /admin/leads.
 
 ## Hard rules
