@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import SmsConsent from '@/components/SmsConsent'
 import Link from 'next/link'
 import Script from 'next/script'
 import { submitLead } from '@/app/actions/lead'
@@ -99,6 +100,7 @@ export default function QuoteForm({ source = 'quote_form' }: { source?: string }
           <label className="text-xs uppercase tracking-wide text-mist font-medium">Phone *</label>
           <input className={inputCls} value={phone} onChange={e => setPhone(e.target.value)}
                  placeholder="(801) 555-0123" type="tel" inputMode="tel" autoComplete="tel" required />
+          <SmsConsent purpose="your quote request" />
         </div>
         <div className="flex flex-col gap-1.5">
           <label className="text-xs uppercase tracking-wide text-mist font-medium">Email *</label>

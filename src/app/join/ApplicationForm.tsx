@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import SmsConsent from '@/components/SmsConsent'
 import { submitCleanerApplication } from '@/app/actions/cleanerApplication'
 
 const AREAS = [
@@ -86,6 +87,7 @@ export default function ApplicationForm() {
         <div>
           <label className={label} htmlFor="phone">Mobile number</label>
           <input id="phone" name="phone" type="tel" required autoComplete="tel" className={field} />
+          <SmsConsent purpose="your application and, if you clean with us, job offers and assignments" />
         </div>
         <div>
           <label className={label} htmlFor="email">Email</label>

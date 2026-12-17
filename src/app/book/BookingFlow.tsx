@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import SmsConsent from '@/components/SmsConsent'
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js'
 import { loadStripe } from '@stripe/stripe-js'
 import { createPaymentSession, type PaymentSessionResult } from '@/app/actions/stripe'
@@ -1079,6 +1080,7 @@ function Step5Details({
           <Field label="Phone" required>
             <input type="tel" value={phone} onChange={e => onPhone(e.target.value)}
               placeholder="(801) 555-0100" className={fieldCls} />
+            <SmsConsent />
           </Field>
           <Field label="Neighborhood">
             <input type="text" value={neighborhood} onChange={e => onNeighborhood(e.target.value)}
@@ -1453,6 +1455,7 @@ function QuoteForm({
           <Field label="Phone" required>
             <input type="tel" value={phone} onChange={e => onPhone(e.target.value)}
               placeholder="(801) 555-0100" className={fieldCls} />
+            <SmsConsent />
           </Field>
           <Field label="Approx. square footage">
             <input type="text" value={sqft} onChange={e => onSqft(e.target.value)}
