@@ -19,6 +19,12 @@ Millcreek and the Avenues mostly return Buy Nothing and buy/sell groups (no busi
 Keep searching variants ("<neighborhood> neighbors", "<neighborhood> community", "East Side SLC"),
 and lean on Nextdoor for customer posts.
 
+Rules classes (daily prompt): PROMO OK, TIPS ONLY, NO POSTS. Per playbook rule 2, groups that ban
+business posts get no posts at all, including tips-only posts, unless PLAYBOOK.md changes.
+Joined non-recruiting groups by class (2026-12-17): PROMO OK 0, TIPS ONLY 0, NO POSTS 0.
+
+2026-12-17: Facebook signed out in Chrome; no searching, joining or posting.
+
 Recruiting: active
 
 ## Solo cleaners (recruiting; messages need Chika's approval of the first batch)
@@ -30,9 +36,10 @@ Recruiting: active
 
 | Neighborhood feed | Status | Last post |
 |---|---|---|
+| Chika's neighborhood feed | signed out in Chrome (2026-12-17) | none yet |
 
 ## Google Business Profile
 
 | Listing | Account | Status | Last post |
 |---|---|---|---|
-| Crisp Home Co. (verified, shows in Search as "Your business on Google") | Managed by the Google account on Chika's phone; the Google account signed in to Chrome had 0 businesses on 2026-12-07 | needs manager access for the Chrome account | |
+| Crisp Home Co. (verified, shows in Search as "Your business on Google") | Managed by the Google account on Chika's phone; the Google account signed in to Chrome had 0 businesses on 2026-12-07 | needs manager access for the Chrome account (rechecked 2026-12-17: Chrome's Google account manages 3 other businesses, not Crisp; reported to Chika) | |
