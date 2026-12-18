@@ -3,6 +3,7 @@
 Newest first. One line per action: date, channel, where, what (first line or title), link.
 
 ## 2026-12-17
+- 2026-12-17: Google Business Profile, Crisp Home Co. (via hello@crisphomeco.com, now signed in to Chrome as a second account): first update, posted tonight at Chika's go-ahead instead of waiting for Monday. "Flat-rate house cleaning in Salt Lake City, priced by home size, never by the hour." Text only, Book button to https://www.crisphomeco.com/book. Submitted for Google review (pending). Next Google update: Monday 2026-12-21.
 - 2026-12-17 (after the rerun): Chika said Google Business is logged in. Rechecked: Chrome has only chikau94@gmail.com signed in; Business Profile Manager still lists 3 other businesses, and Search shows no Crisp business panel. No Google update (not due until Monday anyway). Told Chika to add chikau94@gmail.com as a manager of the Crisp listing.
 - 2026-12-17: Flagged to Chika: Search shows his paused Google Ads campaigns "Crisp Home Co. - SLC" and "Crisp Home Co. - SLC Search"; the SLC ad still says "Use code SUGARHOUSE30 for 30% off today" (retired code). Update before resuming.
 - 2026-12-17 (rerun, Chika asked in chat): Chika signed in to Facebook; Nextdoor still signed out and skipped at his choice. Edits and deletions below were approved by Chika in chat.
