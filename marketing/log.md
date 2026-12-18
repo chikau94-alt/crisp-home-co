@@ -3,6 +3,8 @@
 Newest first. One line per action: date, channel, where, what (first line or title), link.
 
 ## 2026-12-17
+- 2026-12-17 (after the rerun): Chika said Google Business is logged in. Rechecked: Chrome has only chikau94@gmail.com signed in; Business Profile Manager still lists 3 other businesses, and Search shows no Crisp business panel. No Google update (not due until Monday anyway). Told Chika to add chikau94@gmail.com as a manager of the Crisp listing.
+- 2026-12-17: Flagged to Chika: Search shows his paused Google Ads campaigns "Crisp Home Co. - SLC" and "Crisp Home Co. - SLC Search"; the SLC ad still says "Use code SUGARHOUSE30 for 30% off today" (retired code). Update before resuming.
 - 2026-12-17 (rerun, Chika asked in chat): Chika signed in to Facebook; Nextdoor still signed out and skipped at his choice. Edits and deletions below were approved by Chika in chat.
 - 2026-12-17: Facebook, Utah Cleaning Services (10.6K): offer post "I'm Chika, and I run Crisp Home Co., a new house cleaning company here in Salt Lake. Here's how we work." Live. https://www.facebook.com/groups/utahcleaningservices/posts/2156092371679228/
 - 2026-12-17: Facebook, Salt Lake City & Valley - Buy, Sell, Services & Recommendations (6.5K): educational post (hard water) "If your shower glass looks foggy a day after you clean it, it's probably the water, not you." Pending new-member review. https://www.facebook.com/groups/1093170627803822/my_pending_content
