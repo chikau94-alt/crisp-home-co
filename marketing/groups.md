@@ -87,4 +87,4 @@ Utah Side Hustle post above (https://www.facebook.com/groups/1219634021392380/po
 
 | Listing | Account | Status | Last post |
 |---|---|---|---|
-| Crisp Home Co. (verified; service areas Holladay, East Bench and 2 more) | hello@crisphomeco.com, signed in to Chrome as the second Google account since 2026-12-17. Open https://business.google.com/locations?authuser=hello%40crisphomeco.com (the default account, chikau94@gmail.com, manages other businesses only) | reachable (2026-12-18) | 2026-12-18 (educational update, Chika's request, in Google review; 12-17 update published). Next: Monday 2026-12-21 |
+| Crisp Home Co. (verified; service areas Holladay, East Bench and 2 more) | hello@crisphomeco.com, signed in to Chrome as the second Google account since 2026-12-17. Open https://business.google.com/locations?authuser=hello%40crisphomeco.com (the default account, chikau94@gmail.com, manages other businesses only) | reachable (2026-12-18) | 2026-12-18 (educational update, Chika's request, in Google review; 12-17 update published). Cadence: 1 per day from 2026-12-19 (playbook) |

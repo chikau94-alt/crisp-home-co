@@ -3,6 +3,7 @@
 Newest first. One line per action: date, channel, where, what (first line or title), link.
 
 ## 2026-12-18
+- 2026-12-18: Playbook changed at Chika's request: Google Business Profile updates are now 1 per day, every day, outside the weekly content mix (new section "Google Business Profile updates (daily)"). Daily task prompt updated to match.
 - 2026-12-18: Google Business Profile, Crisp Home Co.: second update, posted at Chika's request in chat (outside the Monday cadence). Educational, from the selling-checklist guide: "Selling a Salt Lake home this winter? The entry takes the beating." Text only, Learn more button to https://www.crisphomeco.com/blog/cleaning-checklist-selling-home-salt-lake-city. Submitted for Google review. The 12-17 update shows as published.
 - 2026-12-18: Daily run. Facebook signed in; Nextdoor signed out (login page), skipped; Google Business Profile reachable via hello@crisphomeco.com, no update (Friday; next Monday 2026-12-21).
 - 2026-12-18: Facebook, Salt Lake City Local (15.6K): educational post (holiday guest reset) "Hosting family next week? Skip the big projects and spend your time where guests actually look." Live. https://www.facebook.com/groups/278400202525505/posts/3009562992742532/

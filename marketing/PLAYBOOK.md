@@ -36,7 +36,7 @@ Sugar House, The Avenues, Federal Heights, Yalecrest, East Bench, Foothill, Holl
 |---|---|---|
 | Facebook groups | A post in each joined group that allows business posts, on that group's allowed day or thread | At most once every 14 days per group, and at most 3 group posts per day in total |
 | Nextdoor | A post in Chika's neighborhood feed; replies to "looking for a cleaner" requests in target neighborhoods | 1 post per week; recommendation replies whenever found (at most 5 per day) |
-| Google Business Profile | An update or offer post on the Crisp listing | 1 per week, Mondays |
+| Google Business Profile | An update on the Crisp listing (see "Google Business Profile updates" below) | 1 per day, every day (Chika, 2026-12-18) |
 | Website | One new local cleaning guide on crisphomeco.com | 1 per week (separate weekly task) |
 | Facebook business page | Crisp's own page, once Chika creates it (see checklist below) | Follows the weekly mix below |
 
@@ -52,6 +52,21 @@ Across all channels, each week aims for: 2 proof posts, 1 value post, 1 offer po
   (price link, nothing else). Shape: hook, the problem, what life looks like after, one next step.
 - Urgency only when it is true (for example, real open times this week). Never invent
   deadlines, "spots left" counts or limited-time discounts.
+
+## Google Business Profile updates (daily)
+Chika asked on 2026-12-18 for one Google update every day. This overrides the daily prompt's
+Monday/Thursday line, and Google updates do not count toward the weekly content mix above.
+- Where: the listing is under hello@crisphomeco.com, the second Google account in Chrome. Open
+  https://business.google.com/locations?authuser=hello%40crisphomeco.com, then "Create post", type "Update".
+- One update per day, never two. Skip the day if the listing isn't reachable (report that once a week).
+- Rotate so no two days in a row are the same type. In a typical week: 4 educational (a tip from one
+  of the blog guides or a seasonal Salt Lake tip), 1 offer (flat prices, first clean with the inside of the
+  oven and fridge free), 1 how-it-works (the guarantee, the photo report, or the Crisp Membership),
+  1 story (Chika as a new local owner, how cleaners are paid per job, what the Crisp Standard covers).
+- Never reuse an earlier update's wording; check the log before writing. 40 to 110 words, plain, no em-dashes.
+- Text only (rule 8). Add one button: "Learn more" to the matching crisphomeco.com guide, or "Book" to
+  https://www.crisphomeco.com/book for offers. Use the "Update" type, not "Offer" (no invented dates).
+- After posting, the posts list shows its status (Pending, then Published). Log the first line and status.
 
 ## Facebook business page checklist (for Chika, one time)
 Logo as the profile picture; banner that says "Flat-rate home cleaning, Salt Lake City" with the
