@@ -91,3 +91,44 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
     })),
   }
 }
+
+/**
+ * Full per-page metadata: title, description, canonical, Open Graph and
+ * Twitter tags. Use it on every public route so a shared link shows that
+ * page's own title, description, URL and share image (a page that sets only
+ * part of openGraph otherwise loses the inherited image).
+ */
+export function pageMetadata(opts: {
+  title:          string
+  description:    string
+  path:           string // '/join', '/blog/some-post', '' for home
+  type?:          'website' | 'article'
+  publishedTime?: string
+}): import('next').Metadata {
+  const url = `${business.siteUrl}${opts.path}`
+  const image = { url: '/opengraph-image', width: 1200, height: 630, alt: opts.title }
+  return {
+    title:       { absolute: opts.title },
+    description: opts.description,
+    alternates:  { canonical: url },
+    openGraph: {
+      type:        opts.type ?? 'website',
+      locale:      business.locale,
+      url,
+      siteName:    business.name,
+      title:       opts.title,
+      description: opts.description,
+      images:      [image],
+      ...(opts.publishedTime ? { publishedTime: opts.publishedTime } : {}),
+    },
+    twitter: {
+      card:        'summary_large_image',
+      title:       opts.title,
+      description: opts.description,
+      images:      ['/opengraph-image'],
+    },
+  }
+}
+
+/** For private pages (admin, a customer's booking, a personal referral link). */
+export const NOINDEX = { robots: { index: false, follow: false } } as const

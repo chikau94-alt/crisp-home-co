@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Image from 'next/image'
 import { siteConfig } from '@config/site.config'
 import { SiteHeader, SiteFooter } from '@/components/SiteChrome'
@@ -8,15 +9,14 @@ import kitchenWhite from '../../../public/images/kitchen-white.jpg'
 const { business } = siteConfig
 const display = 'font-[family-name:var(--font-display)]'
 
-export const metadata: Metadata = {
-  title: { absolute: `Cleaning Jobs in Salt Lake City: Clean with Crisp | ${business.name}` },
-  description:
-    'Independent house cleaners in Salt Lake City: we bring booked residential clients, flat pay per job, paid within 48 hours. You choose your jobs. Apply in two minutes.',
-  alternates: { canonical: `${business.siteUrl}/join` },
-}
+export const metadata: Metadata = pageMetadata({
+  title:       `Cleaning Jobs in Salt Lake City: Clean with Crisp | ${business.name}`,
+  description: 'Independent house cleaners in Salt Lake City: we find the clients and handle booking and payment. Flat pay per job, paid within 48 hours. You choose your jobs. Apply in two minutes.',
+  path:        '/join',
+})
 
 const OFFER = [
-  { title: 'We bring the clients', body: 'Booked homes on the east side of Salt Lake, paid through Crisp. No marketing, no quoting, no chasing invoices.' },
+  { title: 'We find the clients', body: 'Crisp markets, books and bills homes on the east side of Salt Lake. No marketing, no quoting, no chasing invoices.' },
   { title: 'Flat pay per job', body: 'You see the pay for each job before you accept it. Paid within 48 hours of every clean.' },
   { title: 'You stay independent', body: 'Choose the jobs, days and areas you want. Keep your own clients. Use your own supplies and methods.' },
   { title: 'Homes that are set up for you', body: 'Clear checklist, notes from the homeowner, and a 2-hour arrival window agreed in advance.' },
@@ -48,10 +48,10 @@ export default function JoinPage() {
             <div className="max-w-6xl mx-auto">
               <p className="text-sage-soft text-lg mb-5">For independent house cleaners in Salt Lake City</p>
               <h1 className={`${display} font-light text-[3rem] leading-[1] md:text-[6rem] md:leading-[0.95] tracking-[-0.02em] max-w-4xl`}>
-                You clean. We fill your calendar.
+                You clean. We handle the rest.
               </h1>
               <p className="text-white/80 text-lg md:text-xl leading-relaxed mt-8 max-w-2xl">
-                Crisp Home Co. books premium homes on Salt Lake&apos;s east side and pays a flat rate per job.
+                Crisp Home Co. is a new flat-rate cleaning company on Salt Lake&apos;s east side, and we pay a flat rate per job.
                 You choose the work you take. We handle the clients, the scheduling and the payments.
               </p>
               <a

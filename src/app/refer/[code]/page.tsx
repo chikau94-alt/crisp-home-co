@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { NOINDEX } from '@/lib/seo'
 import { getReferralByCode } from '@/lib/referral'
 import { siteConfig } from '@config/site.config'
 
@@ -12,9 +13,10 @@ interface Props { params: Promise<{ code: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params
   const referral  = await getReferralByCode(code)
-  if (!referral) return {}
+  if (!referral) return { ...NOINDEX }
   const first = referral.referrer_name.split(' ')[0]
   return {
+    ...NOINDEX,
     title: `${first} invited you — $${REF.giveAmount} off your first clean`,
     description: `Premium flat-rate home cleaning in ${BIZ.city}. Use this referral link and get $${REF.giveAmount} off your first booking.`,
   }

@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import { NOINDEX } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -6,6 +8,9 @@ import { SIZE_BANDS, FREQUENCIES, WINDOW_LABELS, fmt } from '@/lib/pricing'
 import { siteConfig } from '@config/site.config'
 
 export const dynamic = 'force-dynamic'
+
+// A customer's own booking page: never in search results.
+export const metadata: Metadata = { ...NOINDEX, title: 'Your booking' }
 
 const { business, marketing, integrations } = siteConfig
 

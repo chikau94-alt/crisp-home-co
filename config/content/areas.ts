@@ -26,7 +26,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     headline: 'Premium cleaning, now in Sugar House.',
     subheadline: 'Flat-rate pricing. No callbacks. Book in under 2 minutes.',
     description: 'Serving Sugar House and surrounding streets.',
-    seoTitle: 'Sugar House House Cleaning Service — Crisp Home Co.',
+    seoTitle: 'House Cleaning in Sugar House, Salt Lake City — Crisp Home Co.',
     seoDescription: 'Professional flat-rate home cleaning in Sugar House, Salt Lake City. Instant pricing, no callbacks. Book in under 2 minutes.',
     testimonials: [],
   },
@@ -67,7 +67,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     subheadline: 'Flat-rate pricing. No callbacks. Book in under 2 minutes.',
     description: 'Serving Millcreek and surrounding neighborhoods.',
     seoTitle: 'Millcreek House Cleaning Service Utah — Crisp Home Co.',
-    seoDescription: 'Top-rated flat-rate home cleaning in Millcreek, UT. Book online in 2 minutes. No hourly billing, no surprises.',
+    seoDescription: 'Flat-rate home cleaning in Millcreek, UT. Book online in 2 minutes. No hourly billing, no surprises.',
     testimonials: [],
   },
   {

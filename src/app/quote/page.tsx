@@ -1,17 +1,14 @@
 import { siteConfig } from '@config/site.config'
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import QuoteForm from './QuoteForm'
 
-export const metadata: Metadata = {
-  title:       { absolute: `Get a Free Cleaning Quote — ${siteConfig.business.city} | ${siteConfig.business.name}` },
+export const metadata: Metadata = pageMetadata({
+  title:       `Get a Free Cleaning Quote — ${siteConfig.business.city} | ${siteConfig.business.name}`,
   description: `Request a free, no-obligation house cleaning quote in ${siteConfig.business.city}. No payment required — tell us about your home and we'll reach out with your price.`,
-  openGraph: {
-    title:       `Get a Free Cleaning Quote — ${siteConfig.business.name}`,
-    description: 'Free, no-obligation quote. No payment required.',
-    url:         `${siteConfig.business.siteUrl}/quote`,
-  },
-}
+  path:        '/quote',
+})
 
 export default function QuotePage() {
   return (

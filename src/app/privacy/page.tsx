@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import LegalPage from '@/components/LegalPage'
 import { siteConfig } from '@config/site.config'
 
 const B = siteConfig.business
 
-export const metadata: Metadata = {
-  title: { absolute: `Privacy Policy | ${B.name}` },
+export const metadata: Metadata = pageMetadata({
+  title:       `Privacy Policy | ${B.name}`,
   description: `How ${B.name} collects, uses and protects your information, including phone numbers and text messages.`,
-  alternates: { canonical: `${B.siteUrl}/privacy` },
-}
+  path:        '/privacy',
+})
 
 export default function PrivacyPage() {
   return (

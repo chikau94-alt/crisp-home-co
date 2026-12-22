@@ -1,12 +1,14 @@
 import { siteConfig } from '@config/site.config'
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import BookingFlow from './BookingFlow'
 
-export const metadata: Metadata = {
-  title: { absolute: `Book a Clean — ${siteConfig.business.name}` },
+export const metadata: Metadata = pageMetadata({
+  title:       `Book a Clean — ${siteConfig.business.name}`,
   description: `Book your premium flat-rate home cleaning in ${siteConfig.business.city}. Instant pricing, no callbacks.`,
-}
+  path:        '/book',
+})
 
 interface Props { searchParams: Promise<{ ref?: string }> }
 

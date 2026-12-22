@@ -1,7 +1,12 @@
+import type { Metadata } from 'next'
+import { NOINDEX } from '@/lib/seo'
 import { siteConfig } from '@config/site.config'
 import { createClient } from '@/lib/supabase/server'
 import SignOutButton from './SignOutButton'
 import AdminNav from './AdminNav'
+
+// Admin pages set full titles themselves; keep them out of search.
+export const metadata: Metadata = { ...NOINDEX, title: { template: '%s', default: 'Admin' } }
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient()

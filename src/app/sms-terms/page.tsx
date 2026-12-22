@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import LegalPage from '@/components/LegalPage'
 import { siteConfig } from '@config/site.config'
 
 const B = siteConfig.business
 
-export const metadata: Metadata = {
-  title: { absolute: `Text Message Terms | ${B.name}` },
+export const metadata: Metadata = pageMetadata({
+  title:       `Text Message Terms | ${B.name}`,
   description: `Terms for text messages from ${B.name}: what we send, how often, and how to stop.`,
-  alternates: { canonical: `${B.siteUrl}/sms-terms` },
-}
+  path:        '/sms-terms',
+})
 
 export default function SmsTermsPage() {
   return (

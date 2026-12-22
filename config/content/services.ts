@@ -37,7 +37,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     faq: [
       { q: 'Should I be present during the clean?', a: 'No — most clients leave a key or use a lockbox. We\'ll handle everything and let you know when we\'re done.' },
       { q: 'Do you clean before or after I move out?', a: 'After. An empty home means we can clean every surface without furniture in the way.' },
-      { q: 'What if my landlord isn\'t satisfied?', a: 'Contact us within 24 hours and we\'ll return to address any concerns at no charge.' },
+      { q: 'What if my landlord isn\'t satisfied?', a: 'Tell us within 48 hours and we\'ll come back and re-clean it at no charge. If it\'s still not right, that clean is free.' },
       { q: 'Do you serve the whole SLC valley?', a: 'Yes — Salt Lake City, Sugar House, The Avenues, Millcreek, Holladay, Cottonwood Heights, Murray, and more.' },
     ],
     cta: { headline: 'Book your move-out clean today.', sub: 'Same-week availability. Flat-rate pricing. Get your deposit back.', button: 'See My Price →' },

@@ -5,7 +5,7 @@ const { business, branding, seo } = siteConfig
 const C = branding.colors
 
 export const runtime = 'edge'
-export const alt     = `${business.name} — ${seo.titleDefault}`
+export const alt     = seo.titleDefault
 export const size    = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 

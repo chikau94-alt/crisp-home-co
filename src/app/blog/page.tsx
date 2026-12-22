@@ -1,14 +1,15 @@
 import { siteConfig } from '@config/site.config'
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { BLOG_POSTS, getBlogCategories } from '@config/content/blog'
 import { SiteHeader, SiteFooter } from '@/components/SiteChrome'
 
-export const metadata: Metadata = {
-  title: { absolute: `Home Cleaning Blog — ${siteConfig.business.city} | ${siteConfig.business.name}` },
-  alternates: { canonical: `${siteConfig.business.siteUrl}/blog` },
+export const metadata: Metadata = pageMetadata({
+  title:       `Home Cleaning Blog — ${siteConfig.business.city} | ${siteConfig.business.name}`,
   description: `Tips, guides, and pricing info for ${siteConfig.business.city} homeowners. Learn how to find a great cleaner, what things cost, and how to keep your home consistently crisp.`,
-}
+  path:        '/blog',
+})
 
 export default function BlogIndexPage() {
   const categories = getBlogCategories()
