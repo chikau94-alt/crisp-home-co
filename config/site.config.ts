@@ -136,6 +136,7 @@ export interface SiteConfig {
     ogDescription: string
     keywords: readonly string[]
     ogDescriptor: string // one-liner on the auto-generated OG share image
+    sameAs: readonly string[] // the business's own profiles (Google Maps, Facebook page, Yelp...) for schema.org sameAs
   }
 }
 
@@ -317,5 +318,7 @@ export const siteConfig = {
       'Crisp Home Co.',
     ],
     ogDescriptor: 'Flat-rate residential cleaning · Instant transparent pricing · Book in minutes',
+    // Add each official profile URL as it goes live (Google Maps listing, Facebook page, Yelp, Nextdoor...).
+    sameAs: [],
   },
 } as const satisfies SiteConfig

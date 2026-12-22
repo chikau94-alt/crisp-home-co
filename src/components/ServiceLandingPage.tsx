@@ -4,6 +4,7 @@ import type { ServicePage } from '@config/content/services'
 import { siteConfig } from '@config/site.config'
 import { SiteHeader, SiteFooter, serviceName } from '@/components/SiteChrome'
 import { jsonLd, faqSchema, breadcrumbSchema, BUSINESS_ID } from '@/lib/seo'
+import kitchenWhite from '../../public/images/kitchen-white.jpg'
 
 const { business, copy } = siteConfig
 
@@ -40,12 +41,15 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
 
       {/* Hero */}
       <div className="relative px-6 py-16 md:py-24 overflow-hidden">
+        {/* Decorative: sits under a near-opaque navy overlay, so empty alt. */}
         <Image
-          src={copy.hero.image.src}
-          alt={copy.hero.image.alt}
+          src={kitchenWhite}
+          alt=""
           fill
+          priority
+          placeholder="blur"
+          sizes="100vw"
           className="object-cover object-center"
-          unoptimized
         />
         <div
           className="absolute inset-0"

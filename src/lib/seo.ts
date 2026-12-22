@@ -1,7 +1,7 @@
 import { siteConfig } from '@config/site.config'
 import { NEIGHBORHOODS } from '@config/content/areas'
 
-const { business, services } = siteConfig
+const { business, services, seo } = siteConfig
 
 /** Serialize JSON-LD safely for a <script> tag (escapes `<`, per Next.js guidance). */
 export function jsonLd(data: unknown): string {
@@ -48,7 +48,9 @@ export function localBusinessSchema() {
     telephone: business.phone,
     email: business.email,
     image: `${business.siteUrl}/opengraph-image`,
+    logo: `${business.siteUrl}/apple-icon`,
     priceRange: '$$$',
+    ...(seo.sameAs.length ? { sameAs: [...seo.sameAs] } : {}),
     address: {
       '@type': 'PostalAddress',
       addressLocality: business.city,

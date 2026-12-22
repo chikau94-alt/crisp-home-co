@@ -71,7 +71,15 @@ export default async function BlogPostPage({ params }: Props) {
   const post = getBlogPost(slug)
   if (!post) notFound()
 
-  const relatedPosts = BLOG_POSTS.filter(p => p.slug !== slug).slice(0, 3)
+  // Same-category posts first, newest first, then the newest of the rest.
+  const byDate = (a: { publishedAt: string }, b: { publishedAt: string }) => b.publishedAt.localeCompare(a.publishedAt)
+  const others = BLOG_POSTS.filter(p => p.slug !== slug)
+  const relatedPosts = [
+    ...others.filter(p => p.category === post.category).sort(byDate),
+    ...others.filter(p => p.category !== post.category).sort(byDate),
+  ].slice(0, 3)
+  const fmtDate = (d: string) =>
+    new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
   return (
     <div className="min-h-screen flex flex-col bg-cream font-[family-name:var(--font-body)]">
@@ -84,6 +92,8 @@ export default async function BlogPostPage({ params }: Props) {
             headline: post.title,
             description: post.description,
             datePublished: post.publishedAt,
+            dateModified:  post.updatedAt ?? post.publishedAt,
+            image:         `${siteConfig.business.siteUrl}/opengraph-image`,
             mainEntityOfPage: `${siteConfig.business.siteUrl}/blog/${post.slug}`,
             author: { '@id': BUSINESS_ID },
             publisher: { '@id': BUSINESS_ID },
@@ -114,7 +124,13 @@ export default async function BlogPostPage({ params }: Props) {
           <h1 className="font-[family-name:var(--font-display)] text-white text-3xl md:text-4xl leading-tight mb-4">
             {post.title}
           </h1>
-          <p className="text-white/40 text-sm">{post.readTime} min read</p>
+          <p className="text-white/40 text-sm">
+            <time dateTime={post.publishedAt}>{fmtDate(post.publishedAt)}</time>
+            {post.updatedAt && post.updatedAt !== post.publishedAt && (
+              <> · Updated <time dateTime={post.updatedAt}>{fmtDate(post.updatedAt)}</time></>
+            )}
+            {' · '}{post.readTime} min read
+          </p>
         </div>
       </div>
 
