@@ -170,7 +170,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       headline:    'Never Think About Cleaning Again.',
       subheadline: 'Weekly and bi-weekly cleaning plans for Salt Lake City homes. Flat-rate pricing, consistent results, automatic scheduling.',
     },
-    badge: 'Most popular plan: bi-weekly',
+    badge: 'Recommended plan: bi-weekly',
     features: [
       { title: 'Your home, always ready', body: 'A recurring plan means you never hit the "oh no" moment. Your home stays guest-ready, always.' },
       { title: 'Lower per-visit rate', body: 'Recurring plans are priced below one-time rates — a maintained home cleans faster, and we pass on the savings.' },
@@ -179,7 +179,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     pricing: [
       { label: 'Weekly (under 1,500 sq ft)', price: '$145/visit', note: 'Best value' },
-      { label: 'Bi-weekly (under 1,500 sq ft)', price: '$160/visit', note: 'Most popular' },
+      { label: 'Bi-weekly (under 1,500 sq ft)', price: '$160/visit', note: 'Recommended' },
       { label: 'Weekly (1,500–2,500 sq ft)', price: '$180/visit' },
       { label: 'Bi-weekly (1,500–2,500 sq ft)', price: '$200/visit' },
     ],
@@ -433,20 +433,20 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug:           'biweekly-cleaning',
     seoTitle:       'Bi-Weekly House Cleaning Salt Lake City | Crisp Home Co.',
-    seoDescription: 'Bi-weekly house cleaning in Salt Lake City. Flat-rate pricing starting at $160/visit. Most popular plan — come home to crisp every two weeks.',
+    seoDescription: 'Bi-weekly house cleaning in Salt Lake City. Flat-rate pricing starting at $160/visit. The plan we recommend for most homes. Come home to crisp every two weeks.',
     hero: {
       headline:    'Clean Every Two Weeks. Always Ready.',
-      subheadline: 'Our most popular plan. Flat-rate bi-weekly cleaning across Salt Lake City — your home stays guest-ready without the daily effort.',
+      subheadline: 'The plan we recommend for most homes. Flat-rate bi-weekly cleaning across Salt Lake City — your home stays guest-ready without the daily effort.',
     },
-    badge: 'Most popular plan',
+    badge: 'Recommended plan',
     features: [
-      { title: 'The most popular schedule', body: 'Bi-weekly is the sweet spot — frequent enough to stay consistently clean, spaced enough to be cost-effective.' },
+      { title: 'The right schedule for most homes', body: 'Bi-weekly is the sweet spot — frequent enough to stay consistently clean, spaced enough to be cost-effective.' },
       { title: 'Lower rate than one-time', body: 'A maintained home cleans faster. Bi-weekly visits are priced below the one-time rate — you save on every visit.' },
       { title: 'First visit is always a deep clean', body: 'We start from a clean baseline. Your first bi-weekly visit covers everything, then we maintain the standard from there.' },
       { title: 'No contract, cancel anytime', body: 'Your card is charged after each completed visit. No prepayment, no annual commitment.' },
     ],
     pricing: [
-      { label: 'Under 1,500 sq ft', price: '$160/visit', note: 'Most popular' },
+      { label: 'Under 1,500 sq ft', price: '$160/visit', note: 'Recommended' },
       { label: '1,500–2,500 sq ft', price: '$200/visit' },
       { label: '2,500–3,500 sq ft', price: '$260/visit' },
       { label: '3,500–4,500 sq ft', price: '$320/visit' },
