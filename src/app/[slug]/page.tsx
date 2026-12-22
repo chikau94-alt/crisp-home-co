@@ -3,6 +3,8 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getNeighborhood, NEIGHBORHOOD_SLUGS, AREA_PAGE_COPY } from '@config/content/areas'
 import { getServicePage, SERVICE_SLUGS } from '@config/content/services'
+import { AREA_DETAILS } from '@config/content/areaDetails'
+import { getBlogPost } from '@config/content/blog'
 import { siteConfig } from '@config/site.config'
 import ServiceLandingPage from '@/components/ServiceLandingPage'
 import { SiteHeader, SiteFooter } from '@/components/SiteChrome'
@@ -10,7 +12,7 @@ import { jsonLd, breadcrumbSchema, BUSINESS_ID, pageMetadata } from '@/lib/seo'
 
 export const revalidate = 60
 
-const { business, marketing } = siteConfig
+const { business, marketing, services } = siteConfig
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -52,6 +54,9 @@ export default async function SlugPage({ params }: Props) {
   // real, and a rolling 30-day "expires" date never actually expires.
 
   const referral = marketing.referral
+  const detail = AREA_DETAILS[n.slug]
+  const nearby = (detail?.nearby ?? []).map(s => getNeighborhood(s)).filter(x => x !== undefined)
+  const guides = (detail?.guides ?? []).map(s => getBlogPost(s)).filter(x => x !== undefined)
 
   return (
     <div className="min-h-screen flex flex-col bg-cream font-[family-name:var(--font-body)]">
@@ -94,6 +99,63 @@ export default async function SlugPage({ params }: Props) {
         >
           Book my clean →
         </Link>
+      </section>
+
+
+      {/* Local copy: unique per area */}
+      {detail && (
+        <section className="max-w-3xl mx-auto px-6 pt-14">
+          <h2 className="font-[family-name:var(--font-display)] text-navy text-3xl md:text-4xl font-normal mb-6">
+            House cleaning in {n.name}
+          </h2>
+          {detail.intro.map((para, i) => (
+            <p key={i} className="text-ink text-lg leading-relaxed mb-5">{para}</p>
+          ))}
+          <h3 className="font-[family-name:var(--font-display)] text-navy text-2xl font-normal mt-10 mb-6">
+            What we plan for in {n.name} homes
+          </h3>
+          <ul className="grid gap-x-10 md:grid-cols-2 border-t border-cream-deep">
+            {detail.notes.map(note => (
+              <li key={note.title} className="py-5 border-b border-cream-deep">
+                <p className="font-semibold text-ink">{note.title}</p>
+                <p className="text-ink-soft leading-relaxed mt-1">{note.body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Flat prices for this area (from the rate card) */}
+      <section className="max-w-3xl mx-auto px-6 pt-14">
+        <h2 className="font-[family-name:var(--font-display)] text-navy text-3xl font-normal mb-2">
+          Flat prices in {n.name}
+        </h2>
+        <p className="text-ink-soft mb-6">
+          Priced by home size, never by the hour. Your first visit is a deep clean at the one-time rate; recurring visits drop to the plan rate. Up to 3 full bathrooms included.
+        </p>
+        <div className="overflow-x-auto bg-white rounded-xl border border-cream-deep">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-cream-deep text-ink">
+                <th className="px-4 py-3 font-semibold">Home size</th>
+                <th className="px-4 py-3 font-semibold">First or one-time clean</th>
+                <th className="px-4 py-3 font-semibold">Bi-weekly</th>
+                <th className="px-4 py-3 font-semibold">Weekly</th>
+              </tr>
+            </thead>
+            <tbody>
+              {services.sizeBands.map(band => (
+                <tr key={band.id} className="border-b border-cream-deep last:border-0 text-ink-soft">
+                  <td className="px-4 py-3 text-ink">{band.label}</td>
+                  <td className="px-4 py-3">${band.rates.onetime}</td>
+                  <td className="px-4 py-3">${band.rates.biweekly}</td>
+                  <td className="px-4 py-3">${band.rates.weekly}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-ink-soft text-sm mt-3">Monthly visits are billed at the one-time rate. Homes over 4,500 sq ft get a <Link href="/quote" className="underline hover:text-navy">custom quote</Link>.</p>
       </section>
 
       {/* First-clean offer (no codes, no deadlines: it is the standing offer) */}
@@ -182,6 +244,32 @@ export default async function SlugPage({ params }: Props) {
               Book first, then refer →
             </Link>
           </div>
+        </section>
+      )}
+
+      {/* Nearby areas and guides (internal links) */}
+      {(nearby.length > 0 || guides.length > 0) && (
+        <section className="max-w-3xl mx-auto px-6 py-14 grid gap-10 md:grid-cols-2">
+          {nearby.length > 0 && (
+            <div>
+              <h2 className="font-[family-name:var(--font-display)] text-navy text-2xl font-normal mb-4">Also serving nearby</h2>
+              <ul className="flex flex-col gap-2">
+                {nearby.map(a => (
+                  <li key={a.slug}><Link href={`/${a.slug}`} className="text-navy underline underline-offset-4 hover:text-ink">House cleaning in {a.name}</Link></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {guides.length > 0 && (
+            <div>
+              <h2 className="font-[family-name:var(--font-display)] text-navy text-2xl font-normal mb-4">Helpful guides</h2>
+              <ul className="flex flex-col gap-2">
+                {guides.map(g => (
+                  <li key={g.slug}><Link href={`/blog/${g.slug}`} className="text-navy underline underline-offset-4 hover:text-ink">{g.title}</Link></li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       )}
 
