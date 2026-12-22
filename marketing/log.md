@@ -2,6 +2,9 @@
 
 Newest first. One line per action: date, channel, where, what (first line or title), link.
 
+## 2026-12-22
+- 2026-12-22: Chika asked in chat to fix the flagged site issues and do the SEO work. Merged to main and live: #8 (Avenues guide no longer offers THEAVENUES30; /join no longer claims booked clients, headline now "You clean. We handle the rest."; per-page share titles, so /join previews show its own title), #9 (blog dates, faster service-page hero), #10 (two duplicate guides merged with redirects: how-often-should-you-have-your-home-professionally-cleaned now goes to /blog/how-often-should-i-get-my-house-cleaned, how-to-prepare-your-home-for-a-professional-cleaner goes to /blog/what-to-do-before-cleaners-come; "most popular" claims removed), #11 (unique copy, price table and links on all 18 area pages). Google's snippet no longer shows hourly cleaner pay. Stop flagging these.
+
 ## 2026-12-21
 - 2026-12-21: Daily run. Facebook signed in; Nextdoor signed out (login page), skipped; Google Business Profile reachable via hello@crisphomeco.com. Live homepage checked: Offer v2 still live (oven and fridge inside free on first clean, up to 3 bathrooms, photo report, re-clean guarantee).
 - 2026-12-21: Google Business Profile, Crisp Home Co.: story update (the Crisp Standard, from the homepage checklist) "Why every Crisp clean runs on the same written checklist." Text only, Learn more button to https://www.crisphomeco.com/#standard. Submitted for Google review (Pending). The 12-20 hard water update now shows as published.
