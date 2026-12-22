@@ -187,7 +187,7 @@ export const siteConfig = {
     ],
     frequencies: [
       { id: 'weekly',   label: 'Weekly',    description: 'Your home, always crisp.', badge: 'Best value' },
-      { id: 'biweekly', label: 'Bi-weekly', description: 'A clean every two weeks.', badge: 'Most popular' },
+      { id: 'biweekly', label: 'Bi-weekly', description: 'A clean every two weeks.', badge: 'Recommended' },
       { id: 'monthly',  label: 'Monthly',   description: 'A fresh start each month.' },
       { id: 'onetime',  label: 'One-time',  description: 'A thorough deep clean.',   badge: 'Deep clean' },
     ],

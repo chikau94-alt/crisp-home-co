@@ -257,6 +257,8 @@ Life happens. Make sure the service has a straightforward cancellation policy be
 
 SLC homes vary a lot — from compact Sugar House bungalows to large Federal Heights properties. Make sure your cleaner has experience with your home type and size. A service that covers the whole valley is better than one that only serves a specific ZIP code.
 
+For a deeper checklist, see [what to look for in a house cleaning service](/blog/what-to-look-for-in-a-house-cleaning-service).
+
 ## The Easiest Option
 
 [Crisp Home Co.](/book) was built specifically for Salt Lake City homeowners. You get your exact price instantly, book in under 2 minutes, and come home to a crisp house. No callbacks, no surprises.
@@ -321,7 +323,7 @@ Standard pricing covers the main areas of your home. Some items cost extra:
 
 ## Is It Worth It?
 
-Keeping up with a house easily takes 6+ hours a month. At even a modest hourly rate, that's hundreds of dollars of your time. A professional clean that costs $160–$200 bi-weekly is often cheaper than the time you'd spend doing it yourself.
+Keeping up with a house easily takes 6+ hours a month. A bi-weekly clean at $160–$200 a visit for most homes gives those hours back every month. For the full breakdown, see [whether a cleaning service is worth it](/blog/is-a-cleaning-service-worth-it).
 
 [**See your exact price →**](/book)
     `,
@@ -386,6 +388,8 @@ If your move-out date is flexible, mid-week appointments tend to have better ava
 
 We clean move-outs across the entire SLC valley — from [Sugar House](/sugar-house) and [The Avenues](/the-avenues) to Millcreek, Holladay, and beyond.
 
+See what's included and the full price list on our [move-out cleaning](/move-out-cleaning) page, or if you're on the other side of the move, our [move-in cleaning](/move-in-cleaning) page.
+
 [**Book your move-out clean →**](/book)
     `,
   },
@@ -446,75 +450,9 @@ After the first deep clean, recurring clients switch to the maintenance rate (we
 | Weekly (under 1,500 sq ft) | $220 | $145/week |
 | Bi-weekly (under 1,500 sq ft) | $220 | $160/2 weeks |
 
+See the full deep clean checklist on our [deep cleaning](/deep-cleaning) page.
+
 [**Book your first deep clean →**](/book)
-    `,
-  },
-  {
-    slug:        'how-often-should-you-have-your-home-professionally-cleaned',
-    title:       'How Often Should You Have Your Home Professionally Cleaned?',
-    seoTitle:    'How Often Should You Get Your Home Professionally Cleaned? | Crisp Home Co.',
-    description: 'Weekly, bi-weekly, or monthly? Here\'s how to pick the right cleaning frequency for your Salt Lake City home based on your lifestyle.',
-    category:    'Guides',
-    readTime:    3,
-    publishedAt: '2026-05-20',
-    content: `
-## It Depends on Your Lifestyle
-
-There's no universal answer — the right cleaning frequency depends on who lives in your home, how you use it, and what you value.
-
-Here's a framework to help you decide.
-
-## Weekly Cleaning — For Busy, High-Traffic Homes
-
-**Best for:**
-- Families with young children
-- Homes with multiple pets
-- Households where 3+ people cook regularly
-- Anyone who wants to truly never think about cleaning
-
-Weekly cleaning keeps your home in a consistently crisp state. By the time your cleaner arrives next week, things haven't had a chance to build up.
-
-**At Crisp Home Co.:** Weekly plans start at $145/visit for homes under 1,500 sq ft.
-
-## Bi-Weekly Cleaning — The Most Popular Choice
-
-**Best for:**
-- Couples or small families
-- 1–2 pet households
-- People who do light tidying between visits
-
-Most of our clients choose bi-weekly. Two weeks is long enough that you notice a real difference when your cleaner comes, but short enough that things don't get out of hand.
-
-**At Crisp Home Co.:** Bi-weekly plans start at $160/visit for homes under 1,500 sq ft.
-
-## Monthly Cleaning — A Fresh Reset
-
-**Best for:**
-- Single occupants or couples without pets
-- People who maintain their home day-to-day
-- Seasonal deep clean mentality
-
-Monthly cleaning is priced at our one-time rate because infrequent cleans take longer — more has built up since the last visit.
-
-**At Crisp Home Co.:** Monthly plans start at $220/visit for homes under 1,500 sq ft.
-
-## A Simple Decision Guide
-
-| Household | Recommended Frequency |
-|-----------|----------------------|
-| Family with kids + pets | Weekly |
-| Couple with pets | Bi-weekly |
-| Couple, no pets | Bi-weekly or monthly |
-| Single occupant | Monthly |
-| Airbnb/rental property | Between every guest |
-
-## The Cost of Waiting
-
-The longer between professional cleans, the longer each clean takes — and the more it costs. A home cleaned bi-weekly stays in a state where each visit is efficient. A home cleaned monthly takes longer each time.
-
-This is why recurring plans are priced lower per-visit than one-time cleans. We're maintaining a clean home, not rescuing one.
-
-[**Choose your cleaning plan →**](/book)
     `,
   },
   {
@@ -579,52 +517,9 @@ Airbnb turnover cleans are priced at our one-time rate — because each turnover
 
 [Sugar House](/sugar-house), [The Avenues](/the-avenues), Capitol Hill, Liberty Wells, and throughout the Salt Lake Valley.
 
+More on how turnovers work on our [Airbnb cleaning](/airbnb-cleaning) page.
+
 [**Book your next turnover clean →**](/book)
-    `,
-  },
-  {
-    slug:        'how-to-prepare-your-home-for-a-professional-cleaner',
-    title:       'How to Prepare Your Home for a Professional Cleaner',
-    seoTitle:    'How to Prepare Your Home for a Professional Cleaner | Crisp Home Co.',
-    description: 'Get the most out of your professional cleaning. Here\'s exactly what to do before your Crisp Home Co. cleaner arrives.',
-    category:    'Tips',
-    readTime:    3,
-    publishedAt: '2026-06-01',
-    content: `
-## Less Prep, Better Results
-
-You hired a cleaner so you don't have to do the work. But a little prep before your cleaner arrives means they can focus on deep cleaning instead of organizing — and you'll get better results.
-
-Here's what actually matters.
-
-## What to Do Before Your Cleaner Arrives
-
-### 1. Pick Up Clutter
-Your cleaner cleans — they don't organize. Clear flat surfaces of papers, clothes, toys, and personal items. This isn't about tidying perfectly; it's about giving your cleaner access to the surfaces that need cleaning.
-
-### 2. Secure Pets
-Let your cleaner know about pets when booking. On clean day, secure dogs in a room or crate. Cats usually self-manage, but keeping them calm helps. This is as much for your pet's comfort as your cleaner's.
-
-### 3. Make Sure There's Parking
-In neighborhoods like [The Avenues](/the-avenues) or [Sugar House](/sugar-house), street parking can be tricky. If you have a driveway spot available, leaving it for your cleaner saves time.
-
-### 4. Leave Access Instructions
-If you're not home during the clean, make sure your cleaner has a way in. Leave a key in a lockbox, with a neighbor, or use a smart lock code. Let us know in your booking notes.
-
-### 5. Point Out Priority Areas
-Leave a note — physical or in your booking — if there's an area that needs extra attention. Just moved in? Tell us. Hosting a dinner party? We'll prioritize the kitchen and dining room.
-
-## What You Don't Need to Do
-
-- **Pre-clean before the cleaner arrives** — you're paying them to clean
-- **Buy cleaning supplies** — we bring everything
-- **Be home** — most of our clients aren't home during their clean
-
-## The Day After
-
-Take a quick walk-through when you get home. If anything wasn't done to your standard, email us at [hello@crisphomeco.com](mailto:hello@crisphomeco.com). We'll make it right.
-
-[**Book your next clean →**](/book)
     `,
   },
   {
@@ -674,7 +569,7 @@ Often easier to maintain due to less square footage and newer finishes. Monthly 
 
 ## Ready to Come Home to Crisp?
 
-Every first clean includes the inside of your oven and fridge, free.
+Every first clean includes the inside of your oven and fridge, free. See prices and booking for [house cleaning in Sugar House](/sugar-house).
 
 [**Book your Sugar House clean →**](/book)
     `,
@@ -777,9 +672,9 @@ A spring deep clean is priced at our one-time rate:
 
 If it's your first clean with us, the inside of the oven and fridge is included free (on later visits each is +$30).
 
-## Book Early
+## Book Ahead
 
-Spring appointments fill up fast. If you want a specific date, book 1–2 weeks in advance.
+If you want a specific date, book a week or two ahead. Here's everything a [deep clean](/deep-cleaning) covers.
 
 [**Book your spring clean →**](/book)
     `,
@@ -826,11 +721,13 @@ Every rate includes up to 3 full bathrooms. Homes over 4,500 sq ft get a custom 
 
 Your first visit is a full deep clean, and it includes the inside of your oven and fridge at no charge. After every clean you get a photo report of each room, and if anything is missed, tell us within 48 hours and we re-clean it free. Still not right? That clean is free.
 
+See prices and booking for [house cleaning in The Avenues](/the-avenues).
+
 [**Book your Avenues clean →**](/book)
 
 ---
 
-Also serving nearby neighborhoods: [Sugar House](/sugar-house), Federal Heights, Capitol Hill, and East Bench.
+Also serving nearby neighborhoods: [Sugar House](/sugar-house), [Federal Heights](/federal-heights), [Capitol Hill](/capitol-hill), and [East Bench](/east-bench).
     `,
   },
   {
@@ -877,8 +774,10 @@ After that, your recurring rate kicks in.
 ## Which Frequency Is Right for You?
 
 - **Weekly** — families with kids and pets, high-traffic homes
-- **Bi-weekly** — most households, most lifestyles (our most popular)
+- **Bi-weekly** — most households, most lifestyles (what we recommend for most homes)
 - **Monthly** — smaller households, low traffic, low pet count
+
+Not sure which? Read [how often you should get your house cleaned](/blog/how-often-should-i-get-my-house-cleaned), or compare plans on our [recurring cleaning](/recurring-cleaning) page.
 
 [**Start your recurring plan →**](/book)
     `,
@@ -887,14 +786,15 @@ After that, your recurring rate kicks in.
     slug:        'how-often-should-i-get-my-house-cleaned',
     title:       'How Often Should You Get Your House Cleaned?',
     seoTitle:    'How Often Should You Get Your House Cleaned? | Salt Lake City Guide',
-    description: 'Weekly, bi-weekly, or monthly? Here\'s how to figure out the right cleaning schedule for your home and lifestyle.',
+    description: 'Weekly, bi-weekly, or monthly? How to pick the right house cleaning schedule for your Salt Lake City home, with flat prices for each.',
     category:    'Guides',
     readTime:    5,
     publishedAt: '2026-06-01',
+    updatedAt:   '2026-12-22',
     content: `
 ## The honest answer: it depends on your household
 
-There's no universal right answer — but there's a right answer for your specific home. The two factors that matter most are **how many people live there** and **how quickly your home gets dirty**.
+There's no universal right answer, but there is a right answer for your home. The two factors that matter most are **how many people live there** and **how quickly your home gets dirty**.
 
 Here's a framework that works for most Salt Lake City households.
 
@@ -908,20 +808,24 @@ Weekly cleaning is the right choice when:
 - You have allergies or respiratory sensitivities
 - Your home gets genuinely messy within a week
 
-For households that check two or more of these boxes, weekly cleaning isn't a luxury — it's the only way to stay on top of it. Dust, pet hair, and bacteria accumulate fast. A week between professional cleans is the maximum for high-traffic homes.
+For households that check two or more of these boxes, weekly cleaning isn't a luxury. Dust, pet hair and kitchen grime build up fast, and a week is about the longest a high-traffic home can go between cleans.
 
-**SLC-specific note:** Salt Lake City's inversions trap particulates and dust indoors. If your household has anyone with asthma or allergies, weekly cleaning with HEPA vacuuming makes a real difference in air quality.
+**SLC-specific note:** Salt Lake City's winter inversions trap fine dust and particulates. If anyone in your home has asthma or allergies, weekly cleaning with HEPA vacuuming makes a real difference.
 
-## Bi-weekly cleaning: the sweet spot for most people
+**At Crisp Home Co.:** weekly visits run $145 to $290, depending on home size.
 
-Bi-weekly (every two weeks) is our most popular plan, and for good reason. It works well for:
+## Bi-weekly cleaning: the sweet spot for most homes
+
+Bi-weekly (every two weeks) is what we recommend for most households. It works well for:
 
 - 1–2 person households
 - Homes with one pet
 - People who keep things reasonably tidy between cleans
 - Households where the kitchen and bathrooms get moderate use
 
-Two weeks is about as long as a bathroom can go before buildup becomes noticeable. Bi-weekly catches it right at that threshold — you get a consistently clean home without paying for more than you need.
+Two weeks is about as long as a bathroom can go before buildup becomes noticeable. Bi-weekly catches it right at that point, so the home stays consistently clean without paying for more visits than you need.
+
+**At Crisp Home Co.:** bi-weekly visits run $160 to $320, depending on home size.
 
 ## Monthly cleaning: when it's enough
 
@@ -930,15 +834,19 @@ Monthly cleaning works if:
 - You live alone or with one other adult
 - You actively clean between professional visits
 - You don't have pets
-- Your home is under 1,000 sq ft
+- Your home is on the smaller side
 
-The honest caveat: monthly cleans take longer because more has accumulated. In our pricing, monthly visits are charged at the one-time rate — the same as a deep clean — because that's effectively what they are.
+The honest caveat: monthly cleans take longer because more has built up since the last visit. That's why we price monthly visits at the one-time rate ($220 to $480): each one is effectively a deep clean.
 
 ## The "first clean is always a deep clean" rule
 
-Regardless of which frequency you choose, every new client starts with a deep clean. This is non-negotiable — and it's for your benefit. Before we can maintain a home, we need to establish a clean baseline.
+Whatever frequency you choose, every new home starts with a deep clean at the one-time rate. Before a home can be maintained, it needs a clean baseline: baseboards, door frames, vents and built-up grime. With us, that first clean also includes the inside of your oven and fridge, free.
 
-After that, your recurring visits maintain the standard rather than starting from scratch each time.
+After that, recurring visits maintain the standard instead of starting from scratch each time.
+
+## The cost of waiting
+
+The longer the gap between professional cleans, the longer each clean takes. A home cleaned every week or two stays in a state where each visit is efficient. That's why recurring visits cost less per visit than one-time cleans: we're maintaining a clean home, not rescuing one.
 
 ## Quick guide by household type
 
@@ -949,13 +857,13 @@ After that, your recurring visits maintain the standard rather than starting fro
 | Family with kids | Bi-weekly or weekly |
 | Family with kids + pets | Weekly |
 | Multiple pets | Weekly |
-| Short-term rental / Airbnb | Per turnover |
+| Short-term rental / Airbnb | Every turnover |
 
 ## Still not sure?
 
-Start bi-weekly. It's the right call for most households. You can always move to weekly if you want more frequent service, or scale back to monthly if bi-weekly feels like too much.
+Start bi-weekly. It's the right call for most households, and you can move to weekly or scale back to monthly at any time. Compare plans on our [recurring cleaning](/recurring-cleaning) page or see [weekly](/weekly-cleaning) and [bi-weekly](/biweekly-cleaning) pricing.
 
-[**See bi-weekly pricing and book →**](/biweekly-cleaning)
+[**See your exact price and book →**](/book)
     `,
   },
   {
@@ -1022,46 +930,50 @@ Compare that to 6–8 hours of your own time every month. For most people, the m
     slug:        'what-to-do-before-cleaners-come',
     title:       'What to Do Before the Cleaners Come',
     seoTitle:    'What to Do Before Your Cleaning Service Arrives | Crisp Home Co.',
-    description: 'A simple pre-clean checklist so you get the most out of every professional cleaning visit.',
+    description: 'How to prepare your home for a professional cleaner: a 15-minute pre-clean checklist, what you can skip, and how to handle access, pets and parking.',
     category:    'Guides',
     readTime:    4,
     publishedAt: '2026-06-05',
+    updatedAt:   '2026-12-22',
     content: `
 ## You don't need to clean before the cleaners come. But a few things help.
 
-The most common question new clients ask is: "Should I tidy up before you arrive?" The short answer is — a little, but not much. Here's exactly what matters.
+"Should I tidy up before you arrive?" is one of the most common questions people have before a first clean. The short answer: a little, but not much. Fifteen minutes of prep means your cleaner spends the visit cleaning instead of working around clutter.
 
-## Things that actually help us clean better
+## Things that actually help
 
-**Clear flat surfaces of personal items.** We clean surfaces — countertops, tables, desks. If they're covered in mail, dishes, and personal items, we can't clean them. You don't need to deep-organize anything. Just move personal clutter off surfaces so we can wipe them down.
+**Clear flat surfaces of personal items.** Cleaners clean surfaces: countertops, tables, desks. If they're covered in mail and personal items, they can't be wiped down. You don't need to organize anything, just move the clutter off.
 
-**Pick clothes and items off the floor.** We vacuum and mop floors. Clothes, shoes, and items on the floor stop us from getting to the floor itself. A quick pickup before we arrive means we can fully clean every room.
+**Pick clothes and items up off the floor.** Floors get vacuumed and mopped. Shoes, clothes and toys on the floor keep a cleaner from reaching it.
 
-**Put away dishes (or leave them for us).** If you want the kitchen counters cleaned, dishes need to be out of the way — either in the dishwasher or to the side. If you want us to do dishes, add it to your booking notes.
+**Deal with the dishes.** If you want the kitchen counters done, dishes need to be in the dishwasher or stacked to one side. If you'd like dishes done, add it to your booking notes.
 
-**Secure your pets.** If you have dogs or cats, having them in a separate room or crate while we're there makes the clean faster and safer for everyone.
+**Secure your pets.** Mention pets when you book. On cleaning day, a dog in a separate room or crate makes the visit faster and calmer for everyone, including the dog.
 
-**Note anything specific in your booking.** If there's a room you want us to skip, an area that needs extra attention, or access instructions, the booking notes are the place for that.
+**Save a parking spot.** In neighborhoods like [The Avenues](/the-avenues) and [Sugar House](/sugar-house), street parking can be tight. If you have a driveway spot free, leaving it open saves your cleaner time.
+
+**Point out priorities.** Just moved in? Hosting this weekend? A room you want skipped? Put it in your booking notes so the visit goes where it matters most.
 
 ## Things you don't need to do
 
-- **Pre-clean anything.** That's our job.
-- **Worry about the clutter in closets.** We don't clean inside closets unless asked.
-- **Be home.** Most clients aren't. A key, lockbox code, or smart lock code is all we need.
+- **Pre-clean anything.** That's the job.
+- **Buy supplies.** Your cleaner brings everything.
+- **Worry about closets.** Insides of closets aren't part of a standard clean unless you ask.
+- **Be home.** Plenty of people aren't. A lockbox, a smart-lock code or a key left with a neighbor works.
 
 ## Access instructions
 
-The most helpful thing you can do before your first clean is make sure we can get in:
+The most helpful thing you can do before your first clean is make sure your cleaner can get in:
 
-- Leave a key under a mat or in a lockbox
-- Send us a door code if you have a smart lock
+- Use a lockbox or leave a key with a trusted neighbor (not under the mat)
+- Share a door code if you have a smart lock
 - Note any alarm codes in your booking
 
-We'll confirm when we arrive and send a completion notification when we're done.
+With Crisp, you pick a 2-hour arrival window when you book, and you get a photo report of each room when the clean is done.
 
-## The bottom line
+## After the clean
 
-Spend 10–15 minutes picking up personal items and clearing surfaces. That's it. We handle everything else — and we do it better when we're not working around clutter.
+Take a quick walk-through when you get home. If anything was missed, tell us within 48 hours and we'll come back and re-clean it free. If it's still not right, that clean is free. Here's [what a standard clean includes](/blog/what-does-house-cleaning-include), so you know what to expect.
 
 [**Book your next clean →**](/book)
     `,
