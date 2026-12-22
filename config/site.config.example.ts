@@ -172,5 +172,6 @@ export const siteConfig: SiteConfig = {
       'flat-rate cleaning',
     ],
     ogDescriptor: 'Flat-rate home services · Instant transparent pricing · Book in minutes',
+    sameAs: [], // TODO official profile URLs
   },
 }

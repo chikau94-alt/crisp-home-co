@@ -6,6 +6,7 @@ export interface BlogPost {
   category:    string
   readTime:    number
   publishedAt: string
+  updatedAt?:  string // set when the content changes meaningfully
   content:     string
 }
 
@@ -271,6 +272,7 @@ SLC homes vary a lot — from compact Sugar House bungalows to large Federal Hei
     category:    'Pricing',
     readTime:    4,
     publishedAt: '2026-05-05',
+    updatedAt:   '2026-12-22',
     content: `
 ## Salt Lake City Cleaning Prices at a Glance
 
@@ -523,6 +525,7 @@ This is why recurring plans are priced lower per-visit than one-time cleans. We'
     category:    'Services',
     readTime:    3,
     publishedAt: '2026-05-25',
+    updatedAt:   '2026-12-22',
     content: `
 ## Keep Your 5-Star Rating
 
@@ -684,6 +687,7 @@ Every first clean includes the inside of your oven and fridge, free.
     category:    'Guides',
     readTime:    4,
     publishedAt: '2026-06-08',
+    updatedAt:   '2026-12-22',
     content: `
 ## 7 Things That Separate Great Cleaners from Average Ones
 
@@ -733,6 +737,7 @@ A confident cleaning service stands behind its work. If something isn't right, t
     category:    'Seasonal',
     readTime:    4,
     publishedAt: '2026-03-01',
+    updatedAt:   '2026-12-22',
     content: `
 ## Why Spring Cleaning Hits Different in SLC
 
@@ -787,6 +792,7 @@ Spring appointments fill up fast. If you want a specific date, book 1–2 weeks 
     category:    'Neighborhoods',
     readTime:    3,
     publishedAt: '2026-06-10',
+    updatedAt:   '2026-12-22',
     content: `
 ## The Avenues Deserves Careful Hands
 
@@ -960,6 +966,7 @@ Start bi-weekly. It's the right call for most households. You can always move to
     category:    'Guides',
     readTime:    6,
     publishedAt: '2026-06-03',
+    updatedAt:   '2026-12-22',
     content: `
 ## The real question isn't "can I afford it" — it's "what is my time worth"
 
@@ -1303,6 +1310,7 @@ A standard recurring clean covers everything that needs to be done to maintain a
     category:    'Guides',
     readTime:    6,
     publishedAt: '2026-06-15',
+    updatedAt:   '2026-12-22',
     content: `
 ## There are two ways to hire a house cleaner
 
