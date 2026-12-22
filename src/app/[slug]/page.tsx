@@ -6,7 +6,7 @@ import { getServicePage, SERVICE_SLUGS } from '@config/content/services'
 import { siteConfig } from '@config/site.config'
 import ServiceLandingPage from '@/components/ServiceLandingPage'
 import { SiteHeader, SiteFooter } from '@/components/SiteChrome'
-import { jsonLd, breadcrumbSchema, BUSINESS_ID } from '@/lib/seo'
+import { jsonLd, breadcrumbSchema, BUSINESS_ID, pageMetadata } from '@/lib/seo'
 
 export const revalidate = 60
 
@@ -24,32 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const service = getServicePage(slug)
   if (service) {
-    return {
-      title:       { absolute: service.seoTitle },
-      description: service.seoDescription,
-      openGraph: {
-        title:       service.seoTitle,
-        description: service.seoDescription,
-        url:         `${business.siteUrl}/${slug}`,
-      },
-      alternates: { canonical: `${business.siteUrl}/${slug}` },
-    }
+    return pageMetadata({ title: service.seoTitle, description: service.seoDescription, path: `/${slug}` })
   }
 
   const n = getNeighborhood(slug)
   if (!n) return {}
-  return {
-    title: { absolute: n.seoTitle },
-    description: n.seoDescription,
-    openGraph: {
-      title: n.seoTitle,
-      description: n.seoDescription,
-      url: `${business.siteUrl}/${slug}`,
-      siteName: business.name,
-      type: 'website',
-    },
-    alternates: { canonical: `${business.siteUrl}/${slug}` },
-  }
+  return pageMetadata({ title: n.seoTitle, description: n.seoDescription, path: `/${slug}` })
 }
 
 /** Render `*word*` markers as italics. */

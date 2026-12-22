@@ -4,7 +4,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getBlogPost, BLOG_POSTS } from '@config/content/blog'
 import { SiteHeader, SiteFooter } from '@/components/SiteChrome'
-import { jsonLd, breadcrumbSchema, BUSINESS_ID } from '@/lib/seo'
+import { jsonLd, breadcrumbSchema, BUSINESS_ID, pageMetadata } from '@/lib/seo'
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -16,18 +16,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getBlogPost(slug)
   if (!post) return {}
-  const title = post.seoTitle.includes(siteConfig.business.name) ? { absolute: post.seoTitle } : post.seoTitle
-  return {
+  const title = post.seoTitle.includes(siteConfig.business.name)
+    ? post.seoTitle
+    : `${post.seoTitle} — ${siteConfig.business.name}`
+  return pageMetadata({
     title,
-    description: post.description,
-    alternates:  { canonical: `${siteConfig.business.siteUrl}/blog/${post.slug}` },
-    openGraph: {
-      title:       post.seoTitle,
-      description: post.description,
-      type:        'article',
-      publishedTime: post.publishedAt,
-    },
-  }
+    description:   post.description,
+    path:          `/blog/${post.slug}`,
+    type:          'article',
+    publishedTime: post.publishedAt,
+  })
 }
 
 // Render markdown-ish content (headers, tables, lists, links, bold)

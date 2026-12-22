@@ -319,7 +319,7 @@ Standard pricing covers the main areas of your home. Some items cost extra:
 
 ## Is It Worth It?
 
-The average Salt Lake City household spends 6+ hours per month cleaning. At even a modest hourly rate, that's hundreds of dollars of your time. A professional clean that costs $160–$200 bi-weekly is often cheaper than the time you'd spend doing it yourself.
+Keeping up with a house easily takes 6+ hours a month. At even a modest hourly rate, that's hundreds of dollars of your time. A professional clean that costs $160–$200 bi-weekly is often cheaper than the time you'd spend doing it yourself.
 
 [**See your exact price →**](/book)
     `,
@@ -563,6 +563,7 @@ Airbnb turnover cleans are priced at our one-time rate — because each turnover
 - Under 1,500 sq ft: **$220**
 - 1,500–2,500 sq ft: **$300**
 - 2,500–3,500 sq ft: **$390**
+- 3,500–4,500 sq ft: **$480**
 
 ## Why SLC Hosts Choose Crisp Home Co.
 
@@ -689,7 +690,7 @@ Every first clean includes the inside of your oven and fridge, free.
 Shopping for a house cleaning service in Salt Lake City? Here's your checklist.
 
 ### 1. Upfront, Flat-Rate Pricing
-The #1 frustration with cleaning services is unexpected costs. A great service tells you the exact price before you commit — no "it depends," no in-home estimates, no hourly billing that spirals past budget.
+A common frustration with cleaning services is unexpected costs. A great service tells you the exact price before you commit — no "it depends," no in-home estimates, no hourly billing that spirals past budget.
 
 [Crisp Home Co.](/book) shows you your price instantly based on home size. Takes 30 seconds.
 
@@ -769,7 +770,7 @@ A spring deep clean is priced at our one-time rate:
 - 2,500–3,500 sq ft: **$390**
 - 3,500–4,500 sq ft: **$480**
 
-Inside oven (+$30) and fridge (+$30) are common add-ons for spring cleans — worth it.
+If it's your first clean with us, the inside of the oven and fridge is included free (on later visits each is +$30).
 
 ## Book Early
 
@@ -782,7 +783,7 @@ Spring appointments fill up fast. If you want a specific date, book 1–2 weeks 
     slug:        'avenues-slc-home-cleaning',
     title:       'Home Cleaning in The Avenues, Salt Lake City',
     seoTitle:    'Home Cleaning in The Avenues SLC | Crisp Home Co.',
-    description: 'Premium home cleaning service for The Avenues neighborhood in Salt Lake City. Flat-rate pricing, vetted cleaners, 30% off your first clean.',
+    description: 'Premium home cleaning service for The Avenues neighborhood in Salt Lake City. Flat-rate pricing, vetted cleaners, and the inside of your oven and fridge free on your first clean.',
     category:    'Neighborhoods',
     readTime:    3,
     publishedAt: '2026-06-10',
@@ -811,10 +812,13 @@ The ornate baseboards, window casings, and built-ins that make Avenues homes spe
 | Under 1,500 sq ft | $220 | $160 | $145 |
 | 1,500–2,500 sq ft | $300 | $200 | $180 |
 | 2,500–3,500 sq ft | $390 | $260 | $235 |
+| 3,500–4,500 sq ft | $480 | $320 | $290 |
 
-## 30% Off Your First Avenues Clean
+Every rate includes up to 3 full bathrooms. Homes over 4,500 sq ft get a custom quote.
 
-Use code **THEAVENUES30** at checkout for 30% off your first booking.
+## What Comes With Your First Avenues Clean
+
+Your first visit is a full deep clean, and it includes the inside of your oven and fridge at no charge. After every clean you get a photo report of each room, and if anything is missed, tell us within 48 hours and we re-clean it free. Still not right? That clean is free.
 
 [**Book your Avenues clean →**](/book)
 
@@ -967,7 +971,7 @@ It doesn't. It costs time.
 
 A thorough clean of a 1,500–2,000 sq ft home takes most people 3–4 hours. Do that bi-weekly and you're spending 6–8 hours a month cleaning.
 
-At $25/hour of personal time (a conservative estimate), that's $150–200/month in time — comparable to what a professional bi-weekly plan costs.
+At $25/hour of personal time (a conservative estimate), that's $150–200 a month of your time. A bi-weekly plan for a home that size is $200 per visit, about $430 a month, so you're paying for 6–8 hours back every month and a more thorough clean than most people manage on a weekend.
 
 Except the professional does it better, faster, and you get that time back entirely.
 
@@ -1322,7 +1326,7 @@ At face value, independent cleaners look cheaper. But the full cost comparison i
 Reputable cleaning companies background-check every cleaner before they enter your home. With an independent cleaner, you're doing your own due diligence — or skipping it.
 
 ### Insurance and bonding
-If a cleaning company employee breaks something or is injured in your home, the company's liability insurance covers it. With an independent cleaner, you may be liable for injuries on your property, and breakage is handled between you and the cleaner directly.
+If a cleaning company's cleaner breaks something or is injured in your home, the company's liability insurance covers it. With an independent cleaner, you may be liable for injuries on your property, and breakage is handled between you and the cleaner directly.
 
 ### Reliability
 When an independent cleaner calls in sick or stops returning messages (it happens), you have no backup. A cleaning company can send a replacement.

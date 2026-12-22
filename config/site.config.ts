@@ -288,7 +288,7 @@ export const siteConfig = {
       rewardExpiryDays: 90,
     },
     areaOffer: {
-      enabled:      true,
+      enabled:      false, // 30% neighborhood codes retired (Offer v2, Dec 2026)
       percent:      30,
       defaultSlots: 5,
     },
