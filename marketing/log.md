@@ -2,6 +2,9 @@
 
 Newest first. One line per action: date, channel, where, what (first line or title), link.
 
+## 2026-12-23
+- 2026-12-23: Website guide published: How to Keep Your Home Clean During Salt Lake's Inversion Season, https://www.crisphomeco.com/blog/inversion-season-cleaning-salt-lake-city
+
 ## 2026-12-22
 - 2026-12-22: Daily run. Facebook signed in; Nextdoor signed out (login page), skipped; Google Business Profile reachable via hello@crisphomeco.com. Live homepage checked: Offer v2 still live (oven and fridge inside free on first clean, up to 3 bathrooms, photo report, re-clean guarantee, Crisp Membership).
 - 2026-12-22: Google Business Profile, Crisp Home Co.: educational update (prep before a cleaner visits, from the what-to-do-before-cleaners-come guide) "Having a house cleaner in before the holidays? You don't need to clean first, but 15 minutes of prep helps the visit go where it matters." Text only, Learn more button to https://www.crisphomeco.com/blog/what-to-do-before-cleaners-come. Submitted for Google review (Pending). The 12-21 Crisp Standard update now shows as published; all earlier updates published. Listing has no reviews.
