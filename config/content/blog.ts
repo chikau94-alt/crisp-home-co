@@ -12,6 +12,92 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug:        'inversion-season-cleaning-salt-lake-city',
+    title:       'How to Keep Your Home Clean During Salt Lake\'s Inversion Season',
+    seoTitle:    'Inversion Season Cleaning Tips for Salt Lake City Homes',
+    description: 'Inversion season keeps Salt Lake homes shut tight, so indoor dust builds up. The furnace filter to use, a weekly cleaning routine and swaps for red air days.',
+    category:    'Seasonal',
+    readTime:    7,
+    publishedAt: '2026-12-23',
+    content: `
+If the valley has been gray for days and the coffee table needs dusting again by midweek, there's a reason. Inversion season closes Salt Lake homes up tight: the windows stay shut, the furnace runs for hours, everyone spends more time inside, and the dust made indoors stays indoors.
+
+You can't clear the haze outside, but you can do a lot about the air and surfaces inside. Here's where to start, a weekly routine for the season, and what to swap on red air days.
+
+## What an Inversion Does to Indoor Air
+
+Utah's Department of Environmental Quality [explains it simply](https://deq.utah.gov/communication/news/frequently-asked-questions-about-utahs-inversion-season): temperatures invert, with warmer air sitting on top of cooler air, and that warm "lid" traps pollutants in Utah's valleys. Its [inversion page](https://deq.utah.gov/air-quality/inversions) says a typical Utah winter sees about five to six multi-day inversion episodes, and that a strong storm or low-pressure system is often needed to clear one out.
+
+On those days, [University of Utah Health](https://healthcare.utah.edu/healthfeed/2024/12/how-protect-your-health-during-winter-inversions) says it's best to stay indoors as much as possible. That moves more of daily life into a house that isn't airing out: more cooking, more foot traffic, more pet hair. Salt Lake City's [indoor air quality page](https://www.slc.gov/sustainability/air-quality/indoorair/) points out that dust, dirt and pet dander create particulate matter too, and that cooking can create a surprisingly high amount of it, even more than being outside on a polluted day.
+
+The winter goal: capture dust and take it out of the house, instead of stirring it back up.
+
+## Start With the Furnace Filter
+
+The furnace filter is the one part of your cleaning routine that keeps working while you sleep. [Salt Lake City recommends](https://www.slc.gov/sustainability/air-quality/indoorair/) changing it at least every 3 months, and more often when pollution is high. The same page says most home furnaces can use a MERV 10 or 11 filter, some can take MERV 13, and higher-rated filters can capture as much as 85 percent of the smallest particles in air pollution. Check your owner's manual or ask an HVAC specialist before you upgrade, so you don't overtax the system.
+
+Write the install date on the filter's frame, keep a spare in your size, and check it monthly through the winter. If it looks gray, change it, whatever the date says.
+
+While you're there, vacuum the supply vents and return grilles with a brush attachment, then wipe them with a damp cloth. Utah DEQ's [winterizing tips](https://deq.utah.gov/communication/news/ways-to-winterize-your-home-clean-the-air-and-cut-emissions) put it plainly: keep the vents clean. The same tips say to protect indoor air by keeping floors and carpets clean and free of dust, which is where the weekly routine comes in.
+
+## A Weekly Routine for Inversion Season
+
+Dust settles, then rises again every time someone walks past or the furnace starts up. This routine catches it without taking over your weekend:
+
+| **Task** | **How often in winter** |
+| Shake out entry mats and wipe the entry floor | Every few days |
+| Vacuum high-traffic floors and rugs | Twice a week |
+| Damp-dust surfaces, top to bottom | Weekly |
+| Wet-mop hard floors | Weekly |
+| Vacuum upholstery and curtains | Every two weeks |
+| Check the furnace filter and clean the vents | Monthly |
+
+### Dust Damp, From the Top Down
+
+A dry feather duster mostly moves dust around. Use a microfiber cloth that's barely damp, and work from high to low: ceiling fan blades, light fixtures and the tops of door frames first, then shelves and furniture, baseboards last. Salt Lake City [says regularly cleaning](https://www.slc.gov/sustainability/air-quality/indoorair/) floors and surfaces with a wet mop or rag makes a big difference. Rinse the cloth often.
+
+### Vacuum With a HEPA Filter
+
+Use a vacuum with a HEPA filter, and change or clean the filter as often as the maker says. Salt Lake County's health department explains why in its [smoke-day tips](https://www.saltlakecounty.gov/health/news/tips-for-improving-indoor-air-quality-during-wildfire-or-smoke-events/): vacuuming can temporarily make indoor air worse unless the vacuum has HEPA filtration. Go slowly, and get the edges of each room, where dust collects.
+
+### Mop Last, and Mind the Entry
+
+Wet-mop hard floors after you vacuum, with warm water and a few drops of dish soap. Give the entry extra attention: winter boots carry in grit and the white film of de-icing salt, and the grit wears down floor finishes. Two mats, one outside the door and one in, plus a boot tray, stop most of it at the threshold.
+
+## Easy Swaps for Red Air Days
+
+A few everyday habits add particles indoors just when the air outside is at its worst. On red air days:
+
+- **Skip the fireplace.** Utah DEQ [says wood burning](https://deq.utah.gov/communication/news/ways-to-winterize-your-home-clean-the-air-and-cut-emissions) can contribute up to 15 percent of the pollution during an inversion episode, and its easiest solution is not to burn. If you do light a fire, check [air.utah.gov](https://air.utah.gov/) first so you aren't burning on a no-burn day.
+- **Use flameless candles, and run the range hood.** Salt Lake City's [indoor air tips](https://www.slc.gov/sustainability/air-quality/indoorair/) call flameless candles a festive and easy way to improve the air you breathe, and say to always turn on the exhaust fan when cooking, especially when sautéing, frying or using oil.
+- **Go easy on sprays.** Utah DEQ [advises staying away](https://deq.utah.gov/communication/news/ways-to-winterize-your-home-clean-the-air-and-cut-emissions) from aerosols and chemical cleaning agents. For the cleaners you do buy, the city's [indoor air page](https://www.slc.gov/sustainability/air-quality/indoorair/) suggests looking for the EPA Safer Choice label.
+- **Run a HEPA air purifier where you sleep.** The [EPA says](https://www.epa.gov/indoor-air-quality-iaq/what-hepa-filter-1) a HEPA filter can theoretically remove at least 99.97% of dust, pollen, mold, bacteria and other airborne particles 0.3 microns in size.
+- **Keep the windows shut.** Save airing out for a clear day after a storm.
+
+## The Reset Clean, Once the Air Clears
+
+Once a storm sweeps the inversion out, check [current conditions](https://air.utah.gov/) for Salt Lake County, and if the air is good, open a few windows while you give the house a reset.
+
+Start with fabrics: wash the curtains, pillow covers and throw blankets, and vacuum the upholstery, the mattresses and under the beds. Then go high to low: ceiling fans, light fixtures, vents and blinds, then baseboards, door frames and switch plates by hand, and the window sills and tracks, where winter condensation leaves grime. Degrease the range hood, mop every hard floor last, and change the furnace filter if it's due.
+
+That's a full Saturday, and much of it is what a [deep clean](/deep-cleaning) covers. At Crisp, every new client's first visit is a deep clean, which adds baseboards wiped by hand, door frames and window sills, vents, blinds and ceiling fans, and behind and under reachable furniture to our standard checklist. The fabrics and the furnace filter are still yours. Come spring, our [Salt Lake spring cleaning guide](/blog/spring-cleaning-salt-lake-city) picks up from here.
+
+## Wildfire Smoke Days Work the Same Way
+
+Summer smoke calls for the same habits. Salt Lake County's health department [suggests keeping](https://www.saltlakecounty.gov/health/news/tips-for-improving-indoor-air-quality-during-wildfire-or-smoke-events/) the most obvious entry points to your home closed during smoke events and limiting swamp cooler use, since evaporative coolers pull in outside air. It even suggests putting off house cleaning until the smoke passes.
+
+## If You'd Rather Hand It Off
+
+I'm Chika, and I run Crisp Home Co., a new cleaning company here in Salt Lake. If you'd rather spend the gray weeks on something other than dusting, a [regular clean](/recurring-cleaning) takes the dusting, vacuuming, mopping, kitchen and bathrooms off your list, on the same written checklist every visit. Every cleaner is vetted and insured.
+
+Prices are flat and set by home size. For homes up to 4,500 square feet, the first clean, which is always a deep clean, is $220 to $480. After that it's $160 to $320 every two weeks or $145 to $290 a week. Up to 3 bathrooms are included (each extra one is $20 per visit), and the inside of the oven and fridge is free on your first clean. Pets add $15, and a home that hasn't had a professional clean in 3 months or more adds 20% to the base price.
+
+You get a photo report after every visit, and if anything is missed, tell us within 48 hours and we'll come back and re-clean it. If it's still not right, that clean is free. Whenever you're ready, you can [see your exact price online](/book) before you commit to anything.
+
+Until the next storm comes through, keep the filter fresh and the windows shut.
+    `,
+  },
+  {
     slug:        'cleaning-checklist-selling-home-salt-lake-city',
     title:       'House Cleaning Checklist for Selling a Home in Salt Lake City',
     seoTitle:    'Cleaning Checklist for Selling a Home in Salt Lake City',
