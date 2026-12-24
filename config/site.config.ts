@@ -302,7 +302,7 @@ export const siteConfig = {
     },
     ga4Id:           null,
     metaPixelId:     null,
-    googleReviewUrl: 'https://g.page/r/CrisphomeCo/review', // TODO: replace with real link once GMB is verified
+    googleReviewUrl: 'https://g.page/r/CU8X1nsRC-4TEAE/review', // Crisp Home Co. Business Profile review link
   },
   seo: {
     titleDefault:  'Crisp Home Co. — Premium Residential Cleaning in Salt Lake City',
