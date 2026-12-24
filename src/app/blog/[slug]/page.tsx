@@ -28,42 +28,67 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-// Render markdown-ish content (headers, tables, lists, links, bold)
-function renderContent(content: string): string {
-  return content
-    .trim()
-    // Tables
-    .replace(/^\|(.+)\|$/gm, (_, row) => {
-      const cells = row.split('|').map((c: string) => c.trim())
-      const isHeader = false
-      return `<tr>${cells.map((c: string) => `<td class="px-4 py-2 text-sm border border-cream-deep text-ink">${c}</td>`).join('')}</tr>`
-    })
-    .replace(/(<tr>.*<\/tr>\n?)+/gs, match => {
-      const rows = match.trim().split('\n')
-      const header = rows[0]
-      const divider = rows[1]
-      const body = rows.slice(2)
-      if (divider && /^[\|\-\s]+$/.test(divider)) {
-        const headerRow = header.replace(/td class="px-4 py-2 text-sm border border-cream-deep text-ink"/g, 'th class="px-4 py-2 text-xs uppercase tracking-wide text-mist font-medium border border-cream-deep bg-cream text-left"')
-        return `<div class="overflow-x-auto mb-6"><table class="w-full border-collapse border border-cream-deep rounded-lg overflow-hidden"><thead>${headerRow}</thead><tbody>${body.join('\n')}</tbody></table></div>`
-      }
-      return `<div class="overflow-x-auto mb-6"><table class="w-full border-collapse border border-cream-deep rounded-lg overflow-hidden"><tbody>${match}</tbody></table></div>`
-    })
-    // H2
-    .replace(/^## (.+)$/gm, '<h2 class="font-[family-name:var(--font-display)] text-navy text-2xl mt-10 mb-4">$1</h2>')
-    // H3
-    .replace(/^### (.+)$/gm, '<h3 class="font-[family-name:var(--font-display)] text-navy text-lg mt-6 mb-2">$1</h3>')
-    // Bold
+// Bold and links inside a line
+function renderInline(text: string): string {
+  return text
     .replace(/\*\*(.+?)\*\*/g, '<strong class="text-ink font-semibold">$1</strong>')
-    // Inline links
     .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" class="text-sage hover:text-sage-soft underline underline-offset-2 transition-colors">$1</a>')
-    // Unordered list items
-    .replace(/^- (.+)$/gm, '<li class="text-ink-soft text-sm leading-relaxed">$1</li>')
-    .replace(/(<li.*<\/li>\n?)+/gs, match => `<ul class="list-disc list-outside pl-5 mb-4 flex flex-col gap-1">${match}</ul>`)
-    // Paragraphs (non-empty lines not already wrapped)
-    .replace(/^(?!<|##|###|\s*$)(.+)$/gm, '<p class="text-ink-soft text-base leading-relaxed mb-4">$1</p>')
-    // Horizontal rules
-    .replace(/^---$/gm, '<hr class="border-cream-deep my-8">')
+}
+
+const TABLE_ROW = /^\|(.+)\|$/
+const TABLE_DIVIDER = /^[|\-:\s]+$/
+
+// Render markdown-ish content (headers, tables, lists, links, bold) line by line,
+// so a list or table only takes in its own consecutive lines and every other
+// non-empty line becomes its own paragraph, even one that starts with bold or a link.
+function renderContent(content: string): string {
+  const lines = content.trim().split('\n')
+  const out: string[] = []
+  let i = 0
+  while (i < lines.length) {
+    const line = lines[i]
+
+    // Tables: consecutive | rows. A divider row (|---|---|) after the first row makes it a header.
+    if (TABLE_ROW.test(line)) {
+      const rows: string[] = []
+      while (i < lines.length && TABLE_ROW.test(lines[i])) rows.push(lines[i++])
+      const cells = (row: string) => row.slice(1, -1).split('|').map(c => renderInline(c.trim()))
+      const hasHeader = rows.length > 1 && TABLE_DIVIDER.test(rows[1])
+      const head = hasHeader
+        ? `<thead><tr>${cells(rows[0]).map(c => `<th class="px-4 py-2 text-xs uppercase tracking-wide text-mist font-medium border border-cream-deep bg-cream text-left">${c}</th>`).join('')}</tr></thead>`
+        : ''
+      const body = rows
+        .slice(hasHeader ? 2 : 0)
+        .filter(row => !TABLE_DIVIDER.test(row))
+        .map(row => `<tr>${cells(row).map(c => `<td class="px-4 py-2 text-sm border border-cream-deep text-ink">${c}</td>`).join('')}</tr>`)
+        .join('\n')
+      out.push(`<div class="overflow-x-auto mb-6"><table class="w-full border-collapse border border-cream-deep rounded-lg overflow-hidden">${head}<tbody>${body}</tbody></table></div>`)
+      continue
+    }
+
+    // Unordered lists: consecutive "- " lines
+    if (line.startsWith('- ')) {
+      const items: string[] = []
+      while (i < lines.length && lines[i].startsWith('- ')) {
+        items.push(`<li class="text-ink-soft text-sm leading-relaxed">${renderInline(lines[i++].slice(2))}</li>`)
+      }
+      out.push(`<ul class="list-disc list-outside pl-5 mb-4 flex flex-col gap-1">${items.join('\n')}</ul>`)
+      continue
+    }
+
+    i++
+    if (line.trim() === '') continue
+    if (line.startsWith('## ')) {
+      out.push(`<h2 class="font-[family-name:var(--font-display)] text-navy text-2xl mt-10 mb-4">${renderInline(line.slice(3))}</h2>`)
+    } else if (line.startsWith('### ')) {
+      out.push(`<h3 class="font-[family-name:var(--font-display)] text-navy text-lg mt-6 mb-2">${renderInline(line.slice(4))}</h3>`)
+    } else if (line.trim() === '---') {
+      out.push('<hr class="border-cream-deep my-8">')
+    } else {
+      out.push(`<p class="text-ink-soft text-base leading-relaxed mb-4">${renderInline(line)}</p>`)
+    }
+  }
+  return out.join('\n')
 }
 
 export default async function BlogPostPage({ params }: Props) {
