@@ -25,6 +25,8 @@ export interface ServicePage {
   cta:           { headline: string; sub: string; button: string }
   /** Where the main buttons go. Defaults to /book; quote-only services use /quote. */
   ctaHref?:      string
+  /** Hero background photo (decorative, under the navy overlay). See ServiceLandingPage. */
+  heroImage?:    'living-warm' | 'bedroom-hotel' | 'bath-marble' | 'kitchen-white' | 'bedroom-tufted' | 'bath-white' | 'living-dog' | 'home-dusk'
   schema:        'Service' | 'LocalBusiness'
 }
 
@@ -42,7 +44,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { title: "Inside the oven and fridge, included", body: "Landlords open both. On your first Crisp clean, both are cleaned inside at no charge." },
       { title: "Done once the boxes are out", body: "Book it for after the movers leave. With the furniture gone, nothing is in the way of the baseboards, sills and floor edges." },
       { title: "Photos for the walkthrough", body: "Your cleaner emails a photo of every room when they finish. Save them, and you have a record of how you left the place." },
-      { title: "On your timeline", body: "Pick any day from tomorrow to eight days out and a 2-hour arrival window. You don't need to be there." },
+      { title: "On your timeline", body: "Pick any day in the next 30 days, starting tomorrow, and a 2-hour arrival window. You don't need to be there." },
     ],
     pricing: [
       { label: "Under 1,500 sq ft", price: "$220", note: "Oven and fridge insides included" },
@@ -58,6 +60,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Which areas do you cover?", a: "Salt Lake City and the valley around it: Sugar House, The Avenues, Millcreek, Holladay, Cottonwood Heights, Murray, Draper and more, at the same price everywhere." },
     ],
     cta: { headline: "Book the move-out clean and get back to packing.", sub: "A flat price by home size, the oven and fridge included, and photos of every room when it's done.", button: "See My Price →" },
+    heroImage: "living-warm",
     schema: "Service",
   },
   {
@@ -73,7 +76,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { title: "The whole reset", body: "Bathrooms, kitchen, floors and every surface guests touch, on the same written checklist every turnover, with beds made in the linens you leave out." },
       { title: "Your cost, set before checkout", body: "One flat price per turnover by home size, never by the hour." },
       { title: "A photo of every room", body: "Your cleaner emails a photo of every room when they finish, so you can check the place from wherever you are." },
-      { title: "Booked around your calendar", body: "Pick any day from tomorrow to eight days out, and the 2-hour arrival window that starts after checkout." },
+      { title: "Booked around your calendar", body: "Pick any day in the next 30 days, starting tomorrow, and the 2-hour arrival window that starts after checkout." },
     ],
     pricing: [
       { label: "Under 1,500 sq ft", price: "$220", note: "Per turnover" },
@@ -88,6 +91,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Can I set up recurring turnovers?", a: "Book each turnover on its own, so the timing follows your guest calendar instead of a fixed schedule." },
     ],
     cta: { headline: "Book your next turnover.", sub: "A flat price per turnover, a window that fits your calendar, and photos when it's done.", button: "Book a Turnover Clean →" },
+    heroImage: "bedroom-hotel",
     schema: "Service",
   },
   {
@@ -118,6 +122,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "What should I do to prepare?", a: "Clear personal clutter off counters and floors so your cleaner can reach the surfaces. Leave the rest to us." },
     ],
     cta: { headline: "Start with the deep clean.", sub: "Every new home starts here. See your exact price before you book.", button: "Book My Deep Clean →" },
+    heroImage: "bath-marble",
     schema: "Service",
   },
   {
@@ -147,22 +152,23 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Are your cleaners employees or contractors?", a: "Independent local cleaners, paid a flat rate for every job, well above the local average. Each one is background-checked and insured, and works through the same written checklist." },
     ],
     cta: { headline: "Come home to a crisp house.", sub: "A flat price by home size, background-checked cleaners, and a photo report after every visit.", button: "See My Price →" },
+    heroImage: "kitchen-white",
     schema: "LocalBusiness",
   },
   {
     slug:           "apartment-cleaning",
-    seoTitle:       "Apartment Cleaning Service Salt Lake City | Crisp Home Co.",
-    seoDescription: "Apartment cleaning in Salt Lake City: a $220 first deep clean for homes under 1,500 sq ft, then $145 to $160 a visit. Book online, no walkthrough.",
+    seoTitle:       "Apartment & Condo Cleaning Salt Lake City | Crisp Home Co.",
+    seoDescription: "Apartment and condo cleaning in Salt Lake City: a $220 first deep clean for homes under 1,500 sq ft, then $145 to $160 a visit. Book online, no walkthrough.",
     hero: {
       headline:    "A one-bedroom gets the same checklist as a five-bedroom.",
-      subheadline: "Under 1,500 square feet: $220 for the first deep clean, then $160 every two weeks or $145 weekly. Never by the hour.",
+      subheadline: "Most apartments and condos are under 1,500 square feet: $220 for the first deep clean, then $160 every two weeks or $145 weekly. Never by the hour.",
     },
     badge: "From $145 a visit",
     features: [
-      { title: "Priced for apartments", body: "Studios and one- and two-bedrooms under 1,500 sq ft are in our smallest band, the lowest flat price on the rate card." },
-      { title: "Moving out?", body: "A move-out clean is a full deep clean with the inside of the oven and fridge included on your first clean, and a photo of every room by email." },
+      { title: "Priced for apartments and condos", body: "Studios and one- and two-bedrooms under 1,500 sq ft are in our smallest band, the lowest flat price on the rate card." },
+      { title: "Building access, in your notes", body: "Gate code, buzzer, elevator or parking instructions go in your booking notes, straight to your cleaner." },
+      { title: "Moving, buying or selling?", body: "A one-time deep clean before listing photos or after the movers leave, with the inside of the oven and fridge free on your first clean, and a photo of every room by email." },
       { title: "Recurring or one-time", body: "A plan every week or two keeps it there. A one-time deep clean resets it whenever you need it." },
-      { title: "Building access, in your notes", body: "Put the gate code, buzzer or parking instructions in your booking notes. They go straight to your cleaner." },
     ],
     pricing: [
       { label: "Studio / 1 bed (under 1,500 sq ft) — One-time", price: "$220" },
@@ -171,42 +177,14 @@ export const SERVICE_PAGES: ServicePage[] = [
       { label: "2 bed (1,500–2,500 sq ft) — Bi-weekly", price: "$200/visit" },
     ],
     faq: [
-      { q: "Do you clean apartments in high-rises?", a: "Yes, as long as your cleaner can get in. Put building access and parking instructions in your booking notes." },
-      { q: "Can I book a move-out clean for my apartment?", a: "Yes. It's a full deep clean, and on your first Crisp clean the inside of the oven and fridge is included." },
-      { q: "What if my apartment has a loft or an unusual layout?", a: "Pick the square footage band that matches your total space. Not sure? Email hello@crisphomeco.com and we'll tell you which one." },
-      { q: "Which neighborhoods do you cover?", a: "Downtown, Sugar House, The Avenues, Liberty Wells, Capitol Hill and across the valley." },
+      { q: "Do you clean apartments and condos in high-rises?", a: "Yes, as long as your cleaner can get in. Put building access and parking instructions in your booking notes." },
+      { q: "Can I book a move-out clean, or a clean before I sell?", a: "Yes. It's a full deep clean: baseboards, sills, vents and the kitchen and baths, with the inside of the oven and fridge included on your first Crisp clean." },
+      { q: "Do you clean balconies?", a: "Balconies and other outdoor spaces aren't part of the standard clean." },
+      { q: "What if my place has a loft or an unusual layout?", a: "Pick the square footage band that matches your total space. Not sure? Email hello@crisphomeco.com and we'll tell you which one." },
+      { q: "Which neighborhoods do you cover?", a: "Downtown, Sugar House, The Avenues, Liberty Wells, Capitol Hill, Millcreek and across the valley, at the same price everywhere." },
     ],
-    cta: { headline: "See your apartment's price in two minutes.", sub: "A flat price by size, a deep clean first, and photos of every room when it's done.", button: "Book My Apartment Clean →" },
-    schema: "Service",
-  },
-  {
-    slug:           "recurring-cleaning",
-    seoTitle:       "Recurring Home Cleaning Service Salt Lake City | Crisp Home Co.",
-    seoDescription: "Weekly and bi-weekly house cleaning in Salt Lake City from $145 a visit, with your price locked for 12 months and a photo report after every clean.",
-    hero: {
-      headline:    "Thursday comes, and the house just gets cleaned.",
-      subheadline: "A Crisp Membership puts your clean on the calendar every week or two, with your price locked for 12 months and the same cleaner whenever possible.",
-    },
-    badge: "Recommended plan: bi-weekly",
-    features: [
-      { title: "Already on the calendar", body: "No more cleaning the night before company comes. Your clean is booked on a schedule you set once." },
-      { title: "A lower rate per visit", body: "Recurring visits cost less than the first clean: a maintained home takes less time, and the plan rate reflects it." },
-      { title: "How you're charged", body: "Your first visit, the deep clean, is charged when you book, and your card is saved. Every visit after that is charged once it's done. No invoices to pay." },
-      { title: "It starts with a deep clean", body: "Your first visit is a full deep clean at the one-time rate. After that, each visit follows the regular checklist plus one rotating detail task." },
-    ],
-    pricing: [
-      { label: "Weekly (under 1,500 sq ft)", price: "$145/visit", note: "Best value" },
-      { label: "Bi-weekly (under 1,500 sq ft)", price: "$160/visit", note: "Recommended" },
-      { label: "Weekly (1,500–2,500 sq ft)", price: "$180/visit" },
-      { label: "Bi-weekly (1,500–2,500 sq ft)", price: "$200/visit" },
-    ],
-    faq: [
-      { q: "Can I pause or cancel my plan?", a: "Yes, anytime. There's no contract." },
-      { q: "What if I need to skip a visit?", a: "Tell us and we skip it. A little notice helps us plan the week." },
-      { q: "Do I get the same cleaner every time?", a: "Whenever possible, yes. That's part of the membership: someone who learns your home and how you like it." },
-      { q: "How does billing work?", a: "Your first visit, the deep clean, is charged when you book. After that, your card is charged after each completed visit at your plan rate." },
-    ],
-    cta: { headline: "Set it once.", sub: "Your first visit is a deep clean. After that, the house gets cleaned on your schedule at a price locked for 12 months.", button: "Choose My Plan →" },
+    cta: { headline: "Your price, before anyone buzzes up.", sub: "A flat price by size, a deep clean first, and photos of every room when it's done.", button: "Book My Clean →" },
+    heroImage: "bedroom-tufted",
     schema: "Service",
   },
   {
@@ -215,7 +193,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     seoDescription: "Need a house cleaner fast in Salt Lake City? Book online for any day from tomorrow at a flat price by home size, or call or text to ask about today.",
     hero: {
       headline:    "People coming tomorrow? Book tonight.",
-      subheadline: "Online, the calendar starts tomorrow and runs eight days out. For today, call or text and you'll get a straight answer.",
+      subheadline: "Online, the calendar starts tomorrow and runs 30 days out. For today, call or text and you'll get a straight answer.",
     },
     badge: "Book for tomorrow",
     features: [
@@ -237,6 +215,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Which areas do you cover?", a: "All of Salt Lake City and the valley around it, including Sugar House, The Avenues, Millcreek, Murray and more." },
     ],
     cta: { headline: "Tomorrow is on the calendar.", sub: "A flat price by home size, a 2-hour window you choose, and photos of every room when it's done.", button: "Pick My Day →" },
+    heroImage: "bath-white",
     schema: "Service",
   },
   {
@@ -268,6 +247,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     cta: { headline: "Tell us about the project.", sub: "Send the home size and what was done, and we'll come back with an exact price.", button: "Request a Quote →" },
     ctaHref: "/quote",
+    heroImage: "home-dusk",
     schema: "Service",
   },
   {
@@ -298,35 +278,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "What about pets?", a: "Tell us about your pets when you book (pets are $15 a visit). If you want pet-safe products used, leave them out and your cleaner will use them." },
     ],
     cta: { headline: "Leave the products. We'll do the rest.", sub: "A flat price by home size, your products, and the same written checklist.", button: "Book an Eco-Friendly Clean →" },
-    schema: "Service",
-  },
-  {
-    slug:           "condo-cleaning",
-    seoTitle:       "Condo Cleaning Service Salt Lake City | Crisp Home Co.",
-    seoDescription: "Condo cleaning in Salt Lake City: most condos are under 1,500 sq ft, so $220 for the first deep clean, then $145 to $160 a visit. Book online, no walkthrough.",
-    hero: {
-      headline:    "Leave the buzzer code. Come back to a clean condo.",
-      subheadline: "Most condos are under 1,500 square feet: $220 for the first deep clean, then $160 every two weeks or $145 weekly.",
-    },
-    features: [
-      { title: "Priced for condos", body: "Under 1,500 sq ft is our smallest band, with recurring visits from $145." },
-      { title: "Building access in your notes", body: "Gate, buzzer, elevator and parking instructions go in your booking notes, straight to your cleaner." },
-      { title: "Buying or selling?", body: "A deep clean before listing photos or after the movers leave, with the inside of the oven and fridge free on your first clean." },
-      { title: "Downtown to Millcreek", body: "Condos across the city, from downtown and Liberty Wells to The Avenues and Millcreek." },
-    ],
-    pricing: [
-      { label: "Under 1,500 sq ft — One-time", price: "$220" },
-      { label: "Under 1,500 sq ft — Bi-weekly", price: "$160/visit" },
-      { label: "Under 1,500 sq ft — Weekly", price: "$145/visit" },
-      { label: "1,500–2,500 sq ft — Bi-weekly", price: "$200/visit" },
-    ],
-    faq: [
-      { q: "How do you handle parking at condo buildings?", a: "Put parking instructions in your booking notes: a visitor spot, street parking or a temporary pass." },
-      { q: "Can you clean my condo before I sell it?", a: "Yes. A one-time deep clean before listing photos covers baseboards, sills, vents and the kitchen and baths." },
-      { q: "Do you clean balconies?", a: "Balconies and other outdoor spaces aren't part of the standard clean." },
-      { q: "What neighborhoods do you serve?", a: "All of Salt Lake City: downtown, Sugar House, Capitol Hill, Liberty Wells, The Avenues, East Bench and more." },
-    ],
-    cta: { headline: "Your condo price, before anyone buzzes up.", sub: "A flat price by size, a 2-hour arrival window, and photos of every room.", button: "Book My Condo Clean →" },
+    heroImage: "living-dog",
     schema: "Service",
   },
   {
@@ -357,36 +309,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "What if the last owners left a real mess?", a: "Choose the heavy or extra dirty option (+20%) for a home that hasn't had a professional clean in 3 months or more." },
     ],
     cta: { headline: "Clean first. Unpack after.", sub: "Book your move-in clean before the boxes arrive, anywhere in the Salt Lake valley.", button: "Book My Move-In Clean →" },
+    heroImage: "home-dusk",
     schema: "Service",
-  },
-  {
-    slug:           "house-cleaning-near-me",
-    seoTitle:       "House Cleaning Near Me — Salt Lake City | Crisp Home Co.",
-    seoDescription: "House cleaning near you in Salt Lake City and across the valley, at the same flat price by home size everywhere. See your exact price online in two minutes.",
-    hero: {
-      headline:    "Same price in Sugar House as in Draper.",
-      subheadline: "Salt Lake City and the valley around it, priced by home size, never by distance. Your exact price is online before you book.",
-    },
-    features: [
-      { title: "Made for Salt Lake homes", body: "Hard water on the shower glass, inversion dust on the shelves, grit at the door in ski season: the checklist is built around them." },
-      { title: "Every neighborhood, one rate card", body: "Sugar House, The Avenues, Liberty Wells, Millcreek, East Bench, Capitol Hill, Murray, Holladay, Cottonwood Heights and more." },
-      { title: "No travel fees", body: "Your price comes from your home size, not your address. Draper pays what Sugar House pays." },
-      { title: "Your day, your window", body: "Pick any day from tomorrow to eight days out, and a 2-hour arrival window that fits it." },
-    ],
-    pricing: [
-      { label: "Under 1,500 sq ft — One-time", price: "$220" },
-      { label: "Under 1,500 sq ft — Bi-weekly", price: "$160/visit" },
-      { label: "1,500–2,500 sq ft — One-time", price: "$300" },
-      { label: "1,500–2,500 sq ft — Bi-weekly", price: "$200/visit" },
-    ],
-    faq: [
-      { q: "What areas do you serve?", a: "All of Salt Lake City, plus Sugar House, The Avenues, Liberty Wells, Millcreek, Holladay, East Bench, Capitol Hill, Cottonwood Heights, Murray, Taylorsville, Draper, West Jordan, Sandy and South Salt Lake." },
-      { q: "Is there a travel fee?", a: "No. The price is set by home size, anywhere in the valley." },
-      { q: "How do I know if you serve my address?", a: "Check the list above. If your street is outside it, call or text (385) 237-5485 and ask before you book." },
-      { q: "How soon can you come?", a: "Online, you can book any day from tomorrow to eight days out." },
-    ],
-    cta: { headline: "Your neighborhood. The same flat price.", sub: "See your price and book online in two minutes.", button: "See My Price →" },
-    schema: "LocalBusiness",
   },
   {
     slug:           "office-cleaning",
@@ -416,6 +340,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Do you bring your own supplies?", a: "Yes. Your cleaner brings the supplies and equipment. Just leave the space accessible." },
     ],
     cta: { headline: "Book the office clean for Friday afternoon.", sub: "A flat price by size, the same checklist every visit, and a photo report when it's done.", button: "Book Office Cleaning →" },
+    heroImage: "kitchen-white",
     schema: "Service",
   },
   {
@@ -431,7 +356,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { title: "Pay once", body: "One charge when you book. No recurring billing and nothing to cancel." },
       { title: "It's a full deep clean", body: "Baseboards by hand, door frames, sills, vents and fans, plus the inside of the oven and fridge free on your first clean." },
       { title: "For the weeks that need it", body: "Before family arrives, after the party, before listing photos, or when the week got away from you." },
-      { title: "From tomorrow on", body: "Pick any day from tomorrow to eight days out, in a 2-hour arrival window you choose." },
+      { title: "From tomorrow on", body: "Pick any day in the next 30 days, starting tomorrow, in a 2-hour arrival window you choose." },
     ],
     pricing: [
       { label: "Under 1,500 sq ft", price: "$220" },
@@ -442,10 +367,11 @@ export const SERVICE_PAGES: ServicePage[] = [
     faq: [
       { q: "Will I be pressured to sign up for a plan?", a: "No. A one-time clean stands on its own. If you want a plan later, you can add one." },
       { q: "Is a one-time clean as thorough as a recurring clean?", a: "More, because it's a deep clean: baseboards, door frames, sills, vents and the buildup in the kitchen and baths, plus the inside of the oven and fridge on a first clean." },
-      { q: "How far ahead do I need to book?", a: "Online, any day from tomorrow to eight days out. For a date further ahead, call or text." },
+      { q: "How far ahead do I need to book?", a: "Online, any day in the next 30 days, starting tomorrow. For a date further ahead, call or text." },
       { q: "Can I add extras?", a: "Yes: interior windows ($8 each) and laundry ($25 a load) at checkout. The inside of the oven and fridge is free on your first clean." },
     ],
     cta: { headline: "Book your one-time clean.", sub: "No commitment. A flat price by home size, and a photo of every room when it's done.", button: "See My Price →" },
+    heroImage: "living-warm",
     schema: "Service",
   },
   {
@@ -476,6 +402,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Can I switch to weekly or monthly later?", a: "Yes, anytime. Contact us and we change it." },
     ],
     cta: { headline: "Start your bi-weekly plan.", sub: "Your first visit is a deep clean. After that, the house resets every two weeks at a price locked for 12 months.", button: "Start Bi-Weekly Plan →" },
+    heroImage: "bath-white",
     schema: "Service",
   },
   {
@@ -506,6 +433,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "How does billing work?", a: "Your first visit, the deep clean, is charged when you book. After that, your card is charged after each completed visit at the weekly rate." },
     ],
     cta: { headline: "Start weekly, and take cleaning off your list.", sub: "The lowest rate per visit, a price locked for 12 months, and a photo report every week.", button: "Start Weekly Plan →" },
+    heroImage: "living-dog",
     schema: "Service",
   },
 ]

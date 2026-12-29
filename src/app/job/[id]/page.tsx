@@ -5,6 +5,7 @@ import { verifyJobToken } from '@/lib/jobLink'
 import { SIZE_BANDS, FREQUENCIES, WINDOW_LABELS } from '@/lib/pricing'
 import { CRISP_STANDARD } from '@config/content/home'
 import JobTools from './JobTools'
+import { hasEarlierPaidBooking } from '@/lib/firstClean'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Your job', robots: { index: false, follow: false } }
@@ -27,8 +28,8 @@ export default async function JobPage({ params, searchParams }: Props) {
   const db = getSupabaseAdmin()
   const { data: b } = await db
     .from('bookings')
-    .select(`id, status, scheduled_date, arrival_window, size_band, frequency,
-      addresses ( street, notes ), customers ( name ),
+    .select(`id, status, scheduled_date, arrival_window, size_band, frequency, created_at,
+      addresses ( street, notes ), customers ( name, email ),
       booking_modifiers ( modifier_key, quantity ),
       booking_photos ( id )`)
     .eq('id', id)
@@ -38,12 +39,21 @@ export default async function JobPage({ params, searchParams }: Props) {
   const addr   = b.addresses as unknown as { street: string; notes: string | null } | null
   const street = addr?.street ?? ''
   const notes  = addr?.notes ?? null
-  const first  = ((b.customers as unknown as { name: string } | null)?.name ?? '').split(' ')[0]
+  const cust   = b.customers as unknown as { name: string; email: string } | null
+  const first  = (cust?.name ?? '').split(' ')[0]
   const mods   = (b.booking_modifiers ?? []) as Array<{ modifier_key: string; quantity: number }>
   const baths  = mods.find(m => m.modifier_key === 'bathrooms')?.quantity
   const extras = mods
     .filter(m => m.modifier_key !== 'bathrooms')
     .map(m => `${EXTRA_LABELS[m.modifier_key] ?? m.modifier_key}${m.quantity > 1 ? ` ×${m.quantity}` : ''}`)
+  // Every first clean includes the inside of the oven and fridge, ticked or not.
+  // Make sure the cleaner sees it.
+  const isFirstClean = !(await hasEarlierPaidBooking(cust?.email ?? '', b.created_at as string))
+  if (isFirstClean) {
+    for (const key of ['oven', 'fridge'] as const) {
+      if (!mods.some(m => m.modifier_key === key)) extras.push(`${EXTRA_LABELS[key]} (free on the first clean)`)
+    }
+  }
   const photoCount = (b.booking_photos ?? []).length
   const date = new Date(b.scheduled_date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
 

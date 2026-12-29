@@ -79,7 +79,7 @@ export default async function ReferralLandingPage({ params }: Props) {
                   </div>
                   <div>
                     <p className="text-white font-medium text-sm">Book from tomorrow</p>
-                    <p className="text-white/50 text-xs mt-0.5">Online in about two minutes, for any day from tomorrow to eight days out.</p>
+                    <p className="text-white/50 text-xs mt-0.5">Online in about two minutes, for any day in the next 30 days, starting tomorrow.</p>
                   </div>
                 </div>
               </div>

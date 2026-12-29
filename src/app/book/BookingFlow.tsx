@@ -294,6 +294,11 @@ export default function BookingFlow({ referralCode }: { referralCode?: string })
                 <p className="font-[family-name:var(--font-display)] text-white text-5xl font-light">
                   {fmt(paymentSession.amountToday)}
                 </p>
+                {!paymentSession.firstCleanOffer && (oven || fridge) && (
+                  <p className="text-white/60 text-xs mt-2 leading-relaxed">
+                    Welcome back. The free inside of the oven and fridge comes with a first clean, so they&apos;re ${siteConfig.services.addonPricing.oven} each on this booking.
+                  </p>
+                )}
               </div>
 
               {paymentSession.isRecurring && paymentSession.recurringAmount && (
@@ -974,7 +979,9 @@ function QuantityRow({
 // STEP 4 — Schedule
 // ─────────────────────────────────────────────────────────────────────────────
 
-const UPCOMING_DATES = getUpcomingDates(8)
+// Tomorrow through 30 days out: long enough to book a move-out or a guest visit
+// weeks ahead. The strip scrolls sideways.
+const UPCOMING_DATES = getUpcomingDates(30)
 
 function Step4Schedule({
   date, onDate,
@@ -989,7 +996,7 @@ function Step4Schedule({
         Pick a date
       </h2>
       <p className="text-ink-soft text-sm mb-6">
-        We&apos;ll arrive in your chosen 2-hour window.
+        Any day in the next 30 days, starting tomorrow. Swipe for later dates. We arrive in the 2-hour window you choose.
       </p>
 
       <div className="overflow-x-auto pb-1 -mx-1">

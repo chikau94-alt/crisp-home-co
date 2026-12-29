@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
         destination: "/blog/what-to-do-before-cleaners-come",
         permanent:   true,
       },
+      // Merged overlapping service pages (Dec 28, 2026).
+      { source: "/recurring-cleaning",     destination: "/biweekly-cleaning",  permanent: true },
+      { source: "/condo-cleaning",         destination: "/apartment-cleaning", permanent: true },
+      { source: "/house-cleaning-near-me", destination: "/",                   permanent: true },
     ];
   },
   images: {

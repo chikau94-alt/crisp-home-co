@@ -8,6 +8,7 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { calculatePrice, fmt, type SizeBand, type Frequency, type AddOns } from '@/lib/pricing'
 import type { BookingPayload } from './booking'
 import { validatePromoCode } from './promo'
+import { hasEarlierPaidBooking } from '@/lib/firstClean'
 
 export interface PaymentSessionResult {
   clientSecret: string
@@ -18,6 +19,8 @@ export interface PaymentSessionResult {
   frequencyLabel: string | null
   discountPercent: number
   discountAmount: number
+  /** False for a returning customer: the free oven and fridge are for a first clean only. */
+  firstCleanOffer: boolean
 }
 
 export async function createPaymentSession(
@@ -36,7 +39,9 @@ export async function createPaymentSession(
 
   // ── Server-side price recalculation (never trust the browser) ────────────────
   const addons: AddOns = { pets, heavyDirty, oven, fridge, windows, laundry, bathrooms: Math.min(Math.max(Math.floor(Number(bathrooms) || 1), 1), 12) }
-  const pricing        = calculatePrice(sizeBand as SizeBand, frequency as Frequency, addons)
+  // Inside oven and fridge are free on a customer's FIRST clean only.
+  const firstCleanOffer = !(await hasEarlierPaidBooking(email))
+  const pricing        = calculatePrice(sizeBand as SizeBand, frequency as Frequency, addons, { firstClean: firstCleanOffer })
 
   const isRecurring  = pricing.kind === 'recurring'
   const isMonthly    = pricing.kind === 'single' && pricing.isMonthly
@@ -155,6 +160,7 @@ export async function createPaymentSession(
     frequencyLabel:  freqLabel,
     discountPercent,
     discountAmount,
+    firstCleanOffer,
   }
 }
 

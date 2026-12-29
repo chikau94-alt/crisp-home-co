@@ -106,9 +106,14 @@ export type PriceBreakdown = SinglePriceBreakdown | RecurringPriceBreakdown
 export function calculatePrice(
   band: SizeBand,
   frequency: Frequency,
-  addons: AddOns
+  addons: AddOns,
+  opts: { firstClean?: boolean } = {}
 ): PriceBreakdown {
   const rates = RATE_CARD[band]
+  // The first-clean offer applies to a customer's first clean only. The browser
+  // can't know who is returning, so it always shows first-clean prices; the
+  // server passes firstClean: false for returning customers.
+  const firstClean = opts.firstClean ?? true
 
   // Step 5: à-la-carte totals. Free first-clean add-ons are excluded from the
   // first visit only; every later visit pays for whatever is selected.
@@ -117,8 +122,8 @@ export function calculatePrice(
   const qtyItems    = addons.windows * ADDON.windowPerUnit + addons.laundry * ADDON.laundryPerLoad
   const recurringAlacarte = ovenPrice + fridgePrice + qtyItems
   const firstAlacarte =
-    (freeOnFirstClean('oven')   ? 0 : ovenPrice) +
-    (freeOnFirstClean('fridge') ? 0 : fridgePrice) +
+    (firstClean && freeOnFirstClean('oven')   ? 0 : ovenPrice) +
+    (firstClean && freeOnFirstClean('fridge') ? 0 : fridgePrice) +
     qtyItems
 
   // Step 4: pets charge, and the bathroom surcharge (every visit)

@@ -34,7 +34,7 @@ The design can feel luxurious; the words never say it. Copy shows the certainty 
 - Never write luxury, premium, comfort, relax, peace of mind, pamper, spotless, sparkling, top-notch, high-quality or "the best". Prove it with specifics: the exact price, the 2-hour window they pick, the written checklist, the photo report, what happens if something is missed.
 - Write to "you". Open on a moment the right reader recognizes as theirs (the coffee table that needs dusting again by Wednesday, the walkthrough on Friday), not "busy homeowners".
 - Say what will happen, not what we try to do. No "we strive to", no hedges.
-- Only promises Crisp keeps today: no customer counts, no "most clients", no turnaround times or product standards we haven't set. Cleaners bring their own supplies. Online booking runs from tomorrow to eight days out (no same-day). Stay honest that Crisp is new.
+- Only promises Crisp keeps today: no customer counts, no "most clients", no turnaround times or product standards we haven't set. Cleaners bring their own supplies. Online booking runs from tomorrow through the next 30 days (no same-day). Stay honest that Crisp is new.
 
 ### Color Tokens
 

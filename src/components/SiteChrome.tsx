@@ -10,8 +10,7 @@ export function serviceName(seoTitle: string): string {
   return seoTitle.split(/ Salt Lake City| SLC| \| | — /)[0].trim()
 }
 
-// "Near me" is a search phrase, not a service; keep it out of navigation lists.
-export const NAV_SERVICES = SERVICE_PAGES.filter(s => s.slug !== 'house-cleaning-near-me')
+export const NAV_SERVICES = SERVICE_PAGES
 
 const NAV_LINKS = [
   { href: '/#pricing', label: 'Pricing' },

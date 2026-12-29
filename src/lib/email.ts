@@ -193,14 +193,13 @@ export async function sendBookingConfirmation(bookingId: string) {
 
       ${d.isRecurring ? `
       <p style="color:${C.inkSoft}; font-size:13px; line-height:1.6; background:${C.surface}; border-radius:6px; padding:12px 16px; margin-bottom:24px;">
-        Your card on file will be charged <strong style="color:${C.ink};">${d.recurringAmount ? fmt(d.recurringAmount) : ''} per ${d.recurringLabel}</strong> after each completed visit.
-        You'll receive an email receipt each time.
+        After this first deep clean, your saved card is charged <strong style="color:${C.ink};">${d.recurringAmount ? fmt(d.recurringAmount) : ''} per ${d.recurringLabel}</strong>, once each visit is done. No contract.
       </p>
       ` : ''}
 
       <p style="color:${C.inkSoft}; font-size:14px; line-height:1.7; margin-bottom:24px;">
-        We'll send you a reminder the day before your clean. If you have any questions or need to reschedule,
-        reply to this email or reach us at
+        When your cleaner finishes, a photo of every room lands in this inbox. Anything missed, tell us within
+        48 hours and we come back. Need to reschedule? Reply to this email or reach us at
         <a href="mailto:${BIZ.email}" style="color:${C.accent}; text-decoration:none;">${BIZ.email}</a>.
       </p>
     `,
@@ -264,7 +263,7 @@ export async function sendReminderEmail(bookingId: string) {
         Your clean is tomorrow, ${d.firstName}.
       </h1>
       <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 28px; line-height:1.6;">
-        Just a friendly heads-up — your ${BIZ.name} cleaner arrives tomorrow.
+        Your ${BIZ.name} cleaner arrives tomorrow in your ${d.arrivalLabel} window.
       </p>
 
       <table width="100%" cellpadding="0" cellspacing="0" style="background:${C.surface}; border-radius:8px; margin-bottom:28px;">
@@ -326,9 +325,9 @@ export async function sendReviewRequestEmail(bookingId: string) {
         How was your clean, ${d.firstName}?
       </h1>
       <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 24px; line-height:1.6;">
-        We hope your home is feeling crisp. It would mean the world to us if you took
-        60 seconds to leave a quick review — it helps other ${BIZ.city} homeowners
-        find us and helps us keep our standards high.
+        If the house looked the way the photo report showed, a 60-second Google review tells other
+        ${BIZ.city} homeowners exactly what to expect from a new company. It's the single biggest help
+        you can give us.
       </p>
 
       <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
@@ -358,7 +357,7 @@ export async function sendReviewRequestEmail(bookingId: string) {
       </table>
 
       <p style="color:${C.inkSoft}; font-size:14px; line-height:1.7; margin-bottom:8px;">
-        If anything wasn't perfect, please reply to this email directly — we'll make it right.
+        If anything wasn't right, reply here within 48 hours and we come back to re-clean it, free. Still not right? That clean is free.
       </p>
       <p style="color:${C.inkSoft}; font-size:14px; line-height:1.7;">
         Thank you for choosing ${BIZ.name}
@@ -468,16 +467,16 @@ export async function sendAbandonedBookingEmail(
         <tr>
           <td style="padding:20px 24px;">
             <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">
-              ✓ &nbsp;Flat-rate pricing — no hourly surprises
+              ✓ &nbsp;The same flat price you saw, never hourly
             </p>
             <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">
-              ✓ &nbsp;Same-week availability
+              ✓ &nbsp;Any day in the next 30 days, in a 2-hour window you pick
             </p>
             <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">
-              ✓ &nbsp;Vetted, insured local cleaners
+              ✓ &nbsp;Background-checked, insured cleaners and a photo of every room
             </p>
             <p style="margin:0; font-size:14px; color:${C.inkSoft}; line-height:1.6;">
-              ✓ &nbsp;Satisfaction guaranteed
+              ✓ &nbsp;Anything missed, re-cleaned free within 48 hours
             </p>
           </td>
         </tr>
@@ -571,21 +570,19 @@ export async function sendLeadConfirmationToCustomer(lead: LeadEmail) {
         Thanks, ${firstName} — we've got your request.
       </h1>
       <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 24px; line-height:1.6;">
-        A member of the ${BIZ.name} team will reach out shortly with your quote
-        and to answer any questions. We typically respond within a couple of hours
-        during business hours (9 AM–7 PM MT).
+        We'll reply with an exact price for your home and answer anything you asked.
       </p>
       <table width="100%" cellpadding="0" cellspacing="0"
              style="background:${C.surface}; border-radius:8px; margin-bottom:24px;">
         <tr><td style="padding:20px 24px;">
-          <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">✓ &nbsp;Flat-rate pricing — no hourly surprises</p>
-          <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">✓ &nbsp;Background-checked, insured local cleaners</p>
-          <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">✓ &nbsp;Same-week availability</p>
-          <p style="margin:0; font-size:14px; color:${C.inkSoft}; line-height:1.6;">✓ &nbsp;100% satisfaction guarantee</p>
+          <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">✓ &nbsp;A flat price by home size, never hourly</p>
+          <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">✓ &nbsp;Background-checked, insured cleaners</p>
+          <p style="margin:0 0 10px; font-size:14px; color:${C.inkSoft}; line-height:1.6;">✓ &nbsp;A photo of every room after every clean</p>
+          <p style="margin:0; font-size:14px; color:${C.inkSoft}; line-height:1.6;">✓ &nbsp;Anything missed, re-cleaned free within 48 hours</p>
         </td></tr>
       </table>
       <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 24px; line-height:1.6;">
-        Can't wait? You can see your exact price and book online right now:
+        Under 4,500 square feet? Your exact price is already online:
       </p>
       <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8px;">
         <tr><td align="center">
@@ -729,7 +726,7 @@ export async function sendPhotoReportEmail(bookingId: string) {
       </h1>
       <p style="color:${C.inkSoft}; font-size:15px; margin:0 0 24px; line-height:1.6;">
         Here is your photo report from ${esc(d.formattedDate)} at ${esc(d.address)}.
-        Your cleaner checked every room against the Crisp Standard before leaving.
+        Your cleaner checked every room against the Crisp Standard before leaving. The photo links work for 7 days, so save any you want to keep.
       </p>
       ${photos.length ? `<table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">${photoHtml}</table>` : ''}
       <table width="100%" cellpadding="0" cellspacing="0" style="background:${C.surface}; border-radius:8px; margin-bottom:24px;">

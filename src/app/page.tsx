@@ -176,8 +176,8 @@ function Price() {
               often, and the number you see is the number you pay.
             </p>
             <p className="text-white/70 leading-relaxed mt-4 max-w-lg">
-              Every new home starts with a deep clean at the one-time rate. Recurring visits then drop
-              to the lower rate and stay there.
+              Every new home starts with a deep clean at the one-time rate. Weekly and every-2-weeks
+              visits then drop to the lower rate and stay there; monthly visits stay at the one-time rate.
             </p>
           </div>
           <HeroPrice />
@@ -359,7 +359,7 @@ function FounderPromise() {
 /* How it works: a real sequence, so it is numbered */
 const STEPS = [
   { title: "Choose your home and schedule", body: "Your total updates as you go. Add pets, interior windows or laundry if you need them." },
-  { title: "Pick a day and a 2-hour window", body: "Any day from tomorrow to eight days out. Leave a key or a code, plus notes on how you like things; they go straight to your cleaner." },
+  { title: "Pick a day and a 2-hour window", body: "Any day in the next 30 days, starting tomorrow. Leave a key or a code, plus notes on how you like things; they go straight to your cleaner." },
   { title: "Walk in to a crisp home", body: "A vetted, insured cleaner works through the Crisp Standard and emails you a photo of every room. Anything missed, we come back for free." },
 ];
 
@@ -393,7 +393,8 @@ function ServicesAndAreas() {
         <div id="areas" className="scroll-mt-4">
           <h2 className={`${display} font-light text-navy text-4xl md:text-5xl tracking-[-0.01em]`}>Where we clean</h2>
           <p className="text-ink-soft text-lg mt-4 max-w-md">
-            Salt Lake City and the neighborhoods around it, from the Avenues down to Draper.
+            Salt Lake City and the neighborhoods around it, from the Avenues down to Draper, at the
+            same flat price in every one.
           </p>
           <ul className={`${display} mt-8 flex flex-wrap gap-x-5 gap-y-2 text-2xl md:text-[1.75rem] leading-snug text-navy`}>
             {NEIGHBORHOODS.map((n) => (

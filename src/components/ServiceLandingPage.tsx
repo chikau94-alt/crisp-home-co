@@ -5,6 +5,20 @@ import { siteConfig } from '@config/site.config'
 import { SiteHeader, SiteFooter, serviceName } from '@/components/SiteChrome'
 import { jsonLd, faqSchema, breadcrumbSchema, BUSINESS_ID } from '@/lib/seo'
 import kitchenWhite from '../../public/images/kitchen-white.jpg'
+import livingWarm from '../../public/images/living-warm.jpg'
+import bedroomHotel from '../../public/images/bedroom-hotel.jpg'
+import bathMarble from '../../public/images/bath-marble.jpg'
+import bedroomTufted from '../../public/images/bedroom-tufted.jpg'
+import bathWhite from '../../public/images/bath-white.jpg'
+import livingDog from '../../public/images/living-dog.jpg'
+import homeDusk from '../../public/images/home-dusk.jpg'
+
+// Licensed stock interiors used as atmosphere only, under a near-opaque overlay.
+const HERO_IMAGES = {
+  'living-warm': livingWarm, 'bedroom-hotel': bedroomHotel, 'bath-marble': bathMarble,
+  'kitchen-white': kitchenWhite, 'bedroom-tufted': bedroomTufted, 'bath-white': bathWhite,
+  'living-dog': livingDog, 'home-dusk': homeDusk,
+} as const
 
 const { business, copy } = siteConfig
 
@@ -47,7 +61,7 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
       <div className="relative px-6 py-16 md:py-24 overflow-hidden">
         {/* Decorative: sits under a near-opaque navy overlay, so empty alt. */}
         <Image
-          src={kitchenWhite}
+          src={HERO_IMAGES[page.heroImage ?? 'kitchen-white']}
           alt=""
           fill
           priority

@@ -134,7 +134,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     slug: 'murray',
     name: 'Murray',
     headline: 'Pick a 2-hour window. Your Murray home gets the full checklist.',
-    subheadline: 'Any day from tomorrow to eight days out. Your price is on the screen before you book.',
+    subheadline: 'Any day in the next 30 days, starting tomorrow. Your price is on the screen before you book.',
     description: 'Serving Murray and surrounding neighborhoods.',
     seoTitle: 'Murray Utah House Cleaning Service — Crisp Home Co.',
     seoDescription: 'House cleaning in Murray, UT at a flat price by home size. Book any day from tomorrow in a 2-hour arrival window. No hourly billing.',
@@ -216,7 +216,7 @@ export function getNeighborhood(slug: string): Neighborhood | undefined {
 export const AREA_PAGE_COPY = {
   steps: [
     { title: 'See your price now', body: 'Pick your home size and how often, and your exact price is on the screen. No callback, no estimate.' },
-    { title: 'Choose your day',    body: 'Any day from tomorrow to eight days out, in a 2-hour arrival window you pick.' },
+    { title: 'Choose your day',    body: 'Any day in the next 30 days, starting tomorrow, in a 2-hour arrival window you pick.' },
     { title: 'Get the photos',     body: 'A vetted, insured cleaner works through the Crisp Standard in your {area} home, and a photo of every room lands in your inbox when it\'s done.' },
   ],
   offerSub:      'On every first clean for {area} homes, on top of the full deep clean.',
