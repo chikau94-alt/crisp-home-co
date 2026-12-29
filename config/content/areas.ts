@@ -104,10 +104,10 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     slug: 'yalecrest',
     name: 'Yalecrest',
     headline: 'Your Yalecrest Tudor, cleaned to a written list.',
-    subheadline: 'Non-abrasive cleaners on vintage tile and fixtures. Anything missed, tell us within 48 hours and we come back.',
+    subheadline: 'A first deep clean that details the sills and trim, and a free re-clean if you tell us within 48 hours that anything was missed.',
     description: 'Serving Yalecrest and Harvard-Yale neighborhood.',
     seoTitle: 'Yalecrest House Cleaning Salt Lake City — Crisp Home Co.',
-    seoDescription: 'House cleaning in Yalecrest, Salt Lake City, with non-abrasive cleaners on original tile. Flat price by size and a free re-clean if anything is missed.',
+    seoDescription: 'House cleaning in Yalecrest, Salt Lake City: a flat price by size, a first deep clean that details sills and trim, and a free re-clean if anything is missed.',
     testimonials: [],
   },
   {

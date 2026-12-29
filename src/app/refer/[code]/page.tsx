@@ -41,7 +41,9 @@ export default async function ReferralLandingPage({ params }: Props) {
 
           <p className="text-sage text-sm uppercase tracking-widest mb-3">You&apos;re invited</p>
           <h1 className="font-[family-name:var(--font-display)] text-white text-4xl md:text-5xl leading-tight mb-4">
-            {firstName} sent you ${REF.giveAmount} off your first clean.
+            {alreadyUsed
+              ? `${firstName} invited you to ${BIZ.name}`
+              : `${firstName} sent you $${REF.giveAmount} off your first clean.`}
           </h1>
           <p className="text-white/60 text-base leading-relaxed mb-8">
             {alreadyUsed

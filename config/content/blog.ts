@@ -548,7 +548,7 @@ See the full deep clean checklist on our [deep cleaning](/deep-cleaning) page.
     publishedAt: '2026-05-25',
     updatedAt:   '2026-12-22',
     content: `
-## Checkout at 11, Check-In at 4
+## Between One Guest and the Next
 
 Your guests notice the hair in the shower, the ring in the toilet and the smudge on the mirror, and they mention it in the review. A full turnover clean between every stay is the simplest protection your listing has.
 
@@ -566,7 +566,7 @@ A proper turnover clean is a full reset — treating the space as if it hasn't b
 - Counters, backsplash and stovetop degreased
 - Sink scrubbed and faucet polished
 - Outside of the fridge, oven, dishwasher and microwave wiped, inside of the microwave cleaned
-- Inside of the oven and fridge free on your first clean, then $30 each
+- Inside of the oven and fridge free on your first clean
 
 **Bathrooms**
 - Toilets cleaned and disinfected, base included
@@ -590,7 +590,7 @@ Airbnb turnover cleans are priced at our one-time rate — because each turnover
 ## What You Get With Crisp Home Co.
 
 - **A flat price per turnover**, set by home size before you book
-- **Any day from tomorrow to eight days out**, in a 2-hour arrival window that fits between checkout and check-in
+- **Any day from tomorrow to eight days out**, in a 2-hour arrival window that starts after checkout
 - **The same written checklist** every turnover
 - **A photo of every room** by email when the clean is done
 
@@ -764,7 +764,7 @@ If you want a specific date, book a week or two ahead. Here's everything a [deep
     slug:        'avenues-slc-home-cleaning',
     title:       'Home Cleaning in The Avenues, Salt Lake City',
     seoTitle:    'Home Cleaning in The Avenues SLC | Crisp Home Co.',
-    description: 'Home cleaning in The Avenues, Salt Lake City: flat prices by home size, a written checklist for older homes, and the inside of your oven and fridge free on your first clean.',
+    description: 'Home cleaning in The Avenues, Salt Lake City: flat prices by home size, a first deep clean that wipes the trim by hand, and the oven and fridge insides free on your first clean.',
     category:    'Neighborhoods',
     readTime:    3,
     publishedAt: '2026-06-10',
@@ -1084,7 +1084,7 @@ These are estimates for a single cleaner. If we send a team of two, times roughl
 
 ## What makes a clean take longer
 
-**It's a first clean (deep clean).** Every new client starts with a deep clean, which covers areas that maintenance cleans skip — inside appliances, baseboards, window sills, grout scrubbing. Plan for the longer end of the range.
+**It's a first clean (deep clean).** Every new client starts with a deep clean, which covers what maintenance cleans skip: baseboards by hand, door frames, window sills, vents, blinds and fans, and built-up grime in the kitchen and baths, plus the inside of the oven and fridge. Plan for the longer end of the range.
 
 **The home hasn't been professionally cleaned in a while.** If it's been 3+ months since the last professional clean, buildup in bathrooms and kitchens adds time. This is what our "heavy/extra dirty" add-on covers.
 

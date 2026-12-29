@@ -49,6 +49,17 @@ function getUpcomingDates(count = 8): Date[] {
   return out
 }
 
+/**
+ * The calendar day the customer picked, as YYYY-MM-DD in their own time zone.
+ * Not toISOString(): that converts to UTC, so a booking made after 5 PM in
+ * Salt Lake City was saved for the day after the one picked.
+ */
+function localDateString(d: Date): string {
+  const mm = String(d.getMonth() + 1).padStart(2, '0')
+  const dd = String(d.getDate()).padStart(2, '0')
+  return `${d.getFullYear()}-${mm}-${dd}`
+}
+
 function dateParts(d: Date) {
   return {
     weekday: d.toLocaleDateString('en-US', { weekday: 'short' }),
@@ -160,7 +171,7 @@ export default function BookingFlow({ referralCode }: { referralCode?: string })
         const session = await createPaymentSession({
           name, email, phone, address, neighborhood, notes: bookingNotes,
           sizeBand: size, frequency, pets, heavyDirty,
-          scheduledDate: date.toISOString().split('T')[0],
+          scheduledDate: localDateString(date),
           arrivalWindow: arrival ?? '',
           oven, fridge, windows, laundry, bathrooms,
           promoCode: promoApplied,

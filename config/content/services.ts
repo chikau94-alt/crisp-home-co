@@ -35,13 +35,13 @@ export const SERVICE_PAGES: ServicePage[] = [
     seoDescription: "Move-out cleaning in Salt Lake City at a flat price by home size, inside of the oven and fridge included. See your exact price online and book in minutes.",
     hero: {
       headline:    "The truck is packed. The walkthrough is Friday.",
-      subheadline: "Book the move-out clean in two minutes: a flat price by home size, the inside of the oven and fridge included, and a photo of every room you can send your landlord.",
+      subheadline: "Book the move-out clean in two minutes: a flat price by home size, the inside of the oven and fridge included, and a photo of every room by email to save for your landlord.",
     },
     badge: "Inside oven and fridge included",
     features: [
       { title: "Inside the oven and fridge, included", body: "Landlords open both. On your first Crisp clean, both are cleaned inside at no charge." },
       { title: "Done once the boxes are out", body: "Book it for after the movers leave. With the furniture gone, nothing is in the way of the baseboards, sills and floor edges." },
-      { title: "Photos for the walkthrough", body: "Your cleaner emails a photo of every room when they finish. If your landlord asks how you left the place, you have it." },
+      { title: "Photos for the walkthrough", body: "Your cleaner emails a photo of every room when they finish. Save them, and you have a record of how you left the place." },
       { title: "On your timeline", body: "Pick any day from tomorrow to eight days out and a 2-hour arrival window. You don't need to be there." },
     ],
     pricing: [
@@ -55,7 +55,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Do you clean before or after I move out?", a: "After. With the furniture gone, nothing blocks the baseboards, sills and floors." },
       { q: "Are the insides of cabinets included?", a: "No. Inside cabinets and drawers aren't part of the clean, so wipe them out as you empty them." },
       { q: "What if my landlord finds something we missed?", a: "Tell us within 48 hours and we come back and re-clean it at no charge. If it's still not right, that clean is free." },
-      { q: "Do you serve the whole valley?", a: "Yes: Salt Lake City, Sugar House, The Avenues, Millcreek, Holladay, Cottonwood Heights, Murray, Draper and more. The price is the same everywhere." },
+      { q: "Which areas do you cover?", a: "Salt Lake City and the valley around it: Sugar House, The Avenues, Millcreek, Holladay, Cottonwood Heights, Murray, Draper and more, at the same price everywhere." },
     ],
     cta: { headline: "Book the move-out clean and get back to packing.", sub: "A flat price by home size, the oven and fridge included, and photos of every room when it's done.", button: "See My Price →" },
     schema: "Service",
@@ -65,15 +65,15 @@ export const SERVICE_PAGES: ServicePage[] = [
     seoTitle:       "Airbnb Cleaning Service Salt Lake City | Crisp Home Co.",
     seoDescription: "Airbnb turnover cleaning in Salt Lake City at a flat price per turnover by home size. Book each one online and get a photo report when it's done.",
     hero: {
-      headline:    "Checkout at 11. Check-in at 4.",
+      headline:    "Checkout at 11. The next guest is already booked.",
       subheadline: "A flat price per turnover by home size, a 2-hour arrival window you pick, and a photo of every room in your inbox when it's done.",
     },
     badge: "Flat rate per turnover",
     features: [
       { title: "The whole reset", body: "Bathrooms, kitchen, floors and every surface guests touch, on the same written checklist every turnover, with beds made in the linens you leave out." },
       { title: "Your cost, set before checkout", body: "One flat price per turnover by home size, never by the hour." },
-      { title: "Proof before your guest arrives", body: "Your cleaner emails a photo of every room when they finish, so you can check the place from wherever you are." },
-      { title: "Booked around your calendar", body: "Pick any day from tomorrow to eight days out, and the 2-hour arrival window that fits between checkout and check-in." },
+      { title: "A photo of every room", body: "Your cleaner emails a photo of every room when they finish, so you can check the place from wherever you are." },
+      { title: "Booked around your calendar", body: "Pick any day from tomorrow to eight days out, and the 2-hour arrival window that starts after checkout." },
     ],
     pricing: [
       { label: "Under 1,500 sq ft", price: "$220", note: "Per turnover" },
@@ -82,7 +82,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { label: "3,500–4,500 sq ft", price: "$480", note: "Per turnover" },
     ],
     faq: [
-      { q: "Can you clean between back-to-back guests?", a: "Yes, when you book ahead. Pick the arrival window that starts after checkout, and put your check-in time in the booking notes." },
+      { q: "Can you clean between back-to-back guests?", a: "Pick the first arrival window after checkout and put your check-in time in the booking notes. A turnover is a full clean and bigger homes take longer, so for a same-day check-in, call or text first and we'll tell you if the timing works." },
       { q: "Do you restock supplies?", a: "Leave the supplies on site and say what goes where in your booking notes; your cleaner restocks from what you leave." },
       { q: "How do I give you access?", a: "Put the lockbox or smart lock code in your booking notes. The notes go straight to your cleaner." },
       { q: "Can I set up recurring turnovers?", a: "Book each turnover on its own, so the timing follows your guest calendar instead of a fixed schedule." },
@@ -103,7 +103,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { title: "What it adds", body: "Baseboards wiped by hand, door frames and window sills detailed, vents, blinds and ceiling fans dusted, and behind and under reachable furniture." },
       { title: "Inside the oven and fridge, free", body: "Both are cleaned inside at no charge on your first clean. After that, they're $30 each whenever you want them." },
       { title: "Kitchen and bath buildup", body: "Built-up grime in the kitchen and bathrooms gets removed, not wiped over: shower, tub and tile scrubbed, fixtures polished." },
-      { title: "Where every plan starts", body: "Every new Crisp home starts with a deep clean at the one-time rate. Recurring visits then drop to the lower plan rate." },
+      { title: "Where every plan starts", body: "Every new Crisp home starts with a deep clean at the one-time rate. Weekly and bi-weekly visits then drop to the lower plan rate." },
     ],
     pricing: [
       { label: "Under 1,500 sq ft", price: "$220" },
@@ -132,7 +132,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { title: "Background-checked cleaners", body: "Every Crisp cleaner passes a background check, is insured, and does a paid trial clean before taking a job." },
       { title: "Flat rate, never hourly", body: "The price is set by home size before you book. It doesn't change with how long the clean takes." },
       { title: "Booked in two minutes", body: "No in-home estimate and no callback. Pick your size, a day and a 2-hour window, and you're done." },
-      { title: "Weekly, every two weeks, monthly or once", body: "Recurring plans are a Crisp Membership: your price locked for 12 months and the same cleaner whenever possible." },
+      { title: "Weekly, every two weeks, monthly or once", body: "Every plan starts with a deep clean at the one-time rate. Recurring plans are a Crisp Membership: your price locked for 12 months and the same cleaner whenever possible." },
     ],
     pricing: [
       { label: "Weekly (under 1,500 sq ft)", price: "$145/visit" },
@@ -160,7 +160,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     badge: "From $145 a visit",
     features: [
       { title: "Priced for apartments", body: "Studios and one- and two-bedrooms under 1,500 sq ft are in our smallest band, the lowest flat price on the rate card." },
-      { title: "Moving out?", body: "A move-out clean is a full deep clean with the inside of the oven and fridge included on your first clean, and a photo of every room to keep." },
+      { title: "Moving out?", body: "A move-out clean is a full deep clean with the inside of the oven and fridge included on your first clean, and a photo of every room by email." },
       { title: "Recurring or one-time", body: "A plan every week or two keeps it there. A one-time deep clean resets it whenever you need it." },
       { title: "Building access, in your notes", body: "Put the gate code, buzzer or parking instructions in your booking notes. They go straight to your cleaner." },
     ],
@@ -191,8 +191,8 @@ export const SERVICE_PAGES: ServicePage[] = [
     features: [
       { title: "Already on the calendar", body: "No more cleaning the night before company comes. Your clean is booked on a schedule you set once." },
       { title: "A lower rate per visit", body: "Recurring visits cost less than the first clean: a maintained home takes less time, and the plan rate reflects it." },
-      { title: "Charged after each visit", body: "Your card is saved when you book and charged after each completed visit. No invoices to pay." },
-      { title: "It starts with a deep clean", body: "Your first visit is a full deep clean at the one-time rate. Every visit after it keeps that standard." },
+      { title: "How you're charged", body: "Your first visit, the deep clean, is charged when you book, and your card is saved. Every visit after that is charged once it's done. No invoices to pay." },
+      { title: "It starts with a deep clean", body: "Your first visit is a full deep clean at the one-time rate. After that, each visit follows the regular checklist plus one rotating detail task." },
     ],
     pricing: [
       { label: "Weekly (under 1,500 sq ft)", price: "$145/visit", note: "Best value" },
@@ -204,7 +204,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Can I pause or cancel my plan?", a: "Yes, anytime. There's no contract." },
       { q: "What if I need to skip a visit?", a: "Tell us and we skip it. A little notice helps us plan the week." },
       { q: "Do I get the same cleaner every time?", a: "Whenever possible, yes. That's part of the membership: someone who learns your home and how you like it." },
-      { q: "How does billing work?", a: "Your card is charged after each completed visit at your plan rate. Nothing is prepaid." },
+      { q: "How does billing work?", a: "Your first visit, the deep clean, is charged when you book. After that, your card is charged after each completed visit at your plan rate." },
     ],
     cta: { headline: "Set it once.", sub: "Your first visit is a deep clean. After that, the house gets cleaned on your schedule at a price locked for 12 months.", button: "Choose My Plan →" },
     schema: "Service",
@@ -353,7 +353,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     faq: [
       { q: "When should I schedule the move-in clean?", a: "The day before your furniture arrives. An empty home is the easiest to clean thoroughly." },
       { q: "Is the inside of the oven and fridge included?", a: "Yes, at no charge on your first Crisp clean." },
-      { q: "Do you clean houses and apartments?", a: "Yes, any home in the Salt Lake valley up to 4,500 sq ft at a flat price. Larger homes get a custom quote." },
+      { q: "Do you clean houses and apartments?", a: "Yes, any home in our service area up to 4,500 sq ft at a flat price. Larger homes get a custom quote." },
       { q: "What if the last owners left a real mess?", a: "Choose the heavy or extra dirty option (+20%) for a home that hasn't had a professional clean in 3 months or more." },
     ],
     cta: { headline: "Clean first. Unpack after.", sub: "Book your move-in clean before the boxes arrive, anywhere in the Salt Lake valley.", button: "Book My Move-In Clean →" },
@@ -401,7 +401,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { title: "Made for small spaces", body: "Studios, small offices and practices laid out like a home: a few rooms, a bathroom, a kitchenette." },
       { title: "Daytime arrival windows", body: "Windows start at 8 AM, and the last one is 4 to 6 PM. A Friday afternoon clean means a clean office on Monday." },
       { title: "The same written checklist", body: "Bathroom, kitchenette, floors and surfaces on the same checklist every visit, with photos to show it was done." },
-      { title: "The same flat-rate pricing", body: "Residential rates apply to comparable spaces. No commercial markup." },
+      { title: "The same flat-rate pricing", body: "Residential rates apply to comparable spaces, starting with a deep clean at the one-time rate. No commercial markup." },
     ],
     pricing: [
       { label: "Under 1,500 sq ft — Weekly", price: "$145/visit" },
@@ -460,8 +460,8 @@ export const SERVICE_PAGES: ServicePage[] = [
     features: [
       { title: "Often enough, not too often", body: "Frequent enough that the bathrooms and floors never get away from you, spaced enough to keep the cost down." },
       { title: "Lower than the one-time rate", body: "Under 1,500 sq ft: $160 a visit instead of $220. A maintained home takes less time, and the price reflects it." },
-      { title: "It starts with a deep clean", body: "Your first visit covers everything at the one-time rate. Every visit after it keeps that standard." },
-      { title: "No contract", body: "Charged after each completed visit. Pause or cancel anytime." },
+      { title: "It starts with a deep clean", body: "Your first visit is a full deep clean at the one-time rate. After that, each visit follows the regular checklist plus one rotating detail task." },
+      { title: "No contract", body: "Your first deep clean is charged when you book; every visit after is charged once it's done. Pause or cancel anytime." },
     ],
     pricing: [
       { label: "Under 1,500 sq ft", price: "$160/visit", note: "Recommended" },
@@ -484,14 +484,14 @@ export const SERVICE_PAGES: ServicePage[] = [
     seoDescription: "Weekly house cleaning in Salt Lake City from $145 a visit, the lowest rate per visit. Your price locked for 12 months and a photo report every week.",
     hero: {
       headline:    "You didn't clean this week. The house doesn't show it.",
-      subheadline: "Weekly is the lowest rate per visit, $145 to $290 by size, for homes with kids, pets or a full calendar.",
+      subheadline: "Weekly is the lowest rate per visit, $145 to $290 by size after a first deep clean at the one-time rate. Made for homes with kids, pets or a full calendar.",
     },
     badge: "Best value per visit",
     features: [
       { title: "The lowest rate per visit", body: "Under 1,500 sq ft is $145 a visit, the lowest price on the rate card." },
       { title: "Company-ready, every week", body: "No more scramble before guests. The house gets the full checklist every seven days." },
       { title: "The same cleaner whenever possible", body: "Your Crisp Membership keeps the same cleaner whenever possible, someone who learns your home and how you like it." },
-      { title: "No contract", body: "Charged after each completed visit. Change the frequency or pause anytime." },
+      { title: "No contract", body: "Your first deep clean is charged when you book; every visit after is charged once it's done. Change the frequency or pause anytime." },
     ],
     pricing: [
       { label: "Under 1,500 sq ft", price: "$145/visit", note: "Best value" },
@@ -503,7 +503,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Is weekly cleaning worth it?", a: "If you have kids, pets or a full calendar, usually yes: it costs less per visit than bi-weekly, and the house never gets far behind." },
       { q: "What's included in a weekly visit?", a: "The full Crisp Standard every time: bathrooms, kitchen, dusting, floors and trash. Not a lighter visit." },
       { q: "Do I get the same cleaner every week?", a: "Whenever possible, yes. It's part of the membership." },
-      { q: "How does billing work?", a: "Your card is charged after each completed visit at the weekly rate. Nothing is prepaid." },
+      { q: "How does billing work?", a: "Your first visit, the deep clean, is charged when you book. After that, your card is charged after each completed visit at the weekly rate." },
     ],
     cta: { headline: "Start weekly, and take cleaning off your list.", sub: "The lowest rate per visit, a price locked for 12 months, and a photo report every week.", button: "Start Weekly Plan →" },
     schema: "Service",

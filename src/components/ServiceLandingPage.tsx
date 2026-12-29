@@ -100,7 +100,7 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
       {/* Trust bar */}
       <div className="border-b border-cream-deep bg-white/50 px-6 py-4">
         <div className="max-w-4xl mx-auto flex flex-wrap gap-6 items-center justify-center md:justify-start text-mist text-xs">
-          {copy.trustBadges.map(badge => (
+          {copy.trustBadges.filter(badge => !(quoteOnly && badge.startsWith('Flat price'))).map(badge => (
             <span key={badge} className="flex items-center gap-2">
               <span className="text-sage">✓</span> {badge}
             </span>
