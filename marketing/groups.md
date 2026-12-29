@@ -174,7 +174,7 @@ Recruiting: active
 ## Solo cleaners (recruiting; messages need Chika's approval of the first batch)
 
 First batch found 2026-12-18 on Facebook Marketplace (individual sellers advertising residential cleaning in Salt Lake City).
-Nothing has been sent. Drafted message (same for all, first name filled in):
+Nothing has been sent. Drafted message (same for all, first name filled in; names are on each listing, kept out of this public file):
 "Hi {first name}, I'm Chika, and I run Crisp Home Co., a new flat-rate cleaning company here in Salt Lake. I saw your
 house cleaning listing on Marketplace. We're starting on the east side and looking for a couple of independent cleaners
 to take jobs with us: flat pay per job, well above the local average, shown before you accept and paid within 48 hours.
@@ -183,10 +183,10 @@ or I'm happy to talk by phone."
 
 | Name | Where found (link) | Area | Drafted message | Status |
 |---|---|---|---|---|
-| Duran E. (seller) | https://www.facebook.com/marketplace/item/2175619480025636/ "House cleaning": deep, regular, move in/out, Airbnb | Salt Lake City | standard draft above | found, awaiting approval |
-| Randa B. (seller, highly rated) | https://www.facebook.com/marketplace/item/3949825858653708/ "House cleaning": weekly, bi-weekly, deep, one time | Salt Lake City | standard draft above | found, awaiting approval |
-| Nayelly B. (seller, highly rated) | https://www.facebook.com/marketplace/item/1735032531566092/ "HOUSE CLEANING" (no description) | Salt Lake City | standard draft above | found, awaiting approval |
-| Janet Cleaning (seller Janet H.) | https://www.facebook.com/marketplace/item/1705011267452988/ "Deep Cleaning, Regular Cleaning, Move-In/Move-Out" | Salt Lake City and surrounding areas | standard draft above | found, awaiting approval (ad says "we": may have helpers, check) |
+| Seller 1 | https://www.facebook.com/marketplace/item/2175619480025636/ "House cleaning": deep, regular, move in/out, Airbnb | Salt Lake City | standard draft above | found, awaiting approval |
+| Seller 2 (highly rated) | https://www.facebook.com/marketplace/item/3949825858653708/ "House cleaning": weekly, bi-weekly, deep, one time | Salt Lake City | standard draft above | found, awaiting approval |
+| Seller 3 (highly rated) | https://www.facebook.com/marketplace/item/1735032531566092/ "HOUSE CLEANING" (no description) | Salt Lake City | standard draft above | found, awaiting approval |
+| Seller 4 (one-person business name) | https://www.facebook.com/marketplace/item/1705011267452988/ "Deep Cleaning, Regular Cleaning, Move-In/Move-Out" | Salt Lake City and surrounding areas | standard draft above | found, awaiting approval (ad says "we": may have helpers, check) |
 
 Skipped: "Redeemer Beehive" listings ("our own products", "From Provo to Ogden": a company), Happy Cleaning Utah LLC
 and Double the Sparkle Cleaning Co. (companies).
