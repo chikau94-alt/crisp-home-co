@@ -4,6 +4,9 @@ Posts surfaced by the daily social listening run, newest first. Never surface a 
 listed here again (cross-posts are listed with the post they duplicate). One line per
 post: date surfaced | site | community | PROMO OK or NO PROMO | URL | summary.
 Read only: Chika posts every reply himself.
+Drafted replies follow the "Voice" section of PLAYBOOK.md (Chika, 2026-12-28): speak straight to the poster
+about their exact need, show the specifics (price, window, checklist, photo report, guarantee) instead of
+claiming quality, and no luxury, premium or comfort words.
 
 ## 2026-12-27
 - 2026-12-27 | Facebook | personal timeline post, not a group (titled "House Cleaner Recommendations", posted 12-27 6:17 PM) | PROMO OK (no group rules; the post asks cleaners for rates) | URL left out because this repo is public and it names the poster's profile; it is in the 12-27 email | Wants a house cleaner twice a month in White City; state not given (Utah's White City is next to Sandy, and there is one in Oregon), so the email asks Chika to confirm it is Utah before replying.

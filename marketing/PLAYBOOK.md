@@ -47,9 +47,11 @@ Across all channels, each week aims for: 2 proof posts, 1 value post, 1 offer po
 - **Value:** a useful tip or local guide (link the week's new blog guide).
 - **Offer:** the standing first-clean offer (inside oven and fridge free) or the membership, with the price link.
 - **Story:** Chika as a new local owner: why Crisp exists, how cleaners are paid, what the photo report is.
-- Write to where the reader is: people who don't know they need help (a relatable problem),
-  people comparing options (how the Crisp Standard and guarantee work), people ready to book
-  (price link, nothing else). Shape: hook, the problem, what life looks like after, one next step.
+- Write to where the reader is: people who don't know they need help (their moment, described so
+  exactly they recognize it), people comparing options (how the Crisp Standard and guarantee work),
+  people ready to book (price link, nothing else). Shape: their moment, what is different with Crisp,
+  the proof, one next step. Show the "after" as a concrete moment (the photo report arriving while
+  they're at work), never as a feeling. See "Voice" below.
 - Urgency only when it is true (for example, real open times this week). Never invent
   deadlines, "spots left" counts or limited-time discounts.
 
@@ -63,7 +65,8 @@ Monday/Thursday line, and Google updates do not count toward the weekly content 
   of the blog guides or a seasonal Salt Lake tip), 1 offer (flat prices, first clean with the inside of the
   oven and fridge free), 1 how-it-works (the guarantee, the photo report, or the Crisp Membership),
   1 story (Chika as a new local owner, how cleaners are paid per job, what the Crisp Standard covers).
-- Never reuse an earlier update's wording; check the log before writing. 40 to 110 words, plain, no em-dashes.
+- Never reuse an earlier update's wording; check the log before writing. 40 to 110 words, plain, no em-dashes,
+  written to the reader per "Voice" below.
 - Text only (rule 8). Add one button: "Learn more" to the matching crisphomeco.com guide, or "Book" to
   https://www.crisphomeco.com/book for offers. Use the "Update" type, not "Offer" (no invented dates).
 - After posting, the posts list shows its status (Pending, then Published). Log the first line and status.
@@ -120,10 +123,22 @@ Crisp needs 3 vetted independent cleaners. Until marketing/groups.md shows "Recr
 10. If anything looks wrong (an account warning, a checkpoint, a CAPTCHA), stop all browser
     work for the run and put it at the top of the report.
 
-## Voice
-Calm, plain, warm, specific. A local owner talking to neighbors, not an ad.
-- First person from Chika: "I'm Chika, I run Crisp Home Co. here in Salt Lake."
-- Lead with a real problem neighbors have, then the one specific thing Crisp does about it.
+## Voice (Chika, 2026-12-28: show the certainty, never say it)
+Every post, update and recruiting ad speaks to one person, the reader, as if we already know their week.
+They should read it and think "that's me", then see proof instead of promises.
+- Show it, don't claim it. Never write luxury, premium, comfort, relax, peace of mind, pamper, spotless,
+  sparkling, top-notch, high-quality or "the best". The proof does that job: the exact price, the 2-hour
+  window they pick, the written checklist, the photo report, what happens if something is missed.
+- Write to "you". Open on a moment the right reader will recognize as theirs, in concrete detail: the coffee
+  table that needs dusting again by Wednesday, the cleaner who texts "running late" at 10:40 for a 9:00 start,
+  the Saturday spent redoing corners. Never "busy homeowners", "many people" or "anyone who".
+- Talk like we already know them: direct, no warm-up, no introducing ourselves first. "I'm Chika..." goes
+  last, in one line (or the closing line the daily prompt gives for groups), except in story posts.
+- Say what will happen, not what we try to do: "You'll see the price before you book", never "we strive to"
+  or "we aim to". Only promises the live site makes.
+- Knowing them means describing their situation accurately. Never pretend to have information about them or
+  a history with them ("we know you live in...", "you told us"), never invent customer moments or quotes, and
+  stay honest that we're new: "We're new, so here's exactly what you get."
 - Name the price or link to it; transparency is the whole brand.
 - 40 to 110 words. No hashtags in groups. No emoji walls (one at most). No em-dashes.
 - No "AI", "game-changer", "elevate", "seamless", "hassle-free", or exclamation-heavy hype.
