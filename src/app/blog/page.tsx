@@ -7,7 +7,7 @@ import { SiteHeader, SiteFooter } from '@/components/SiteChrome'
 
 export const metadata: Metadata = pageMetadata({
   title:       `Home Cleaning Blog — ${siteConfig.business.city} | ${siteConfig.business.name}`,
-  description: `Tips, guides, and pricing info for ${siteConfig.business.city} homeowners. Learn how to find a great cleaner, what things cost, and how to keep your home consistently crisp.`,
+  description: `Cleaning guides for ${siteConfig.business.city} homes: hard water, inversion dust, what cleaning costs, and how to find a cleaner you don't have to manage.`,
   path:        '/blog',
 })
 
@@ -64,8 +64,8 @@ export default function BlogIndexPage() {
       {/* CTA */}
       <div className="border-t border-cream-deep">
         <div className="max-w-3xl mx-auto px-6 py-12 text-center">
-          <p className="font-[family-name:var(--font-display)] text-navy text-2xl mb-2">Ready to book?</p>
-          <p className="text-ink-soft text-sm mb-6">Flat-rate pricing. Same-week availability. Come home to crisp.</p>
+          <p className="font-[family-name:var(--font-display)] text-navy text-2xl mb-2">See your price in two minutes.</p>
+          <p className="text-ink-soft text-sm mb-6">A flat price by home size, a 2-hour window you pick, and a photo of every room when it&apos;s done.</p>
           <Link
             href="/book"
             className="inline-block px-8 py-3 rounded-md bg-sage text-navy font-semibold text-sm hover:bg-sage-soft transition-colors"

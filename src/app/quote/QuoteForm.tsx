@@ -66,9 +66,8 @@ export default function QuoteForm({ source = 'quote_form' }: { source?: string }
           You&apos;re all set, {name.split(' ')[0]}.
         </h2>
         <p className="text-ink-soft text-sm leading-relaxed mb-6 max-w-sm mx-auto">
-          We just got your request and sent a confirmation to your email. A member of
-          our team will reach out shortly with your quote. We usually respond within a
-          couple of hours during business hours.
+          Your request is in, and a confirmation is on its way to your email. We&apos;ll
+          reply with an exact price, by the phone or email you chose.
         </p>
         <p className="text-ink-soft text-sm mb-6">
           Don&apos;t want to wait? See your exact price and book online now.

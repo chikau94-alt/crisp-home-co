@@ -401,11 +401,9 @@ Standard pricing covers the main areas of your home. Some items cost extra:
 
 ## What You Get at Each Price Point
 
-**Under $150** — Budget options. Often solo operators, inconsistent quality, no insurance.
+Price alone won't tell you what you're getting. At any price, ask four things: Is the price in writing before anyone comes over? Is the cleaner insured? Is there a written checklist? What happens if something is missed?
 
-**$150–$300** — Mid-range. Most of the SLC market. Variable quality, some are great, some aren't.
-
-**$300+** — Premium. Vetted, insured cleaners. Consistent results. Flat-rate pricing. This is where [Crisp Home Co.](/book) sits.
+Here is how [Crisp Home Co.](/book) answers them: your exact price is online before you book, every cleaner is background-checked and insured, every visit follows the same written checklist, and if anything is missed you tell us within 48 hours and we come back. Bi-weekly visits are $160 to $320 by home size, and the first clean, always a deep clean, is $220 to $480.
 
 ## Is It Worth It?
 
@@ -417,41 +415,39 @@ Keeping up with a house easily takes 6+ hours a month. A bi-weekly clean at $160
   {
     slug:        'move-out-cleaning-salt-lake-city',
     title:       'Move-Out Cleaning in Salt Lake City: What You Need to Know',
-    seoTitle:    'Move-Out Cleaning Salt Lake City — Get Your Deposit Back (2026)',
-    description: 'Moving out of your Salt Lake City home or apartment? A professional move-out clean is the best way to get your full deposit back. Here\'s what\'s included.',
+    seoTitle:    'Move-Out Cleaning Salt Lake City: What It Covers and Costs (2026)',
+    description: 'Moving out of a Salt Lake City home or apartment? What a move-out clean covers, what your landlord will check, and what it costs.',
     category:    'Guides',
     readTime:    4,
     publishedAt: '2026-05-10',
     content: `
-## Get Your Full Deposit Back
+## Before the Walkthrough
 
-The number one reason renters lose their security deposit in Salt Lake City isn't damage — it's cleaning. Landlords and property managers use professional cleaning standards when assessing move-out conditions. If you clean it yourself, you're comparing your effort to a professional result.
+Your landlord will open the oven and the fridge, look at the shower glass and check the floors. Your lease spells out how clean the place needs to be, so read its move-out clause first, then clean to it or hand it off.
 
-The fix is simple: hire a professional.
+A professional move-out clean is the simplest way to get there.
 
 ## What a Move-Out Clean Includes
 
-A proper move-out clean covers everything a standard clean does, plus the things that get ignored during regular visits:
+A Crisp move-out clean is a full deep clean: the standard checklist plus the details regular visits skip.
 
 **Kitchen**
-- Inside and outside of all appliances
-- Inside oven and fridge (both included in move-out cleans)
-- Cabinet interiors wiped down
-- Backsplash and grout lines
-- Under and behind appliances
+- Counters and backsplash degreased, sink scrubbed, faucet polished
+- Stovetop and range hood cleaned
+- Inside of the oven and fridge, free on your first Crisp clean
+- Outside of the dishwasher and microwave wiped, inside of the microwave cleaned
+- Cabinet fronts wiped (inside cabinets aren't included, so wipe them out as you empty them)
 
 **Bathrooms**
-- Grout scrubbing
-- Behind and around the toilet
-- Inside medicine cabinet
-- Exhaust fans
+- Toilet cleaned and disinfected, base included
+- Shower, tub and tile scrubbed, built-up grime removed
+- Glass, mirrors, sink and fixtures polished
 
 **Throughout the Home**
-- Inside all closets
-- Window sills and tracks
-- Baseboards and door frames
-- Light switches and outlet covers
-- Ceiling fans
+- Baseboards wiped by hand, door frames and window sills detailed
+- Vents, blinds and ceiling fans dusted
+- Light switches and door handles wiped
+- Floors vacuumed and mopped
 
 ## How Much Does Move-Out Cleaning Cost in SLC?
 
@@ -462,13 +458,13 @@ At Crisp Home Co., a move-out clean is priced the same as our one-time deep clea
 - 2,500–3,500 sq ft: **$390**
 - 3,500–4,500 sq ft: **$480**
 
-This includes inside the oven and fridge — which most services charge extra for.
+That includes the inside of the oven and fridge on your first Crisp clean, and a photo of every room by email when it's done.
 
 ## When to Book
 
 Book your move-out clean for the day **after** you've moved all your furniture out. An empty home is faster to clean, and your cleaner can access every corner without furniture in the way.
 
-If your move-out date is flexible, mid-week appointments tend to have better availability than Fridays.
+Online booking covers any day from tomorrow to eight days out. For a date further ahead, call or text (385) 237-5485.
 
 ## Salt Lake City Neighborhoods We Serve
 
@@ -510,12 +506,13 @@ This takes 2–4 hours depending on home size, and keeps things from building up
 
 A deep clean goes further — it addresses the buildup that regular cleaning skips:
 
-- Inside the oven and fridge
-- Behind and under furniture and appliances
-- Grout scrubbing in kitchens and bathrooms
-- Baseboards, door frames, and window sills
-- Inside cabinets and closets
-- Light fixtures and ceiling fans
+- Baseboards wiped by hand, door frames and window sills detailed
+- Vents, blinds and ceiling fans dusted
+- Behind and under reachable furniture
+- Built-up grime in the kitchen and bathrooms removed
+- At Crisp, the inside of the oven and fridge, free on your first clean
+
+Inside cabinets and closets aren't part of a Crisp deep clean.
 
 ## When Do You Need a Deep Clean?
 
@@ -545,43 +542,41 @@ See the full deep clean checklist on our [deep cleaning](/deep-cleaning) page.
     slug:        'airbnb-cleaning-service-salt-lake-city',
     title:       'Airbnb Cleaning Service in Salt Lake City',
     seoTitle:    'Airbnb Cleaning Service Salt Lake City | Crisp Home Co.',
-    description: 'Fast, reliable Airbnb turnover cleaning in Salt Lake City. Flat-rate pricing, same-week availability, vetted cleaners. Keep your 5-star rating.',
+    description: 'Airbnb turnover cleaning in Salt Lake City: what a turnover should cover, flat prices per turnover by home size, and how to book around your guest calendar.',
     category:    'Services',
     readTime:    3,
     publishedAt: '2026-05-25',
     updatedAt:   '2026-12-22',
     content: `
-## Keep Your 5-Star Rating
+## Checkout at 11, Check-In at 4
 
-Your Airbnb rating lives and dies on cleanliness. Guests notice everything — the soap scum in the shower, the crumbs in the toaster, the smudge on the mirror. One bad review costs you dozens of future bookings.
-
-Professional turnover cleaning between every guest is the most cost-effective investment you can make in your short-term rental.
+Your guests notice the hair in the shower, the ring in the toilet and the smudge on the mirror, and they mention it in the review. A full turnover clean between every stay is the simplest protection your listing has.
 
 ## What Airbnb Turnover Cleaning Includes
 
 A proper turnover clean is a full reset — treating the space as if it hasn't been touched:
 
 **All rooms**
-- Fresh vacuuming and mopping
-- All surfaces dusted and wiped
-- Windows and mirrors streak-free
-- Trash emptied and replaced
+- Floors vacuumed and mopped
+- Surfaces dusted top to bottom, light switches and door handles wiped
+- Mirrors and glass tables cleaned
+- Trash emptied and liners replaced
 
 **Kitchen**
-- Dishes checked and put away
-- Counters, stovetop, and backsplash cleaned
-- Fridge checked for guest leftovers
-- Appliances wiped inside and out
+- Counters, backsplash and stovetop degreased
+- Sink scrubbed and faucet polished
+- Outside of the fridge, oven, dishwasher and microwave wiped, inside of the microwave cleaned
+- Inside of the oven and fridge free on your first clean, then $30 each
 
 **Bathrooms**
-- Full scrub of toilets, sinks, and showers
-- Fresh towels arranged
-- Amenities restocked (if provided by host)
+- Toilets cleaned and disinfected, base included
+- Shower, tub and tile scrubbed, glass streak-free
+- Towels folded or hung
+- Supplies set out from what you leave on site
 
 **Bedrooms**
-- Fresh linen placement (or staging for self-supplied linens)
-- Under-bed check
-- Closet and nightstand surfaces
+- Beds made with the linens you leave out
+- Surfaces dusted, floors vacuumed or mopped
 
 ## Pricing for Short-Term Rentals in SLC
 
@@ -592,12 +587,12 @@ Airbnb turnover cleans are priced at our one-time rate — because each turnover
 - 2,500–3,500 sq ft: **$390**
 - 3,500–4,500 sq ft: **$480**
 
-## Why SLC Hosts Choose Crisp Home Co.
+## What You Get With Crisp Home Co.
 
-- **Flat-rate pricing** — know your cost before every booking
-- **Same-week availability** — we can usually get there within 2 days
-- **Consistent results** — same standard every time
-- **No surprise fees** — the price you see is the price you pay
+- **A flat price per turnover**, set by home size before you book
+- **Any day from tomorrow to eight days out**, in a 2-hour arrival window that fits between checkout and check-in
+- **The same written checklist** every turnover
+- **A photo of every room** by email when the clean is done
 
 ## Popular SLC Airbnb Neighborhoods We Serve
 
@@ -617,7 +612,7 @@ More on how turnovers work on our [Airbnb cleaning](/airbnb-cleaning) page.
     readTime:    4,
     publishedAt: '2026-06-05',
     content: `
-## Sugar House: A Neighborhood That Deserves Crisp
+## Keeping a Sugar House Home Clean
 
 Sugar House is one of Salt Lake City's most beloved neighborhoods — a mix of craftsman bungalows, modern condos, and everything in between. Whether you're in a 1920s home on Elm Avenue or a new build near the park, keeping it clean in Salt Lake City's climate takes the right approach.
 
@@ -769,17 +764,17 @@ If you want a specific date, book a week or two ahead. Here's everything a [deep
     slug:        'avenues-slc-home-cleaning',
     title:       'Home Cleaning in The Avenues, Salt Lake City',
     seoTitle:    'Home Cleaning in The Avenues SLC | Crisp Home Co.',
-    description: 'Premium home cleaning service for The Avenues neighborhood in Salt Lake City. Flat-rate pricing, vetted cleaners, and the inside of your oven and fridge free on your first clean.',
+    description: 'Home cleaning in The Avenues, Salt Lake City: flat prices by home size, a written checklist for older homes, and the inside of your oven and fridge free on your first clean.',
     category:    'Neighborhoods',
     readTime:    3,
     publishedAt: '2026-06-10',
     updatedAt:   '2026-12-22',
     content: `
-## The Avenues Deserves Careful Hands
+## What Avenues Homes Need
 
 The Avenues is one of Salt Lake City's most architecturally rich neighborhoods — historic Victorian and craftsman homes, original hardwood floors, ornate trim, and vintage tile. Cleaning these homes requires a different level of care than a cookie-cutter suburban house.
 
-Crisp Home Co. was built for exactly this kind of home.
+Here's what that means when you clean one.
 
 ## Cleaning Historic Avenues Homes
 
@@ -1099,9 +1094,9 @@ These are estimates for a single cleaner. If we send a team of two, times roughl
 
 ## You don't need to be home
 
-Most clients aren't home during the clean. Leave us access instructions and we'll handle everything while you're at work, running errands, or doing whatever you'd rather be doing.
+Leave access instructions in your booking notes and the clean happens while you're at work, running errands, or doing whatever you'd rather be doing.
 
-We send a notification when we arrive and again when we're finished.
+When it's done, you get a photo of every room by email.
 
 ## How we price time
 
@@ -1266,17 +1261,16 @@ Most cleaning companies say something like "we clean bathrooms, kitchens, and fl
 
 ## Deep clean / first clean (everything above, plus)
 
-- Baseboards scrubbed thoroughly
-- Window sills and door frames wiped
-- Cabinet interiors wiped
-- Ceiling fan blades wiped
-- Light fixture exteriors dusted
-- Shower grout scrubbed
-- Behind and under furniture (where accessible)
+- Baseboards wiped by hand
+- Window sills and door frames detailed
+- Vents, blinds and ceiling fans dusted
+- Built-up grime in the kitchen and bathrooms removed
+- Behind and under reachable furniture
+- Inside of the oven and fridge, free on your first clean
 
 ## Available add-ons
 
-These are not included in standard or deep cleans but can be added at checkout:
+These can be added at checkout. The inside of the oven and fridge is free on your first clean, then $30 each; interior windows are $8 each and laundry is $25 a load:
 
 | Add-on | What's covered |
 |---|---|
@@ -1287,10 +1281,10 @@ These are not included in standard or deep cleans but can be added at checkout:
 
 ## What we don't clean
 
-- Inside cabinets (unless deep clean includes it or you request it)
+- Inside cabinets and drawers
 - Exterior windows
 - Garage or unfinished basement
-- Dishes (unless requested)
+- Dishes
 - Items on the floor that need to be picked up before vacuuming
 
 ## The bottom line
@@ -1357,11 +1351,11 @@ Companies have checklists, quality standards, and accountability structures. The
 
 ## Which is right for you?
 
-**Choose a cleaning company if:** You want reliability, accountability, and peace of mind. You're willing to pay a premium for those things.
+**Choose a cleaning company if:** You want one price in writing and someone accountable when a visit goes wrong. You're willing to pay more for that.
 
 **Choose an independent cleaner if:** You have a trusted referral, you've done proper vetting, and you prioritize cost savings over the assurance of a company structure.
 
-At Crisp Home Co., we try to offer the best of both: flat-rate transparent pricing (no guessing), vetted and insured cleaners, and a consistent experience — at a price that's competitive with the larger cleaning companies.
+Here's what that looks like at Crisp Home Co.: a flat price by home size you see before you book, background-checked and insured cleaners, the same written checklist every visit, and a free re-clean if you tell us within 48 hours that anything was missed.
 
 [**See Crisp Home Co. pricing for your home →**](/book)
     `,

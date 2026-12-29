@@ -174,7 +174,7 @@ export default async function BlogPostPage({ params }: Props) {
             {siteConfig.business.tagline}
           </p>
           <p className="text-white/50 text-sm mb-6">
-            Flat-rate pricing. Vetted local cleaners. Same-week availability.
+            Your exact price before you book. A 2-hour window you pick. A photo of every room when it&apos;s done.
           </p>
           <Link
             href="/book"

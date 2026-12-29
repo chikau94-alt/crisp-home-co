@@ -19,7 +19,7 @@ export function GET() {
 
   const body = `# ${business.name}
 
-> Premium flat-rate residential house cleaning in ${business.serviceAreaLabel}. Customers see their exact price online and book in about two minutes; no hourly billing and no in-home estimate.
+> Flat-rate residential house cleaning in ${business.serviceAreaLabel}. Customers see their exact price online and book in about two minutes; no hourly billing and no in-home estimate.
 
 ## Key facts
 - Service area: ${business.city} and the Salt Lake valley, including ${NEIGHBORHOODS.map(n => n.name).join(', ')}

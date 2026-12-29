@@ -6,7 +6,7 @@ import BookingFlow from './BookingFlow'
 
 export const metadata: Metadata = pageMetadata({
   title:       `Book a Clean — ${siteConfig.business.name}`,
-  description: `Book your premium flat-rate home cleaning in ${siteConfig.business.city}. Instant pricing, no callbacks.`,
+  description: `See your exact price and book a flat-rate house cleaning in ${siteConfig.business.city} in about two minutes. No callback, no estimate.`,
   path:        '/book',
 })
 

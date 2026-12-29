@@ -28,6 +28,10 @@ const SCHEMA_ORG = (page: ServicePage) =>
   ])
 
 export default function ServiceLandingPage({ page }: { page: ServicePage }) {
+  // Quote-only services send every main button to the quote form, so nobody
+  // books them through the flat-rate tool.
+  const ctaHref = page.ctaHref ?? '/book'
+  const quoteOnly = ctaHref === '/quote'
   return (
     <div className="min-h-screen flex flex-col bg-cream font-[family-name:var(--font-body)]">
 
@@ -70,17 +74,19 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <Link
-              href="/book"
+              href={ctaHref}
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-md bg-sage text-navy font-semibold text-sm hover:bg-sage-soft transition-colors"
             >
               {page.cta.button}
             </Link>
-            <Link
-              href="/quote"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-md border border-white/20 text-white text-sm hover:bg-white/10 transition-colors"
-            >
-              Get a free quote
-            </Link>
+            {!quoteOnly && (
+              <Link
+                href="/quote"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-md border border-white/20 text-white text-sm hover:bg-white/10 transition-colors"
+              >
+                Get a free quote
+              </Link>
+            )}
           </div>
           <a
             href={`tel:${business.phone}`}
@@ -119,10 +125,12 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
         <div className="max-w-4xl mx-auto">
           <p className="text-xs uppercase tracking-widest text-sage mb-3">Pricing</p>
           <h2 className="font-[family-name:var(--font-display)] text-white text-3xl mb-2">
-            Flat-rate. No surprises.
+            {quoteOnly ? 'Starting prices, confirmed by quote.' : 'Flat-rate. No surprises.'}
           </h2>
           <p className="text-white/50 text-sm mb-10">
-            You see the exact price before you book. It doesn&apos;t change.
+            {quoteOnly
+              ? 'Starting prices by home size. Your exact price comes back with your quote.'
+              : 'You see the exact price before you book. It doesn\u2019t change.'}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
             {page.pricing.map(p => (
@@ -134,7 +142,7 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
             ))}
           </div>
           <Link
-            href="/book"
+            href={ctaHref}
             className="inline-flex items-center gap-2 px-8 py-4 rounded-md bg-sage text-navy font-semibold text-sm hover:bg-sage-soft transition-colors"
           >
             {page.cta.button}
@@ -167,7 +175,7 @@ export default function ServiceLandingPage({ page }: { page: ServicePage }) {
           <p className="text-ink-soft text-sm mb-8">{page.cta.sub}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
-              href="/book"
+              href={ctaHref}
               className="inline-flex items-center justify-center px-8 py-4 rounded-md bg-sage text-navy font-semibold text-sm hover:bg-sage-soft transition-colors"
             >
               {page.cta.button}

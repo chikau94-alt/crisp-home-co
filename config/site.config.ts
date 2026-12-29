@@ -186,10 +186,10 @@ export const siteConfig = {
       { id: '3500to4500', label: '3,500 – 4,500 sq ft', description: 'Executive home, 4–5 bedrooms',       rates: { onetime: 480, biweekly: 320, weekly: 290 } },
     ],
     frequencies: [
-      { id: 'weekly',   label: 'Weekly',    description: 'Your home, always crisp.', badge: 'Best value' },
-      { id: 'biweekly', label: 'Bi-weekly', description: 'A clean every two weeks.', badge: 'Recommended' },
-      { id: 'monthly',  label: 'Monthly',   description: 'A fresh start each month.' },
-      { id: 'onetime',  label: 'One-time',  description: 'A thorough deep clean.',   badge: 'Deep clean' },
+      { id: 'weekly',   label: 'Weekly',    description: 'The lowest rate per visit.',          badge: 'Best value' },
+      { id: 'biweekly', label: 'Bi-weekly', description: 'A clean every two weeks.',            badge: 'Recommended' },
+      { id: 'monthly',  label: 'Monthly',   description: 'Once a month, at the one-time rate.' },
+      { id: 'onetime',  label: 'One-time',  description: 'One full deep clean.',                badge: 'Deep clean' },
     ],
     addonPricing: {
       pets:           15,
@@ -257,10 +257,10 @@ export const siteConfig = {
     },
     trustBadges: [
       'Background-checked cleaners',
-      'Flat-rate pricing',
+      'Flat price by home size',
       'Fully insured',
-      'Same-week availability',
-      '100% satisfaction guarantee',
+      'Photo report after every clean',
+      'Free re-clean if anything is missed',
     ],
     quoteForm: {
       sizeOptions: [
@@ -305,10 +305,10 @@ export const siteConfig = {
     googleReviewUrl: 'https://g.page/r/CU8X1nsRC-4TEAE/review', // Crisp Home Co. Business Profile review link
   },
   seo: {
-    titleDefault:  'Crisp Home Co. — Premium Residential Cleaning in Salt Lake City',
+    titleDefault:  'Crisp Home Co. — Flat-Rate House Cleaning in Salt Lake City',
     titleTemplate: '%s — Crisp Home Co.', // pages whose title already names the brand use { absolute }
-    description:   'Flat-rate residential cleaning with instant transparent pricing. No callbacks, no surprises. Book in under two minutes.',
-    ogDescription: 'Flat-rate residential cleaning with instant transparent pricing. Book in minutes — no callbacks, no quotes, no surprises.',
+    description:   'House cleaning in Salt Lake City at a flat price by home size. See your exact price before you book, pick a 2-hour arrival window, and get a photo of every room.',
+    ogDescription: 'Your exact price before you book, a 2-hour arrival window you pick, and a photo of every room when the clean is done.',
     keywords: [
       'house cleaning Salt Lake City',
       'residential cleaning SLC',
@@ -317,7 +317,7 @@ export const siteConfig = {
       'home cleaning Utah',
       'Crisp Home Co.',
     ],
-    ogDescriptor: 'Flat-rate residential cleaning · Instant transparent pricing · Book in minutes',
+    ogDescriptor: 'Your exact price before you book · A 2-hour window you pick · A photo report after every clean',
     // Add each official profile URL as it goes live (Google Maps listing, Facebook page, Yelp, Nextdoor...).
     sameAs: [],
   },

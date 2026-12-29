@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     ...NOINDEX,
     title: `${first} invited you — $${REF.giveAmount} off your first clean`,
-    description: `Premium flat-rate home cleaning in ${BIZ.city}. Use this referral link and get $${REF.giveAmount} off your first booking.`,
+    description: `Flat-rate house cleaning in ${BIZ.city}. Use this referral link for $${REF.giveAmount} off your first clean.`,
   }
 }
 
@@ -41,12 +41,12 @@ export default async function ReferralLandingPage({ params }: Props) {
 
           <p className="text-sage text-sm uppercase tracking-widest mb-3">You&apos;re invited</p>
           <h1 className="font-[family-name:var(--font-display)] text-white text-4xl md:text-5xl leading-tight mb-4">
-            {firstName} thinks your home deserves crisp.
+            {firstName} sent you ${REF.giveAmount} off your first clean.
           </h1>
           <p className="text-white/60 text-base leading-relaxed mb-8">
             {alreadyUsed
               ? 'This referral link has already been used.'
-              : `Get $${REF.giveAmount} off your first ${BIZ.name} clean. Flat-rate pricing, vetted local cleaners, same-week availability.`
+              : `See your exact price before you book, pick a 2-hour arrival window, and get a photo of every room when the clean is done.`
             }
           </p>
 
@@ -67,8 +67,8 @@ export default async function ReferralLandingPage({ params }: Props) {
                     <span className="text-sage text-lg">✓</span>
                   </div>
                   <div>
-                    <p className="text-white font-medium text-sm">Vetted local cleaners</p>
-                    <p className="text-white/50 text-xs mt-0.5">Every cleaner is background-checked, insured, and local to {BIZ.city}.</p>
+                    <p className="text-white font-medium text-sm">Background-checked cleaners</p>
+                    <p className="text-white/50 text-xs mt-0.5">Every cleaner is background-checked and insured, and works through the same written checklist.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -76,8 +76,8 @@ export default async function ReferralLandingPage({ params }: Props) {
                     <span className="text-sage text-lg">✓</span>
                   </div>
                   <div>
-                    <p className="text-white font-medium text-sm">Same-week availability</p>
-                    <p className="text-white/50 text-xs mt-0.5">Book online in under 2 minutes. We&apos;ll be there this week.</p>
+                    <p className="text-white font-medium text-sm">Book from tomorrow</p>
+                    <p className="text-white/50 text-xs mt-0.5">Online in about two minutes, for any day from tomorrow to eight days out.</p>
                   </div>
                 </div>
               </div>

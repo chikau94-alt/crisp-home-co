@@ -51,8 +51,9 @@ export default function JoinPage() {
                 You clean. We handle the rest.
               </h1>
               <p className="text-white/80 text-lg md:text-xl leading-relaxed mt-8 max-w-2xl">
-                Crisp Home Co. is a new flat-rate cleaning company on Salt Lake&apos;s east side, and we pay a flat rate per job.
-                You choose the work you take. We handle the clients, the scheduling and the payments.
+                You already know how to clean a house right. Crisp Home Co. is a new flat-rate cleaning company on
+                Salt Lake&apos;s east side: we find the clients, book them and collect the payment, and you see the flat
+                pay for each job before you take it.
               </p>
               <a
                 href="#apply"

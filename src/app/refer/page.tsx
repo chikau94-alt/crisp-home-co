@@ -109,13 +109,13 @@ export default function ReferPage() {
 
                 <div className="mt-4 flex gap-2">
                   <a
-                    href={`sms:?body=I've been using ${BIZ.name} for premium home cleaning in ${BIZ.city} — use my link to get $${REF.giveAmount} off your first clean: ${referralUrl}`}
+                    href={`sms:?body=I use ${BIZ.name} for house cleaning in ${BIZ.city}. Here's $${REF.giveAmount} off your first clean: ${referralUrl}`}
                     className="flex-1 py-2.5 rounded-lg border border-white/20 text-white/70 text-xs text-center hover:border-white/40 transition-colors"
                   >
                     Share via Text
                   </a>
                   <a
-                    href={`mailto:?subject=Get $${REF.giveAmount} off your first ${BIZ.name} clean&body=Hey! I've been using ${BIZ.name} for home cleaning in ${BIZ.city} and love it. Use my link to get $${REF.giveAmount} off your first clean: ${referralUrl}`}
+                    href={`mailto:?subject=Get $${REF.giveAmount} off your first ${BIZ.name} clean&body=I use ${BIZ.name} for house cleaning in ${BIZ.city}. You see the exact price before you book and get a photo of every room after. Here's $${REF.giveAmount} off your first clean: ${referralUrl}`}
                     className="flex-1 py-2.5 rounded-lg border border-white/20 text-white/70 text-xs text-center hover:border-white/40 transition-colors"
                   >
                     Share via Email

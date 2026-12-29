@@ -53,7 +53,7 @@ export const CRISP_STANDARD = [
 export const HOME_FAQ = [
   {
     q: 'How much does house cleaning cost in Salt Lake City?',
-    a: 'With us, a bi-weekly clean runs $160 to $320 per visit depending on home size, and weekly runs $145 to $290. Your first visit is a deep clean at the one-time rate, $220 to $480. The full rate card is above, and the booking tool shows your exact total before you pay.',
+    a: 'Bi-weekly cleaning is $160 to $320 a visit by home size, and weekly is $145 to $290. Your first visit is a deep clean at the one-time rate, $220 to $480. The full rate card is above, and you see your exact total before you pay.',
   },
   {
     q: 'Why is my first clean priced higher?',
@@ -61,7 +61,7 @@ export const HOME_FAQ = [
   },
   {
     q: 'Do I need to be home?',
-    a: 'No. Most customers leave a key, a door code or a lockbox. You pick a 2-hour arrival window when you book, and we let you know when the clean is done.',
+    a: 'No. Leave a key, a door code or a lockbox code. You pick a 2-hour arrival window when you book, and the photo report lands in your inbox when the clean is done.',
   },
   {
     q: 'What if something gets missed?',
@@ -77,7 +77,7 @@ export const HOME_FAQ = [
   },
   {
     q: 'What is included free on my first clean?',
-    a: 'Every first clean includes the inside of your oven and fridge at no charge, on top of the full deep clean. Other companies charge extra for both.',
+    a: 'Every first clean includes the inside of your oven and fridge at no charge, on top of the full deep clean. After that, they are $30 each whenever you want them.',
   },
   {
     q: 'Does the number of bathrooms change the price?',
@@ -85,7 +85,7 @@ export const HOME_FAQ = [
   },
   {
     q: 'How do I know the clean was done properly?',
-    a: 'After every visit your cleaner sends a photo report: room-by-room photos checked against the Crisp Standard. You see the result even when you were not home.',
+    a: 'When your cleaner finishes, you get a photo report by email: a photo of each room, checked against the Crisp Standard. You see the result even if you were at work all day.',
   },
   {
     q: 'Do you charge extra for pets?',

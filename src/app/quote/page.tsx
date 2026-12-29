@@ -25,11 +25,12 @@ export default function QuotePage() {
             No payment required
           </div>
           <h1 className="font-[family-name:var(--font-display)] text-white text-4xl md:text-5xl leading-tight mb-4">
-            Get your free quote.
+            Bigger house, or a question first?
           </h1>
           <p className="text-white/60 text-lg leading-relaxed max-w-lg">
-            Not ready to book online? No problem. Tell us about your home and we&apos;ll
-            reach out with a personalized quote — no obligation, no pressure.
+            Homes up to 4,500 square feet have a flat price you can see online right now. If yours
+            is larger, needs a post-construction clean, or you&apos;d rather ask before you book, tell us
+            about it and we&apos;ll reply with an exact price. No payment, no obligation.
           </p>
         </div>
       </div>
@@ -49,7 +50,7 @@ export default function QuotePage() {
           {/* Alternative: book now */}
           <div className="mt-10 text-center border-t border-cream-deep pt-8">
             <p className="text-ink-soft text-sm mb-3">
-              Already know what you need? Skip the wait.
+              Under 4,500 square feet? Your price is already online.
             </p>
             <Link
               href="/book"

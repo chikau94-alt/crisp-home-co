@@ -77,14 +77,15 @@ function Hero() {
 
       <div className="relative z-10 mt-auto px-5 md:px-8 pb-14 md:pb-20 pt-40">
         <div className="max-w-6xl mx-auto">
-          <p className="text-sage-soft text-base md:text-lg mb-5">Premium house cleaning in {business.serviceAreaLabel}</p>
+          <p className="text-sage-soft text-base md:text-lg mb-5">Flat-rate house cleaning in {business.serviceAreaLabel}</p>
           <h1 className={`${display} font-light text-[3.6rem] leading-[0.95] md:text-[7.5rem] md:leading-[0.92] tracking-[-0.02em] max-w-4xl`}>
             Come home to <em className="italic font-normal">crisp.</em>
           </h1>
           <div className="mt-8 md:mt-10 grid gap-8 md:grid-cols-[minmax(0,34rem)_auto] md:items-end md:justify-between">
             <p className="text-white/80 text-lg md:text-xl leading-relaxed">
-              For Salt Lake homes that should feel like a hotel suite every time you walk in. One flat
-              price, one written standard, and nothing for you to manage.
+              You walk in after work and it&apos;s done: counters wiped, shower glass clear, a photo of
+              every room already in your inbox. You saw the price before you booked and picked the
+              arrival window. Nothing to manage.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <a href="#price" className={btnPrimary}>See your price</a>
@@ -358,9 +359,9 @@ function FounderPromise() {
 
 /* How it works: a real sequence, so it is numbered */
 const STEPS = [
-  { title: "Choose your home and schedule", body: "Your total updates as you go. Add pets, an oven or laundry if you need them." },
-  { title: "Pick a day and a 2-hour window", body: "Leave a key or a code, plus any notes on how you like things. They go to your cleaner." },
-  { title: "Walk in to a crisp home", body: "A vetted, insured cleaner works through the Crisp Standard. Anything missed, we come back for free." },
+  { title: "Choose your home and schedule", body: "Your total updates as you go. Add pets, interior windows or laundry if you need them." },
+  { title: "Pick a day and a 2-hour window", body: "Any day from tomorrow to eight days out. Leave a key or a code, plus notes on how you like things; they go straight to your cleaner." },
+  { title: "Walk in to a crisp home", body: "A vetted, insured cleaner works through the Crisp Standard and emails you a photo of every room. Anything missed, we come back for free." },
 ];
 
 function HowItWorks() {
@@ -409,7 +410,8 @@ function ServicesAndAreas() {
         <div id="services" className="scroll-mt-4">
           <h2 className={`${display} font-light text-navy text-4xl md:text-5xl tracking-[-0.01em]`}>Services</h2>
           <p className="text-ink-soft text-lg mt-4 max-w-md">
-            Recurring cleaning is what we do best. These cover the moments in between.
+            Most weeks, a regular clean is all a house needs. These cover the rest: a move, a rental
+            turnover, a house that needs a full reset.
           </p>
           <ul className="mt-8 grid sm:grid-cols-2 gap-x-8">
             {NAV_SERVICES.map((s) => (

@@ -35,7 +35,7 @@ export const AREA_DETAILS: Record<string, AreaDetail> = {
   'the-avenues': {
     intro: [
       'The Avenues climbs the foothills north of downtown on a tight grid of lettered and numbered streets. It is one of the city\'s historic neighborhoods, full of Victorian and early-1900s homes, plus older homes split into duplexes and small apartment buildings.',
-      'Older homes have more trim, more stairs and more character to clean around. The Crisp Standard checklist is the same in every home, and the first visit is a full deep clean that covers baseboards, door frames, sills and vents by hand.',
+      'Your house has more trim, more stairs and more character to clean around than a new build. The checklist stays the same, and the first visit is a full deep clean: baseboards wiped by hand, door frames and sills detailed, vents dusted.',
     ],
     notes: [
       { title: 'Trim, millwork and built-ins', body: 'Ornate baseboards, window casings and built-ins collect dust in every groove. The first deep clean wipes baseboards by hand and details door frames and sills; every visit after dusts them.' },
@@ -125,7 +125,7 @@ export const AREA_DETAILS: Record<string, AreaDetail> = {
   'federal-heights': {
     intro: [
       'Federal Heights climbs the hillside just north of the University of Utah, with winding streets and some of Salt Lake\'s grandest early-20th-century homes: large brick and stone houses with formal rooms, wide staircases and plenty of original woodwork.',
-      'Homes like these deserve a consistent, careful clean, not a different crew and a different standard every visit. Recurring Crisp Members get the same cleaner whenever possible and a rotating detail task each visit.',
+      'A house like yours shouldn\'t get a different crew and a different standard every visit. Recurring Crisp Members get the same cleaner whenever possible and a rotating detail task each visit.',
     ],
     notes: [
       { title: 'Woodwork and staircases', body: 'Banisters, trim and built-ins are dusted every visit, and the first deep clean wipes baseboards and details door frames throughout.' },
@@ -200,7 +200,7 @@ export const AREA_DETAILS: Record<string, AreaDetail> = {
   'rose-park': {
     intro: [
       'Rose Park in northwest Salt Lake City was built mostly in the years after World War II, with streets laid out in the shape of a rose. It is a neighborhood of modest ramblers and family homes near the Jordan River Parkway and Rose Park golf course.',
-      'Most homes here fall in our smallest size band, which means a flat, affordable price with no hourly surprises: $220 for the first deep clean and $160 per bi-weekly visit after that.',
+      'Most homes here fall in our smallest size band, which means a flat price with no hourly surprises: $220 for the first deep clean and $160 per bi-weekly visit after that.',
     ],
     notes: [
       { title: 'Compact kitchens', body: 'Small kitchens get used hard. Counters, sink, stovetop and microwave interior are cleaned every visit.' },
@@ -275,12 +275,12 @@ export const AREA_DETAILS: Record<string, AreaDetail> = {
   'south-salt-lake': {
     intro: [
       'South Salt Lake is a small city just south of Salt Lake City, with older single-family homes on its side streets and a growing number of apartments, condos and townhomes along State Street and the S-Line.',
-      'Smaller homes deserve the same standard as big ones. Every clean follows the same written checklist, and your price is a flat rate by size: most condos and townhomes here are $220 for the first deep clean and $160 bi-weekly after that.',
+      'A condo gets the same written checklist as a five-bedroom house. Your price is a flat rate by size: most condos and townhomes here are $220 for the first deep clean and $160 bi-weekly after that.',
     ],
     notes: [
       { title: 'Condos and townhomes', body: 'Compact kitchens and bathrooms get the full Crisp Standard: counters degreased, glass streak-free, floors vacuumed and mopped.' },
       { title: 'Older homes', body: 'Original floors and tile get gentle products and a careful hand.' },
-      { title: 'Not home during the day?', body: 'Most people leave a lockbox or door code. You get a photo report of each room when the clean is done.' },
+      { title: 'Not home during the day?', body: 'Leave a lockbox or door code. You get a photo report of each room when the clean is done.' },
       { title: 'Move-in and move-out', body: 'Renting? A one-time deep clean helps with the deposit walkthrough, with oven and fridge interiors free on a first clean.' },
     ],
     nearby: ['liberty-wells', 'sugar-house', 'millcreek', 'murray'],

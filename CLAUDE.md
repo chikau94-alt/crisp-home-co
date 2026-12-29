@@ -27,6 +27,15 @@
 - **Mobile-first, always.** Most customers book on a phone.
 - **Feel:** Luxury, calm, editorial, navy and sage. Lots of whitespace, refined and uncluttered. Closer to a boutique hospitality brand than a typical cleaning company.
 
+### Voice (Chika, 2026-12-28)
+
+The design can feel luxurious; the words never say it. Copy shows the certainty of luxury and comfort instead of claiming them, and speaks to the reader as if we already know their week.
+
+- Never write luxury, premium, comfort, relax, peace of mind, pamper, spotless, sparkling, top-notch, high-quality or "the best". Prove it with specifics: the exact price, the 2-hour window they pick, the written checklist, the photo report, what happens if something is missed.
+- Write to "you". Open on a moment the right reader recognizes as theirs (the coffee table that needs dusting again by Wednesday, the walkthrough on Friday), not "busy homeowners".
+- Say what will happen, not what we try to do. No "we strive to", no hedges.
+- Only promises Crisp keeps today: no customer counts, no "most clients", no turnaround times or product standards we haven't set. Cleaners bring their own supplies. Online booking runs from tomorrow to eight days out (no same-day). Stay honest that Crisp is new.
+
 ### Color Tokens
 
 | Token        | Hex       | Usage                                              |
