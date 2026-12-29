@@ -84,8 +84,7 @@ function Hero() {
           <div className="mt-8 md:mt-10 grid gap-8 md:grid-cols-[minmax(0,34rem)_auto] md:items-end md:justify-between">
             <p className="text-white/80 text-lg md:text-xl leading-relaxed">
               You walk in after work and it&apos;s done: counters wiped, shower glass clear, a photo of
-              every room already in your inbox. You saw the price before you booked and picked the
-              arrival window. Nothing to manage.
+              every room already in your inbox.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <a href="#price" className={btnPrimary}>See your price</a>
