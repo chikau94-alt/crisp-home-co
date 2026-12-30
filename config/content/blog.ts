@@ -12,6 +12,103 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug:        'move-in-cleaning-checklist-salt-lake-city',
+    title:       'Move-In Cleaning Checklist for a New Salt Lake City Home',
+    seoTitle:    'Move-In Cleaning Checklist for Salt Lake City Homes',
+    description: 'Just got the keys to a Salt Lake City home? A room-by-room move-in cleaning checklist, the order to work in, and what a Utah seller has to leave behind.',
+    category:    'Guides',
+    readTime:    7,
+    publishedAt: '2026-12-30',
+    content: `
+You picked up the keys this afternoon. The movers come Saturday. In between, the house is as empty as it will ever be again, and the last owners' crumbs are still in the silverware drawer.
+
+That gap is when a home is easiest to clean, because nothing is in the way. Here's what a Utah seller has to leave you, the order to work in, a room-by-room move-in cleaning checklist, and two local details that are easy to miss.
+
+## What a Utah Seller Has to Leave You
+
+Utah's state-approved [Real Estate Purchase Contract](https://db.realestate.utah.gov/real-estate/documents/purchase-contract.pdf) has the seller deliver the home broom-clean and free of debris and personal belongings, and repair any damage from their move. A Utah brokerage's [summary of the revised contract](https://bestutahrealestate.com/news/utah-new-real-estate-purchase-contract-changes-2026), in effect since November 1, 2026, notes that the seller isn't responsible for nail holes, screw holes or similar marks from pictures and decorations.
+
+So expect an empty house with swept floors, not a scrubbed shower or a wiped-out fridge, and plan the clean for the days between possession and the movers. The same brokerage [explains](https://bestutahrealestate.com/news/settlement-closing-possession-utah-when-buyer-gets-keys) that the contract's possession line can hand you the home when the deed records, or a set number of hours or days after that. Your agent can tell you what yours says.
+
+## Clean in This Order
+
+Work top to bottom, and finish each room at the door. This order keeps you from cleaning anything twice:
+
+| **When** | **What to do** |
+| Before you start | Walk every room. Photograph anything the sellers' move damaged and send it to your agent. Patch nail holes and touch up paint, so that dust is gone before you clean. |
+| First | Change the furnace filter. Then the kitchen and bathrooms, so you can cook and shower the first night. |
+| Next | Bedrooms, living areas and closets, high to low. |
+| Last | Floors, room by room, ending at the front door. |
+| After the truck leaves | Wipe the kitchen counters again and redo the entry and the main path. |
+
+## The Room-by-Room Move-In Checklist
+
+### Kitchen
+
+- **Inside every cabinet and drawer.** Vacuum out the crumbs with a crevice tool, then wipe with warm water and a little dish soap, before a single dish goes in.
+- **The fridge.** Take out the shelves and drawers and wash them in the sink, wipe the inside and the door seals, and let it all dry before the groceries arrive.
+- **The oven, stovetop and hood.** Clean the oven interior and racks and the stovetop under the grates, and degrease the hood. If its filter pops out, soak it in hot water with dish soap.
+- **The dishwasher.** If it has a removable filter, take it out and rinse it, then wipe the door edges and gasket.
+- **Microwave, sink and counters.** Clean the microwave inside and out, scrub the sink, and wipe the counters and backsplash.
+
+### Bathrooms
+
+- **The toilet, top to floor.** The bowl, seat, hinges, base and the floor behind it.
+- **Shower, tub and glass.** Scrub the tile and grout, and clear the film off the glass door.
+- **Faucets and showerhead.** A white crust here is likely hard water scale. See the Salt Lake section below.
+- **Inside the vanity and medicine cabinet.** Vacuum, then wipe, the same as the kitchen cabinets.
+- **The fan cover and mirror.** Dust the exhaust fan cover, then polish the mirror and fixtures.
+
+### Bedrooms, Living Areas and Closets
+
+- **High first.** Ceiling fans, light fixtures, the tops of door frames and the vent covers.
+- **Windows and blinds.** Dust the blinds slat by slat, wipe the sills, and vacuum the tracks.
+- **What hands touch.** Light switches, door handles and outlet covers.
+- **Closets.** Wipe the shelves and rods before anything gets hung.
+- **Baseboards.** By hand, with a damp cloth, while no furniture is in the way.
+- **Floors last.** Vacuum the carpet edges and corners, then mop the hard floors. Salt Lake City's [indoor air page](https://www.slc.gov/sustainability/air-quality/indoorair/) suggests a vacuum with a HEPA filter.
+
+### Laundry and Entry
+
+- **The dryer.** Clean the lint filter and check the vent duct before your first load. The [U.S. Fire Administration](https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/appliance-and-electrical) says failure to clean, at 31%, was the leading factor contributing to home clothes dryer fires from 2018 to 2020.
+- **The entry.** Wipe the front door, the threshold and the floor just inside. A Salt Lake winter move brings slush, grit and de-icing salt in on every pair of boots, so put a mat outside and inside the door, lay runners along the main path, and save the final mop for after the last load.
+
+## Two Salt Lake Details to Get Right
+
+### Change the Furnace Filter on Day One
+
+You don't know when the last owners changed it, so replace it before you start cleaning. Note the size printed on the old filter's frame when you get the keys. [Salt Lake City recommends](https://www.slc.gov/sustainability/air-quality/indoorair/) a new filter at least every 3 months, and more often during periods of high pollution. The city says most home furnaces can use a MERV 10 or 11 filter, and some systems can use MERV 13. Check the furnace manual before you go higher, so you don't overtax the system. Write the install date on the new one's frame. Our [inversion season guide](/blog/inversion-season-cleaning-salt-lake-city) has the rest of the winter routine.
+
+### Expect Hard Water
+
+Salt Lake City's [2026 water quality report](https://www.slc.gov/utilities/wp-content/uploads/sites/22/2026/06/2026-04_Water-Quality-Report-2026-digital-FNL.pdf) lists total hardness of 136 to 212 parts per million at the city's three treatment plants, and up to 571 at its wells and springs. The [U.S. Geological Survey](https://www.usgs.gov/water-science-school/science/hardness-water) says hard water can cause mineral buildup in plumbing, fixtures and water heaters. In a new-to-you house, that's the white crust around the faucets, the haze on the shower glass and the ring in the toilet. Our [hard water guide](/blog/hard-water-stains-salt-lake-city) covers how to clear each one, and where vinegar should never go. If another utility serves your street, check its report instead.
+
+## Renting Instead? Record the Condition First
+
+Under [Utah Code 57-22-4](https://le.utah.gov/xcode/Title57/Chapter22/C57-22-S4_2021050520210505.pdf), the owner has to give you a written condition inventory, a form to fill in yourself, or the chance to walk through the unit before you sign. If you got the form, photograph each room and fill it in before you clean, so the record shows how you found the place.
+
+## Doing It Yourself or Handing It Off
+
+Of everything on your list this week, the cleaning is one job that doesn't need you there. I'm Chika, and I started Crisp Home Co. here in Salt Lake. We're new, so here's exactly what you'd get.
+
+A [move-in clean](/move-in-cleaning) with us is a full deep clean at a flat price set by your home's size:
+
+| **Home size** | **Move-in deep clean** |
+| Under 1,500 sq ft | $220 |
+| 1,500 to 2,500 sq ft | $300 |
+| 2,500 to 3,500 sq ft | $390 |
+| 3,500 to 4,500 sq ft | $480 |
+
+Homes over 4,500 square feet get a custom quote. Each price includes up to 3 bathrooms ($20 for each extra one) and, on a first clean, the inside of the oven and fridge. A home that hasn't been professionally cleaned in 3 months or more adds 20% to the base price.
+
+Your cleaner works through the written [Crisp Standard](/#standard), plus the deep clean extras: baseboards by hand, door frames and window sills, vents, blinds and ceiling fans, and the buildup the last owners left in the kitchen and bathrooms. Inside window glass can be added at $8 a window. The insides of cabinets and drawers aren't part of our clean, and neither is the furnace filter, so keep those two on your own list. Bought a brand-new build? [Post-construction cleaning](/post-construction-cleaning) is priced by quote.
+
+You don't need to be there. Leave a key or a door code, and a vetted, insured cleaner arrives in the 2-hour window you picked, with their own supplies, so yours can stay in the boxes. When they finish, a photo of every room lands in your inbox, so you see the finished house before the movers do. Spot something we missed? Tell us within 48 hours and we come back and re-clean it at no cost. If it's still not right, you don't pay for that clean.
+
+Once you know your possession date, you can [see your exact price online](/book) and pick any day from tomorrow through the next 30 days. The total is on the screen before you pay.
+    `,
+  },
+  {
     slug:        'inversion-season-cleaning-salt-lake-city',
     title:       'How to Keep Your Home Clean During Salt Lake\'s Inversion Season',
     seoTitle:    'Inversion Season Cleaning Tips for Salt Lake City Homes',
