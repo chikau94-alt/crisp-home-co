@@ -2,6 +2,9 @@
 
 Newest first. One line per action: date, channel, where, what (first line or title), link.
 
+## 2026-12-30
+- 2026-12-30: Website guide published: Move-In Cleaning Checklist for a New Salt Lake City Home, https://www.crisphomeco.com/blog/move-in-cleaning-checklist-salt-lake-city
+
 ## 2026-12-29
 - 2026-12-29: Daily run. Facebook signed in; Nextdoor signed out (login page), skipped; Google Business Profile reachable via hello@crisphomeco.com, still no reviews (Business Profile Manager > Reviews). Live homepage checked: Offer v2 still live (inside of oven and fridge free on first clean, up to 3 bathrooms, photo report, re-clean guarantee, Crisp Membership; booking "any day in the next 30 days, starting tomorrow").
 - 2026-12-29: Google Business Profile, Crisp Home Co.: offer update (what the first deep clean adds: baseboards wiped by hand; vents, blinds and ceiling fans dusted; behind and under reachable furniture; the inside of the oven and fridge free; flat prices by home size with up to 3 bathrooms included; any day from tomorrow through the next 30 days) "Taking the tree down this week? The needles end up along the baseboards and under the couch." 103 words, text only, Book button to https://www.crisphomeco.com/book. Submitted for Google review (Pending). The 12-28 furnace filter update now shows as published; all earlier updates published.
